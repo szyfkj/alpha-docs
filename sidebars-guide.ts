@@ -112,7 +112,7 @@ const sidebars: SidebarsConfig = {
     'wms/mobile-pick',
   ],
 
-  guideVoiceSidebar: ['voice/index'],
+  guideVoiceSidebar: ['voice/index', 'voice/masking-bindings'],
 
   guideLiteimportSidebar: [
     'liteimport/index',
