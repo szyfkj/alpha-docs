@@ -653,6 +653,58 @@ POST /api/rate-cards
 
 </Staging>
 
+<Staging source="tms#399">
+
+### 按货物类别定价：用接口管理货物类别
+
+不同货物价格不同时，每种价格是一个服务，它的选择条件测试运单的**货物类别**。货物类别现在也可以用签名调用来建、改、删，不必再到 TMS 的设置页面里手动录入。
+
+```http
+POST   /api/product-categories
+PATCH  /api/product-categories/{id}
+DELETE /api/product-categories/{id}
+```
+
+**建货物类别**（`POST`）
+
+| 字段 | 说明 |
+|---|---|
+| `name` | 必填，最多 100 个字符。同一层级（同一个上级类别下，或都是顶级类别）不能重名 |
+| `parent_id` | 选填，上级类别的 `id`；不填就是顶级类别 |
+| `description` | 选填，最多 500 个字符 |
+| `is_active` | 选填，默认 `true` |
+| `sort_order` | 选填，同级之间的排序 |
+| `allowed_service_ids` | 选填，这类货物可以走的服务 `id` 列表；不填表示所有服务都可以。子类别没有自己的列表时，沿用最近一级上级类别的 |
+
+```json
+{ "name": "带电产品", "allowed_service_ids": ["service-uuid"] }
+```
+
+成功返回 `201` 和新建的类别，它的 `id` 用在服务的选择条件里：
+
+```json
+{ "field": "product_category", "operator": "equals", "value": "category-uuid" }
+```
+
+条件测试的类别也覆盖它下面所有的子类别。建运单或调 `POST /api/shipping-fee` 时传 `product_category_id`，选择条件就能按它选中服务。
+
+**改货物类别**（`PATCH`）：请求体可以只带要改的字段，字段和建类别时一样。改 `parent_id` 会把类别移到新的上级下面，不能移到它自己或它的子类别下面。`allowed_service_ids` 传 `[]` 会清空这个类别自己的列表，之后沿用上级类别的（上级也没有就是所有服务都可以），而不是“哪个服务都不能走”。
+
+**删货物类别**（`DELETE`）：连同它下面的所有子类别一起删除。已经用了这个类别的运单不再关联它。
+
+**出错时**
+
+| 情况 | 返回 |
+|---|---|
+| 建类别时同一层级已有同名类别 | `409`，`code` 为 `category_name_exists` |
+| 请求体缺字段或格式不对 | `400`，`error` 说明原因 |
+| `parent_id` 不是你组织的类别 | `400`，不会建出类别 |
+| 改或删时 `{id}` 不是你组织的类别 | `404`，那个类别不受影响 |
+
+用 Node SDK 的话，可以调 `client.productCategories.create(...)`、`client.productCategories.update(id, ...)` 和 `client.productCategories.delete(id)`。
+
+</Staging>
+
 ---
 
 ## 查询运单轨迹
