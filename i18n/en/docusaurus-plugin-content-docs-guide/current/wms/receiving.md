@@ -49,6 +49,35 @@ code.
 
 </Staging>
 
+<Staging source="wms#26">
+
+**Location** is renamed **Temporary location** and works as before. Once the dimensions
+and weight are filled in, a **Recommended location** shows next to it, and if it differs
+from the temporary location, receiving the package creates a move task. See
+[Recommended locations and move tasks](./move-tasks.md).
+
+</Staging>
+
+<Staging source="wms#48">
+
+## Printing the storage label
+
+A **Print label** checkbox sits above **Receive Package**. It starts unticked:
+
+- Unticked: receiving a package prints nothing.
+- Ticked: receiving a package prints its storage label, in the WMS mobile app with a label
+  printer set up. The label shows the
+  **Recommended location** (the code in that field, including one you changed by hand),
+  not the temporary location.
+
+The choice stays for the next packages while the page is open, and goes back to unticked
+when you open **Inbound** again.
+
+The barcode label printed by **No barcode — generate label** shows only the generated
+number, with no location. It prints whether or not **Print label** is ticked.
+
+</Staging>
+
 ## Scan Inbound
 
 To tell the TMS a package has arrived without measuring or storing it, use **Warehouse
@@ -79,6 +108,19 @@ administrator, the organizations mapped to any of the company's warehouses):
 A quick scan doesn't create a receiving record in this warehouse; to measure, photograph and
 store a package, use **Inbound** as before. Error messages appear in the app's language.
 **Scan Outbound** still only works for packages received in this warehouse.
+
+</Staging>
+
+<Staging source="wms#62">
+
+**Scan Inbound** and **Scan Outbound** also accept the carrier number of a package in this
+warehouse, in any case. The WMS knows the carrier number (the sub-package number in the TMS)
+only for boxes whose TMS label it has fetched: boxes packed on the phone whose label arrived
+after **Finish packing**, see [Packing boxes on the phone](./mobile-consolidate.md). The
+success message shows the WMS package number, for example "DEMO-0001 scanned in". When a
+carrier number matches more than one package, it says "DEMO-0001 matches more than one
+package — scan the WMS package number" and nothing is scanned; scan the WMS package number
+instead.
 
 </Staging>
 
