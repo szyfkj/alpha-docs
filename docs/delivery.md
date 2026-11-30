@@ -569,7 +569,7 @@ GET /api/services/{id}
 
 | 情况 | 返回 |
 |---|---|
-| 服务没有选择条件（只能指定使用，或作为默认服务） | `selector` 为 `null` |
+| 服务没有选择条件（可以指定使用；没有任何选择条件命中的运单也会用它，排在默认服务之前） | `selector` 为 `null` |
 | `{id}` 不是你组织的服务（包括其他组织的服务、格式不对的 id） | `404 {"error":"Service not found"}` |
 
 用 Node SDK 的话，2.15.0 起可以调 `client.services.list()` 和 `client.services.get(id)`。
@@ -647,7 +647,7 @@ POST /api/rate-cards
 | 请求体缺字段或格式不对 | `400`，`error` 说明原因 |
 | 你的组织已有这个路线代码 | `409`，`code` 为 `route_code_exists` |
 | 你的组织已有同名服务 | `409`，`code` 为 `service_name_exists`，不会留下建了一半的服务或选择条件 |
-| 用 TMS 登录会话调用，账号没有 **系统设置** 权限 | `403` |
+| 用 TMS 登录会话调用，账号没有 `System Settings` 权限（权限页面只显示英文） | `403` |
 
 用 Node SDK 的话，2.29.0 起可以调 `client.waybillRoutes.create(...)` 和 `client.services.create(...)`。
 
