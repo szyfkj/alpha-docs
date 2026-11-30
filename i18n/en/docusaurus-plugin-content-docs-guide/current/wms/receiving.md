@@ -123,3 +123,18 @@ package — scan the WMS package number" and nothing is scanned; scan the WMS pa
 instead.
 
 </Staging>
+
+<Staging source="wms#21">
+
+## TMS tracking
+
+When the warehouse is connected to a TMS, tapping **Receive Package** also adds an
+**In Transit, Hub Inbound** event to the package's
+[tracking timeline](../tms/waybills/detail.md#the-tracking-timeline) in the TMS. Its time
+is when the package was received, and it carries the photos and notes entered while
+receiving. Receiving the same package again adds another one.
+
+If the event can't be added (for example, the TMS can't be reached), the receive still
+completes without an error.
+
+</Staging>
