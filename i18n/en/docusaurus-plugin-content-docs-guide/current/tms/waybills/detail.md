@@ -16,6 +16,12 @@ The detail pane has two tabs: **Details** and **Billings**.
 The top half carries the basics: sender, recipient, address, service, product category,
 package count.
 
+<Staging source="tms#375">
+
+Once the waybill's owner asks for the parcel back (through the [open API](/tms/waybills#申请退回寄件人)), a red **Return to sender requested** badge appears next to the status at the top of the details; hover over it to see the note given with the request. Until the request is withdrawn, the waybill is not consolidated and does not leave the warehouse. It is not a new waybill status: courier scans keep updating the status as usual.
+
+</Staging>
+
 A couple of fields are **editable in place** — hover and a small pencil appears:
 
 | Field | Note |
@@ -64,6 +70,15 @@ travels on to invoices and payments is covered in the billing chapter.
 
 The far column lists every status event for this consignment, newest first: when, where,
 what. It is exactly what the customer sees on the public tracking page.
+
+<Staging source="tms#269">
+
+Once a waybill is [consolidated](./consolidate) into a master, the master's events also
+appear in the original waybill's timeline, merged with its own events, newest first. This
+holds even when the original had no events of its own before it was consolidated. If the
+master is itself consolidated into another waybill, that outer waybill's events show too.
+
+</Staging>
 
 Events come from three places: driver scans, manual entry (see
 [Adding tracking events](./events)), and connected systems pushing them in.
