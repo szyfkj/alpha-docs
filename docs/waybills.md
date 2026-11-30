@@ -131,6 +131,15 @@ POST /api/waybills
 
 同一个 `outTradeNo` **同时**推送两次（比如并发重试）时，先到的请求建单，后到的请求无论 `overwrite` 取什么值，都可能返回 `409`（错误码 `1003`，"Waybill already exists"）。稍后重试一次即可：重试时会找到已建的运单，按 `overwrite` 的规则处理。
 
+<Staging source="tms#347">
+
+`outTradeNo` 只需要在你的组织内唯一，"同一个 `outTradeNo`"指的是你组织自己建的运单：
+
+- 别的组织用了同一个 `outTradeNo`，不影响你建单，也不会读到或覆盖它的运单。
+- 别的组织分配给你的运单带着同一个单号时，你推送这个 `outTradeNo` 会建一票你自己的运单，不会覆盖分配来的那票，也不再被拒绝。
+
+</Staging>
+
 ```http
 POST /api/waybills?overwrite=return_existing
 ```
@@ -206,6 +215,12 @@ GET /api/waybills/{waybillNo}
 ```
 
 `{waybillNo}` 既可以传系统运单号，也可以传你自己的 `outTradeNo`，系统会自动识别。
+
+<Staging source="tms#347">
+
+传外部单号时，先找你组织自己的运单；没有的话，再找别的组织分配给你的运单。分配给你的运单里有多票用同一个单号时，无法确定是哪一票，返回 `404`（运单不存在），这时请改传系统运单号。
+
+</Staging>
 
 ## 修改运单
 
