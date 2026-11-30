@@ -576,6 +576,83 @@ GET /api/services/{id}
 
 </Staging>
 
+<Staging source="tms#396">
+
+## 用接口建价格表
+
+价格表也可以完全用接口建：先建一条**路线**，再按档位各建一个**服务**（带选择条件），最后给每个服务建一张**价格表**。路线的分段（线路段）仍然只能在 TMS 的路线设置里加。
+
+**第 1 步：建路线**
+
+```http
+POST /api/waybill-routes
+```
+
+| 字段 | 说明 |
+|---|---|
+| `code` | 必填，最多 50 个字符。在你的组织内唯一，其他组织用同一个代码不受影响 |
+| `name` | 必填，最多 100 个字符 |
+| `description` | 选填，最多 500 个字符 |
+
+```json
+{ "code": "TH-LAND", "name": "泰国陆运", "description": "7–10 天" }
+```
+
+成功返回 `201` 和新建的路线，它的 `id` 就是服务条件里的 `route_id`。
+
+**第 2 步：每个档位建一个服务**
+
+```http
+POST /api/services
+```
+
+| 字段 | 说明 |
+|---|---|
+| `name` | 必填，最多 200 个字符，在你的组织内唯一 |
+| `type` | 必填，`ltl_transport` 或 `ftl_transport` |
+| `description` | 选填，最多 500 个字符 |
+| `round_up` | 选填，`true` 表示按整公斤向上取整计费，默认 `false` |
+| `selector.conditions` | 选择条件，1 到 20 条，全部满足才选中这个服务，格式和上面读到的 `selector` 一样 |
+| `selector.priority` | 选填，整数，默认 `0` |
+
+```json
+{
+  "name": "泰国陆运 ≤30kg",
+  "type": "ltl_transport",
+  "selector": {
+    "conditions": [
+      { "field": "route_id", "operator": "equals", "value": "route-uuid" },
+      { "field": "chargeable_weight", "operator": "less_than_or_equal", "value": 30 }
+    ]
+  }
+}
+```
+
+成功返回 `201` 和新建的服务，格式和 `GET /api/services` 的一项相同。用接口建的服务都按价格表计价；自定义计价、承运商加价和附加服务仍在 TMS 的 **设置 → 服务** 里配置。
+
+不带 `selector` 的服务是组织的兜底服务：没有任何选择条件命中的运单会用它（排在默认服务之前）。所以价格表的每个档位都要带选择条件。
+
+**第 3 步：给每个服务建价格表**
+
+```http
+POST /api/rate-cards
+```
+
+`service_id` 填第 2 步返回的服务 `id`。价格表可以既不指定承运商（`contractor_id`）也不指定客户类型（`sender_account_type`）：这样的价格表是这个服务在整个组织的通用价格，没有更具体的承运商或客户类型价格表匹配时就用它。在 TMS 界面里建价格表时仍要选其中一项。
+
+**出错时**
+
+| 情况 | 返回 |
+|---|---|
+| 请求体缺字段或格式不对 | `400`，`error` 说明原因 |
+| 你的组织已有这个路线代码 | `409`，`code` 为 `route_code_exists` |
+| 你的组织已有同名服务 | `409`，`code` 为 `service_name_exists`，不会留下建了一半的服务或选择条件 |
+| 用 TMS 登录会话调用，账号没有 **系统设置** 权限 | `403` |
+
+用 Node SDK 的话，2.29.0 起可以调 `client.waybillRoutes.create(...)` 和 `client.services.create(...)`。
+
+</Staging>
+
 ---
 
 ## 查询运单轨迹
