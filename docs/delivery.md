@@ -697,8 +697,10 @@ DELETE /api/product-categories/{id}
 | 情况 | 返回 |
 |---|---|
 | 建类别时同一层级已有同名类别 | `409`，`code` 为 `category_name_exists` |
+| 改类别时新名字或新上级下已有同名类别 | `409`，`code` 为 `category_name_exists`，类别不受影响 |
 | 请求体缺字段或格式不对 | `400`，`error` 说明原因 |
 | `parent_id` 不是你组织的类别 | `400`，不会建出类别 |
+| `allowed_service_ids` 里有不是你组织的服务 | `400`，`error` 列出这些服务 `id`；建类别时不会建出类别，改类别时什么都不改，改正后重发即可 |
 | 改或删时 `{id}` 不是你组织的类别 | `404`，那个类别不受影响 |
 
 用 Node SDK 的话，可以调 `client.productCategories.create(...)`、`client.productCategories.update(id, ...)` 和 `client.productCategories.delete(id)`。
