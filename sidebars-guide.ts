@@ -105,20 +105,74 @@ const sidebars: SidebarsConfig = {
   guideWmsSidebar: [
     'wms/index',
     'wms/receiving',
+    'wms/move-tasks',
     'wms/warehouses',
     'wms/users',
     'wms/mobile-sign-out',
+    'wms/mobile-photos',
+    'wms/mobile-consolidate',
+    'wms/mobile-pick',
   ],
 
-  guideVoiceSidebar: ['voice/index'],
+  guideVoiceSidebar: ['voice/index', 'voice/masking-bindings'],
 
   guideLiteimportSidebar: [
     'liteimport/index',
     'liteimport/custom-domains',
     'liteimport/affiliate-analytics',
+    'liteimport/taobao',
+    'liteimport/returns',
   ],
 
-  guideVideoSidebar: ['video/index'],
+  guideMarketingSidebar: [
+    'marketing/index',
+    {
+      type: 'category',
+      label: '入门',
+      collapsed: false,
+      items: ['marketing/getting-started', 'marketing/overview', 'marketing/workspace'],
+    },
+    {
+      type: 'category',
+      label: '准备',
+      collapsed: false,
+      items: ['marketing/settings'],
+    },
+    {
+      type: 'category',
+      label: '内容制作',
+      collapsed: false,
+      items: [
+        'marketing/research',
+        'marketing/ideas',
+        'marketing/review',
+        'marketing/production',
+        'marketing/shoots',
+        'marketing/editing',
+        'marketing/publishing',
+      ],
+    },
+    {
+      type: 'category',
+      label: '效果与投入',
+      items: ['marketing/results', 'marketing/boosts'],
+    },
+    {
+      type: 'category',
+      label: '达人与活动',
+      items: ['marketing/creators', 'marketing/campaigns'],
+    },
+    {
+      type: 'category',
+      label: '附录',
+      items: [
+        'marketing/weekly',
+        'marketing/exercises',
+        'marketing/glossary',
+        'marketing/faq',
+      ],
+    },
+  ],
 };
 
 export default sidebars;
