@@ -90,6 +90,8 @@ For now, a product the channel has taken down also shows **We could not load thi
   mini-apps on your own domains.
 - [Affiliate analytics](./affiliate-analytics.md): the referrals, orders and
   commissions your affiliates bring in.
+- [Referral codes and commissions](./referral-codes.md): add referral codes to an
+  affiliate and set their commission.
 - [Taobao products](./taobao.md): searching, ordering and purchase status on the Taobao
   channel, and handling Taobao purchases in the dashboard.
 - [Return and refund](./returns.md): send a bought order back to the seller and refund the
