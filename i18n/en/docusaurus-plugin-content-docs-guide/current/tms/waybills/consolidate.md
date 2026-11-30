@@ -100,6 +100,14 @@ When the master waybill's status moves on, the originals take the same status, s
 
 </Staging>
 
+<Staging source="tms#269">
+
+The master's tracking events also show on each original waybill: in its
+[tracking timeline](./detail#the-tracking-timeline), on the public tracking page and in the
+tracking API, merged with the original's own events by time.
+
+</Staging>
+
 :::warning
 Consolidation can't be undone. Check the list and the recipient details first.
 :::

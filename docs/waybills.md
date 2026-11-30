@@ -221,6 +221,90 @@ PATCH /api/waybills/{waybillNo}
 
 需要改地址、包裹或重量？用 `overwrite=overwrite` 重新推送整张单。
 
+<Staging source="tms#377">
+
+另外新增三个测量字段，都是数字，必须大于 0：
+
+| 字段 | 含义 |
+|---|---|
+| `weight` | 实际重量，kg |
+| `volume` | 体积，m³（按体积计价的价格表用这个值） |
+| `volumetric_weight` | 体积重，kg |
+
+只改重量或体积时，用 `PATCH` 传这些字段即可，不必重新推送整张单。改了任意一个测量字段，系统会重新选择服务，并重新计算这张运单尚未开票的待结费用。
+
+改 `sender_account_id`（寄件客户）也会重新选择服务并重新计费：新客户按选出的服务计一笔费用，原客户尚未开票的待结费用被取消；传 `null` 时只取消原客户的这笔费用。已开票的费用、按报价计价的费用都不会变。
+
+重新计费在后台进行，响应返回后很快完成。
+
+</Staging>
+
+<Staging source="tms#281">
+
+只改某个包裹的实测重量、尺寸、描述、图片或装载属性，用下面的[更新包裹](#更新包裹)接口，不用重推整张单。
+
+## 更新包裹
+
+```http
+PATCH /api/waybills/{waybillNo}/packages/{packageNo}
+```
+
+建单后更新单个包裹，典型场景是仓库入库时回传实测的重量和尺寸。**任何运单状态都可以调用**，只改你传的字段。
+
+- `{waybillNo}`：系统运单号或你的 `outTradeNo`。
+- `{packageNo}`：系统包裹号或你的 `outParcelNo`，只在这张运单的包裹里查找。
+
+请求体至少带一个字段：
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `weight` | number | 重量（kg），大于 0。`piece_count` 大于 1 时是**单件**重量 |
+| `length` / `width` / `height` | number | 尺寸（cm），大于 0 |
+| `itemDesc` | string | 品名描述 |
+| `photos` | string[] | 图片 URL，**追加**到包裹已有的图片后面，已有的 URL 会跳过，所以重试不会产生重复；传 `[]` 不做任何修改 |
+| `load_properties` | object | 装载属性（如 `fragile` 易碎），**整体替换**包裹原有的设置，没传的属性沿用货物分类的设置 |
+
+```json
+{
+  "weight": 3.2,
+  "length": 30,
+  "width": 25,
+  "height": 12,
+  "photos": ["https://example.com/inbound/PKG-001-1.jpg"]
+}
+```
+
+改了重量或尺寸后，系统会按所有包裹重新计算运单的总重量和体积，运费随之重新计价，服务也可能按新重量重新选择。已经开票的费用会作废原发票，按新重量重新生成费用。只改描述、图片或装载属性不影响总量和费用。
+
+`outParcelNo`、`productList` 和 `piece_count` 不能通过这个接口修改。
+
+这个接口**强制**使用[兼容信封](#兼容信封)，永远返回 HTTP 200。参数错误、运单或包裹不存在、包裹已取消都返回 `code` `1000`，系统错误返回 `-1`。成功时 `data` 返回包裹更新后的字段，`photos` 是全部图片：
+
+```json
+{
+  "code": 0,
+  "success": true,
+  "message": "Package updated successfully",
+  "extra": null,
+  "data": {
+    "waybillNo": "TH24020001",
+    "packageNo": "TH24020001A1",
+    "outParcelNo": "PKG-001",
+    "weight": 3.2,
+    "length": 30,
+    "width": 25,
+    "height": 12,
+    "itemDesc": "Clothes",
+    "photos": ["https://example.com/inbound/PKG-001-1.jpg"],
+    "load_properties": {}
+  }
+}
+```
+
+Node SDK：`client.waybills.updatePackage(waybillNo, packageNo, { weight, length, width, height, itemDesc, photos, load_properties })`。
+
+</Staging>
+
 ## 取消运单
 
 ```http
@@ -232,6 +316,45 @@ DELETE /api/waybills/{waybillNo}
 :::note
 `DELETE` 的签名字段放在 **JSON body** 里，和 `POST` 一样。
 :::
+
+<Staging source="tms#375">
+
+## 申请退回寄件人
+
+客户退货时，可以要求把还没发出的包裹退回寄件人，而不是继续集运、出库。只有运单的拥有方可以申请。
+
+```http
+POST /api/waybills/{waybillNo}/return
+{ "note": "客户退货，订单 #91002" }
+```
+
+`note` 选填，最多 500 个字符，写原因或退回地址。请求体可以只有签名字段。成功返回：
+
+```json
+{
+  "waybill_no": "TH26110001",
+  "return_requested_at": "2026-11-22T08:00:00.000Z",
+  "return_note": "客户退货，订单 #91002"
+}
+```
+
+- **什么时候可以申请：** 包裹还在送往仓库的路上、已经入库、或已经装进还没出库的集运单，都可以。一旦包含它的集运单（任意一层）已经离开仓库或已经申请出库，返回 `409`。
+- **已取消或已退回**的运单返回 `400`；运单不存在或不是你的，返回 `404`。
+- **重复申请**不会改变什么，返回第一次申请的时间和备注。
+- 申请之后，这票货不会再被集运，包含它的集运单也不能申请出库，直到撤回申请。
+- 申请只是一条指示：不会取消运单或它的账单，不会改变运单状态，也不会写入轨迹事件。
+
+申请之后，[运单详情](#详情)多出两个字段：`return_requested_at`（申请时间，未申请时为 `null`）和 `return_note`。
+
+撤回申请，包裹照常继续流转：
+
+```http
+DELETE /api/waybills/{waybillNo}/return
+```
+
+返回 `{ "waybill_no": "TH26110001", "return_requested_at": null }`。运单没有申请时调用也返回成功。签名字段和取消运单一样放在 JSON body 里。
+
+</Staging>
 
 ## 面单 PDF
 
@@ -295,6 +418,12 @@ POST /api/waybills/allocate-number
 :::caution
 包裹相关接口（新增包裹、拆分包裹）**强制**使用兼容信封，永远返回 HTTP 200。接入这两个接口时务必检查 `code` 而不是 HTTP 状态码。
 :::
+
+<Staging source="tms#281">
+
+[更新包裹](#更新包裹)接口同样强制使用兼容信封。
+
+</Staging>
 
 新增包裹接口（`POST /api/waybills/{waybillNo}/packages`）成功时，`data` 除了原有字段，还会返回 `package_no`、`external_package_no` 和 `waybill_id`。`package_no` 与 `trackingNo` 是同一个系统包裹号，`external_package_no` 与 `outParcelNo` 是同一个外部包裹号。Node SDK 的 `addPackage` 返回的就是这个 `data`。
 
