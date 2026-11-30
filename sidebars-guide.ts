@@ -119,6 +119,7 @@ const sidebars: SidebarsConfig = {
     'liteimport/index',
     'liteimport/custom-domains',
     'liteimport/affiliate-analytics',
+    'liteimport/referral-codes',
     'liteimport/taobao',
     'liteimport/returns',
   ],
