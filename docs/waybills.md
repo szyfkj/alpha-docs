@@ -54,6 +54,8 @@ POST /api/waybills
 
 `receiverDistrictName`（区/县）可选但强烈建议传。其余可选：`senderName`、`senderAddress`、`senderCityName`、`senderDistrictName`、`senderPostCode`、`receiverPhone2`。
 
+`receiverPostCode` 最多 20 个字符。超过 20 个字符时返回 `422` 参数校验失败（错误码 `1000`），`error` 为 `Validation failed: receiverPostCode: receiverPostCode must be at most 20 characters`，运单不会创建。
+
 传了 `route_id` 时，收发双方从线路的首尾节点推导，上述字段全部变为可选。
 
 :::tip
@@ -108,6 +110,10 @@ POST /api/waybills
 
 `route_id` 必须是你自己组织的线路。传了别的组织的线路或不存在的线路，返回 `400`（错误码 `1000`，"Route not found"），运单不会创建。查询运单时返回的线路，也是你自己组织在这票运单上的线路：别的组织分配给你的运单，返回你的线路，没有就为空。
 
+不传 `route_id` 时，如果 Alpha Cargo 平台为你的组织配置了线路规则，系统按规则从你的线路里选一条记到运单上，路段也一并生成，查询运单时返回这条线路。规则可以看寄件人账户（`sender_account`）的类型、重量等条件。没有规则匹配时，运单没有线路。这时上面列出的必填字段仍然必填。传了 `route_id` 时，以你传的为准。
+
+运单还是 `draft`、`created` 或 `accepted` 状态时，通过包裹接口新增、更新或拆分包裹（比如入库时回传尺寸和重量），系统会按同样的线路规则重新选线路：规则选的线路不变就保留；改完后规则选中另一条，运单换到那条线路。只有没有规则匹配时，才按收件地址选线路。
+
 ### 重复推送的处理
 
 用 query 参数 `overwrite` 控制同一个 `outTradeNo` 再次推送时的行为：
@@ -122,6 +128,8 @@ POST /api/waybills
 :::caution
 不传 `overwrite` 时，重复推送会**直接覆盖**已有运单。如果你需要防止重复建单，请显式传 `overwrite=reject`。
 :::
+
+同一个 `outTradeNo` **同时**推送两次（比如并发重试）时，先到的请求建单，后到的请求无论 `overwrite` 取什么值，都可能返回 `409`（错误码 `1003`，"Waybill already exists"）。稍后重试一次即可：重试时会找到已建的运单，按 `overwrite` 的规则处理。
 
 ```http
 POST /api/waybills?overwrite=return_existing
@@ -173,6 +181,8 @@ POST /api/waybills?overwrite=return_existing
 | `403` | `1000` | 该单号属于别的组织 |
 | `400` | `1000` | 寄件人地址匹配不到，或缺少寄件人电话 |
 
+同一个 `outTradeNo` 同时推送两次时，后到的请求也可能返回 `409`、错误码 `1003`，见[重复推送的处理](#重复推送的处理)。
+
 <Staging source="tms#341">
 
 `outTradeNo` 已被别的组织使用时，不再返回 `403`，改为返回 `409`、错误码 `1003`（运单已存在），与 `overwrite` 的取值无关。
@@ -217,6 +227,90 @@ PATCH /api/waybills/{waybillNo}
 
 需要改地址、包裹或重量？用 `overwrite=overwrite` 重新推送整张单。
 
+<Staging source="tms#377">
+
+另外新增三个测量字段，都是数字，必须大于 0：
+
+| 字段 | 含义 |
+|---|---|
+| `weight` | 实际重量，kg |
+| `volume` | 体积，m³（按体积计价的价格表用这个值） |
+| `volumetric_weight` | 体积重，kg |
+
+只改重量或体积时，用 `PATCH` 传这些字段即可，不必重新推送整张单。改了任意一个测量字段，系统会重新选择服务，并重新计算这张运单尚未开票的待结费用。
+
+改 `sender_account_id`（寄件客户）也会重新选择服务并重新计费：新客户按选出的服务计一笔费用，原客户尚未开票的待结费用被取消；传 `null` 时只取消原客户的这笔费用。已开票的费用、按报价计价的费用都不会变。
+
+重新计费在后台进行，响应返回后很快完成。
+
+</Staging>
+
+<Staging source="tms#281">
+
+只改某个包裹的实测重量、尺寸、描述、图片或装载属性，用下面的[更新包裹](#更新包裹)接口，不用重推整张单。
+
+## 更新包裹
+
+```http
+PATCH /api/waybills/{waybillNo}/packages/{packageNo}
+```
+
+建单后更新单个包裹，典型场景是仓库入库时回传实测的重量和尺寸。**任何运单状态都可以调用**，只改你传的字段。
+
+- `{waybillNo}`：系统运单号或你的 `outTradeNo`。
+- `{packageNo}`：系统包裹号或你的 `outParcelNo`，只在这张运单的包裹里查找。
+
+请求体至少带一个字段：
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `weight` | number | 重量（kg），大于 0。`piece_count` 大于 1 时是**单件**重量 |
+| `length` / `width` / `height` | number | 尺寸（cm），大于 0 |
+| `itemDesc` | string | 品名描述 |
+| `photos` | string[] | 图片 URL，**追加**到包裹已有的图片后面，已有的 URL 会跳过，所以重试不会产生重复；传 `[]` 不做任何修改 |
+| `load_properties` | object | 装载属性（如 `fragile` 易碎），**整体替换**包裹原有的设置，没传的属性沿用货物分类的设置 |
+
+```json
+{
+  "weight": 3.2,
+  "length": 30,
+  "width": 25,
+  "height": 12,
+  "photos": ["https://example.com/inbound/PKG-001-1.jpg"]
+}
+```
+
+改了重量或尺寸后，系统会按所有包裹重新计算运单的总重量和体积，运费随之重新计价，服务也可能按新重量重新选择。已经开票的费用会作废原发票，按新重量重新生成费用。只改描述、图片或装载属性不影响总量和费用。
+
+`outParcelNo`、`productList` 和 `piece_count` 不能通过这个接口修改。
+
+这个接口**强制**使用[兼容信封](#兼容信封)，永远返回 HTTP 200。参数错误、运单或包裹不存在、包裹已取消都返回 `code` `1000`，系统错误返回 `-1`。成功时 `data` 返回包裹更新后的字段，`photos` 是全部图片：
+
+```json
+{
+  "code": 0,
+  "success": true,
+  "message": "Package updated successfully",
+  "extra": null,
+  "data": {
+    "waybillNo": "TH24020001",
+    "packageNo": "TH24020001A1",
+    "outParcelNo": "PKG-001",
+    "weight": 3.2,
+    "length": 30,
+    "width": 25,
+    "height": 12,
+    "itemDesc": "Clothes",
+    "photos": ["https://example.com/inbound/PKG-001-1.jpg"],
+    "load_properties": {}
+  }
+}
+```
+
+Node SDK：`client.waybills.updatePackage(waybillNo, packageNo, { weight, length, width, height, itemDesc, photos, load_properties })`。
+
+</Staging>
+
 ## 取消运单
 
 ```http
@@ -229,6 +323,45 @@ DELETE /api/waybills/{waybillNo}
 `DELETE` 的签名字段放在 **JSON body** 里，和 `POST` 一样。
 :::
 
+<Staging source="tms#375">
+
+## 申请退回寄件人
+
+客户退货时，可以要求把还没发出的包裹退回寄件人，而不是继续集运、出库。只有运单的拥有方可以申请。
+
+```http
+POST /api/waybills/{waybillNo}/return
+{ "note": "客户退货，订单 #91002" }
+```
+
+`note` 选填，最多 500 个字符，写原因或退回地址。请求体可以只有签名字段。成功返回：
+
+```json
+{
+  "waybill_no": "TH26110001",
+  "return_requested_at": "2026-11-22T08:00:00.000Z",
+  "return_note": "客户退货，订单 #91002"
+}
+```
+
+- **什么时候可以申请：** 包裹还在送往仓库的路上、已经入库、或已经装进还没出库的集运单，都可以。一旦包含它的集运单（任意一层）已经离开仓库或已经申请出库，返回 `409`。
+- **已取消或已退回**的运单返回 `400`；运单不存在或不是你的，返回 `404`。
+- **重复申请**不会改变什么，返回第一次申请的时间和备注。
+- 申请之后，这票货不会再被集运，包含它的集运单也不能申请出库，直到撤回申请。
+- 申请只是一条指示：不会取消运单或它的账单，不会改变运单状态，也不会写入轨迹事件。
+
+申请之后，[运单详情](#详情)多出两个字段：`return_requested_at`（申请时间，未申请时为 `null`）和 `return_note`。
+
+撤回申请，包裹照常继续流转：
+
+```http
+DELETE /api/waybills/{waybillNo}/return
+```
+
+返回 `{ "waybill_no": "TH26110001", "return_requested_at": null }`。运单没有申请时调用也返回成功。签名字段和取消运单一样放在 JSON body 里。
+
+</Staging>
+
 ## 面单 PDF
 
 ```http
@@ -236,6 +369,12 @@ GET /api/waybills/{waybillNo}/label
 ```
 
 直接返回 `application/pdf` 二进制流，不是 JSON。可选 query 参数 `packageId` 用于只打某一个包裹的面单。
+
+- `packageId` 可以填包裹 ID、包裹号或你传的 `outParcelNo`，三者任选其一。包裹不在这张运单上返回 `404`。
+- 面单来自承运商（如 J&T）时，不传 `packageId` 会把所有包裹的承运商面单合并成一个 PDF 返回。
+- 承运商还没给包裹下单时返回 `409`（`{"error":"Label not ready: …"}`，兼容信封下 `code` 为 `1009`），几秒后重试即可。典型场景：草稿合并主运单的最后一个路段已交给承运商，之后通过新增包裹接口（`POST /api/waybills/{waybillNo}/packages`）补上打好的包裹。新增包裹会让承运商重新下单，下单完成后就能取到这个包裹的面单。草稿运单在承运商下单前没有面单。
+- 每个包裹单独下单的承运商（如 J&T）给新包裹下单；整票只下一单的承运商不会下第二单，已下的单里不包含新包裹。
+- Node SDK 的 `getLabel` 遇到这种情况抛出 `TMSApiError`，`statusCode` 为 `409`。
 
 批量打印：
 
@@ -286,6 +425,34 @@ POST /api/waybills/allocate-number
 包裹相关接口（新增包裹、拆分包裹）**强制**使用兼容信封，永远返回 HTTP 200。接入这两个接口时务必检查 `code` 而不是 HTTP 状态码。
 :::
 
+<Staging source="tms#281">
+
+[更新包裹](#更新包裹)接口同样强制使用兼容信封。
+
+</Staging>
+
+新增包裹接口（`POST /api/waybills/{waybillNo}/packages`）成功时，`data` 除了原有字段，还会返回 `package_no`、`external_package_no` 和 `waybill_id`。`package_no` 与 `trackingNo` 是同一个系统包裹号，`external_package_no` 与 `outParcelNo` 是同一个外部包裹号。Node SDK 的 `addPackage` 返回的就是这个 `data`。
+
+```json
+{
+  "code": 0,
+  "success": true,
+  "message": "success",
+  "extra": null,
+  "data": {
+    "waybillNo": "TH24020001",
+    "trackingNo": "TH24020001-002",
+    "outParcelNo": "PKG-002",
+    "displayParcelNo": "TH24020001-002",
+    "package_no": "TH24020001-002",
+    "external_package_no": "PKG-002",
+    "waybill_id": "00000000-0000-0000-0000-000000000000"
+  }
+}
+```
+
+如果这张运单上已经有相同 `outParcelNo` 的包裹，返回 `code` `1008`（包裹重复），`extra` 里带上已有包裹的 `package_no`、`external_package_no` 和 `waybill_id`，所以重试同一个包裹时也能拿到系统包裹号（SDK 里在 `TMSApiError.details`）。只有草稿状态的运单能新增包裹。
+
 ### 错误码
 
 | `code` | 含义 |
@@ -301,6 +468,7 @@ POST /api/waybills/allocate-number
 | `1006` | 运单不存在 |
 | `1007` | 未分配承运方 |
 | `1008` | 包裹重复 |
+| `1009` | 面单未就绪：承运商还没给包裹下单，稍后重试（见[面单 PDF](#面单-pdf)） |
 
 ## 运单状态
 
