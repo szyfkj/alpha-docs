@@ -75,11 +75,7 @@ The order page's **Taobao purchase** card shows the Taobao purchase ID, its stat
 
 In the dashboard, open an order under **Orders** that has a 1688 order ID, and click the refresh icon (**Sync from 1688**) next to **1688 Order ID** in **Shipping & Tracking** to fetch the order's latest status from 1688.
 
-<Staging source="liteimport#84">
-
 If 1688 refuses to return the order (for example, the purchasing account isn't allowed to view it), the reason 1688 gives is shown under the 1688 order ID, instead of only a generic failure message. It reads `1688 refused order <1688 order ID>: <error code> - <error message>`. Sort out the cause on the 1688 side (for example, check the purchasing account's authorization), then click refresh again.
-
-</Staging>
 
 ## When a product page can't be opened
 
@@ -101,6 +97,8 @@ For now, a product the channel has taken down also shows **We could not load thi
   mini-apps on your own domains.
 - [Affiliate analytics](./affiliate-analytics.md): the referrals, orders and
   commissions your affiliates bring in.
+- [Referral codes and commissions](./referral-codes.md): add referral codes to an
+  affiliate and set their commission.
 - [Taobao products](./taobao.md): searching, ordering and purchase status on the Taobao
   channel, and handling Taobao purchases in the dashboard.
 - [Return and refund](./returns.md): send a bought order back to the seller and refund the
