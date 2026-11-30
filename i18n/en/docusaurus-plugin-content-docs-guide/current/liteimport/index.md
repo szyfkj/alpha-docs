@@ -70,6 +70,13 @@ In the storefront, the customer's order page also lists all of the order's 1688 
 The search boxes of the **Orders** list and of All orders also find an order by the start of its **Taobao purchase ID**. Type the beginning of the ID: digits from the middle of an ID find nothing. When only a few digits are typed and many IDs start with them, the search finds at most the newest 100 orders by Taobao purchase ID; type more digits to narrow it down.
 
 The order page's **Taobao purchase** card shows the Taobao purchase ID, its status and tracking; see [Handling Taobao purchases in the dashboard](./taobao.md#handling-taobao-purchases-in-the-dashboard).
+
+## Syncing an order from 1688
+
+In the dashboard, open an order under **Orders** that has a 1688 order ID, and click the refresh icon (**Sync from 1688**) next to **1688 Order ID** in **Shipping & Tracking** to fetch the order's latest status from 1688.
+
+If 1688 refuses to return the order (for example, the purchasing account isn't allowed to view it), the reason 1688 gives is shown under the 1688 order ID, instead of only a generic failure message. It reads `1688 refused order <1688 order ID>: <error code> - <error message>`. Sort out the cause on the 1688 side (for example, check the purchasing account's authorization), then click refresh again.
+
 ## When a product page can't be opened
 
 <Staging source="liteimport#139">
