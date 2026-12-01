@@ -35,6 +35,12 @@ flowchart LR
 
 最常用的动作是 **HTTP 回调（Webhook）**：事件发生时，系统把数据 POST 到你填的地址。
 
+<Staging source="tms#339">
+
+HTTP 回调的请求方法下拉里新增了 **DELETE**（原有 POST、PUT、PATCH、GET）。选 DELETE 时，发送的数据和签名与 POST 相同，适合让对方执行撤销类操作，比如运单取消时一并取消对方系统里的订单。一般的事件推送仍请用 POST。
+
+</Staging>
+
 ## 按规则自动合并运单
 
 收到的运单符合你定的条件时，规则可以把它自动放进一票草稿状态的[合并主运单](../waybills/consolidate)，不用每次手动勾选合并：
