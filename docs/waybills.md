@@ -369,6 +369,8 @@ GET /api/waybills/{waybillNo}/label
 - 不传 `packageId` 时，所有包裹的面单合并成一个 PDF 返回。
 - 运单（或它的某个路段）交给了自带面单的承运商（如 J&T）时，返回的是承运商的面单，草稿运单也一样。否则按适用的面单模板生成，草稿运单也能打：草稿以后还可能加包裹，所以草稿的模板面单上包裹数印成 `1 / N`。
 - 交给自带面单的承运商、但承运商还没存好这个包裹的面单时返回 `409`（`{"error":"Label not ready: …"}`，兼容信封下 `code` 为 `1009`），几秒后重试即可。典型场景：草稿合并主运单的最后一个路段已交给承运商，之后通过新增包裹接口（`POST /api/waybills/{waybillNo}/packages`）补上打好的包裹。新增包裹会让承运商重新下单，下单完成后就能取到这个包裹的面单。如果这次下单或面单上传失败，会一直返回 `409`（不会改用模板面单），直到有人处理好这次下单。
+- 每个包裹单独下单的承运商（如 J&T）给新包裹下单；整票只下一单的承运商不会下第二单，已下的单里不包含新包裹。
+- Node SDK 的 `getLabel` 遇到这种情况抛出 `TMSApiError`，`statusCode` 为 `409`。
 
 **PNG 面单**：只能打印图片的打印机（比如热敏卷纸打印机）可以加 `format=png`，返回一张 `image/png` 图片，不是 PDF。
 
@@ -378,8 +380,6 @@ GET /api/waybills/{waybillNo}/label
 | `width` | 只在 `format=png` 时有效：图片宽度，像素，200–1600 的整数，默认 `384`（58 mm 打印机，8 点/mm）。面单按原比例缩放 |
 
 不传 `packageId` 时，所有包裹的面单从上到下拼成一张 PNG。`format` 或 `width` 不合法时返回 `400`。Node SDK：`client.waybills.getLabel(waybillNo, { format: 'png', width: 384 })`。
-- 每个包裹单独下单的承运商（如 J&T）给新包裹下单；整票只下一单的承运商不会下第二单，已下的单里不包含新包裹。
-- Node SDK 的 `getLabel` 遇到这种情况抛出 `TMSApiError`，`statusCode` 为 `409`。
 
 批量打印：
 
@@ -397,7 +397,7 @@ POST /api/waybills/batch-label
 - 承运商还没给单号的包裹不列出。没有任何包裹有承运商单号时（例如没有交给承运商、由 TMS 按模板生成的面单），不返回这个响应头。
 - 批量打印接口不返回这个响应头。
 
-Node SDK 的 `waybills.getLabelWithInfo(waybillNo, params)` 返回 `{ file, subPackageNos }`，`subPackageNos` 是承运商单号数组，没有时为空数组。`getLabel` 不变。
+Node SDK 的 `waybills.getLabelWithInfo(waybillNo, params)` 返回 `{ file, subPackageNos }`，`subPackageNos` 是承运商单号数组，没有时为空数组；`getLabel` 只返回面单文件。
 
 ## 预分配单号
 
