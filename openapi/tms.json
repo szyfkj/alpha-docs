@@ -1041,6 +1041,15 @@
             "type": "boolean",
             "nullable": true
           },
+          "return_requested_at": {
+            "type": "string",
+            "nullable": true,
+            "description": "When you asked for the parcel back (POST /api/waybills/{waybillNo}/return). It is not consolidated or sent out while set."
+          },
+          "return_note": {
+            "type": "string",
+            "nullable": true
+          },
           "weight": {
             "type": "number",
             "nullable": true,
@@ -1177,6 +1186,8 @@
           "tags",
           "priority",
           "requires_signature",
+          "return_requested_at",
+          "return_note",
           "weight",
           "volume",
           "volumetric_weight",
@@ -2350,6 +2361,11 @@
           "ignore_conflicts": {
             "type": "boolean",
             "description": "`true`: record the event even when a later event already exists. The package status is then still updated."
+          },
+          "organization_unit_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Your organization unit (station or warehouse) where the event happened; it must be one of your organization's units (400 otherwise). It becomes the event's `location_address` and the waybill's latest station. An `in_transit_hub_inbound` at the end unit of the last leg of the waybill's route is recorded as `delivered` (`metadata.station_event` keeps the type sent); at any other unit, or on a waybill without a route, it stays `in_transit_hub_inbound`."
           }
         },
         "description": "Either `waybill_id` or `package_id` is required, and `event_type` or `secondary_event_type`."
@@ -4869,6 +4885,29 @@
                     "type": "string",
                     "nullable": true,
                     "format": "uuid"
+                  },
+                  "recipient_id": {
+                    "type": "string",
+                    "nullable": true,
+                    "format": "uuid"
+                  },
+                  "weight": {
+                    "type": "number",
+                    "minimum": 0,
+                    "exclusiveMinimum": true,
+                    "description": "Actual weight, kg."
+                  },
+                  "volume": {
+                    "type": "number",
+                    "minimum": 0,
+                    "exclusiveMinimum": true,
+                    "description": "Volume, m³ (what cbm rate cards bill)."
+                  },
+                  "volumetric_weight": {
+                    "type": "number",
+                    "minimum": 0,
+                    "exclusiveMinimum": true,
+                    "description": "Volumetric weight, kg."
                   }
                 }
               }
@@ -5016,6 +5055,214 @@
         }
       }
     },
+    "/api/waybills/{waybillNo}/return": {
+      "post": {
+        "tags": [
+          "Waybills"
+        ],
+        "operationId": "requestWaybillReturn",
+        "summary": "Ask for the parcel back (return to sender)",
+        "description": "For a waybill you own. The parcel is then returned to the sender instead of being consolidated or sent onward. Allowed until a consolidated shipment containing it has left the warehouse. Asking again changes nothing.",
+        "security": [
+          {
+            "signature": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "description": "Waybill number, or your own outTradeNo — both are accepted.",
+              "example": "WB2610120001"
+            },
+            "required": true,
+            "name": "waybillNo",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "note": {
+                    "type": "string",
+                    "maxLength": 500,
+                    "description": "Reason, or where to send it back to."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The return request stands.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "waybill_no": {
+                      "type": "string"
+                    },
+                    "return_requested_at": {
+                      "type": "string"
+                    },
+                    "return_note": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  },
+                  "required": [
+                    "waybill_no",
+                    "return_requested_at",
+                    "return_note"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The waybill is canceled or already returned.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid signature or session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Waybill not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The parcel has already left the warehouse.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "System error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Waybills"
+        ],
+        "operationId": "withdrawWaybillReturn",
+        "summary": "Take a return request back",
+        "description": "The parcel moves on as usual. Does nothing on a waybill with no return request.",
+        "security": [
+          {
+            "signature": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "description": "Waybill number, or your own outTradeNo — both are accepted.",
+              "example": "WB2610120001"
+            },
+            "required": true,
+            "name": "waybillNo",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "No return request stands.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "waybill_no": {
+                      "type": "string"
+                    },
+                    "return_requested_at": {
+                      "nullable": true
+                    }
+                  },
+                  "required": [
+                    "waybill_no",
+                    "return_requested_at"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid signature or session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Waybill not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "System error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/waybills/{waybillNo}/events": {
       "get": {
         "tags": [
@@ -5122,16 +5369,67 @@
             "description": "Print only this package: its ID, package number or outParcelNo.",
             "name": "packageId",
             "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "pdf",
+                "png"
+              ],
+              "description": "`pdf` (default), or `png` for printers that take images only, such as a thermal roll printer."
+            },
+            "required": false,
+            "description": "`pdf` (default), or `png` for printers that take images only, such as a thermal roll printer.",
+            "name": "format",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 200,
+              "maximum": 1600,
+              "description": "With `format=png`: the image width in pixels (default 384, a 58 mm printer at 8 dots/mm). The label keeps its proportions."
+            },
+            "required": false,
+            "description": "With `format=png`: the image width in pixels (default 384, a 58 mm printer at 8 dots/mm). The label keeps its proportions.",
+            "name": "width",
+            "in": "query"
           }
         ],
         "responses": {
           "200": {
-            "description": "The label PDF. Without packageId, the carrier labels of all packages come merged into one PDF.",
+            "description": "The label PDF, or with `format=png` one PNG. Without packageId, the labels of all packages come merged into one PDF, or stacked top to bottom in one PNG. When the waybill is handed to a carrier that provides its labels, this is that carrier's label; otherwise the label template that applies, including for a draft waybill, whose labels print the package count as `1 / N`.",
+            "headers": {
+              "X-Sub-Package-No": {
+                "description": "The carrier's tracking numbers of the labelled packages (e.g. J&T's), comma-separated in package order. Packages the carrier hasn't numbered are left out; the header is absent when none has a number.",
+                "schema": {
+                  "type": "string",
+                  "example": "JT0001234567,JT0001234568"
+                }
+              }
+            },
             "content": {
               "application/pdf": {
                 "schema": {
                   "type": "string",
                   "format": "binary"
+                }
+              },
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid `format` or `width`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
                 }
               }
             }
@@ -5167,7 +5465,7 @@
             }
           },
           "409": {
-            "description": "Label not ready: the carrier hasn't booked this package yet (e.g. a package just added to a draft consolidated waybill). Retry in a few seconds.",
+            "description": "Label not ready: the waybill is handed to a carrier that provides its labels, and that carrier hasn't stored this package's label yet (e.g. a package just added to a draft consolidated waybill). Retry in a few seconds.",
             "content": {
               "application/json": {
                 "schema": {
@@ -6271,7 +6569,7 @@
         ],
         "operationId": "createDeliveryEvent",
         "summary": "Record a delivery event",
-        "description": "Records a tracking event and moves the package status to `event_type`. Requires the `delivery.tracking` plan feature; a signed-in user also needs the `deliveries` or `scan` permission.\n\nWith `waybill_id` the event is recorded on each package of the waybill and the response carries the event of the first package. Every package is checked first: a conflict on any of them fails the request with 409 and records nothing.\n\nAn event conflicts when the package already has an event of a later stage, or any event at or after `event_time`.\n\nIf photos fail to upload, the event is still created: the response is 201 with `_podUploadError` set.",
+        "description": "Records a tracking event and moves the package status to `event_type`. Requires the `delivery.tracking` or the `agent_workbench` plan feature (the Agent Workbench carrier sync records milestones here); a signed-in user also needs the `deliveries` or `scan` permission.\n\nWith `waybill_id` the event is recorded on each package of the waybill and the response carries the event of the first package. Every package is checked first: a conflict on any of them fails the request with 409 and records nothing.\n\nAn event conflicts when the package already has an event of a later stage, or any event at or after `event_time`.\n\nIf photos fail to upload, the event is still created: the response is 201 with `_podUploadError` set.",
         "security": [
           {
             "signature": []
@@ -6335,7 +6633,7 @@
             }
           },
           "403": {
-            "description": "The plan lacks `delivery.tracking`, or the signed-in user lacks the `deliveries` and `scan` permissions.",
+            "description": "The plan has neither `delivery.tracking` nor `agent_workbench`, or the signed-in user lacks the `deliveries` and `scan` permissions.",
             "content": {
               "application/json": {
                 "schema": {
@@ -6649,6 +6947,15 @@
                     },
                     "default": [],
                     "description": "Requested add-on services. A candidate that cannot price every requested add-on is dropped."
+                  },
+                  "service_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "minItems": 1,
+                    "description": "Price only these of your services (and the sellers they are bound to). Omit to price every service of `service_type`."
                   }
                 },
                 "required": [

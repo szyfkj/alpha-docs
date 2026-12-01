@@ -52,18 +52,13 @@ customer or the warehouse:
   (surrounding spaces are trimmed; a value that already starts with `CONS-` isn't prefixed
   twice). Leg sub-waybills add `-LEG1`, `-LEG2` and so on.
 - **Left empty:** a `CONS-` number is generated for you.
-- **Already used by another waybill:** you get "This external waybill number is already in
-  use." and nothing is created.
+- **Already used by one of your organization's waybills:** you get "This external waybill
+  number is already in use." and nothing is created.
 - Searching the waybill list for the number you entered (without `CONS-`) finds the master.
 
-<Staging source="tms#347">
-
-An external waybill number only has to be unique within your organization: you get "This
-external waybill number is already in use." only when one of your own organization's waybills
-holds it. Another organization's waybill with the same number (including one assigned to you)
+An external waybill number only has to be unique within your organization. Another
+organization's waybill with the same number (including one assigned to you)
 is no conflict, and the master is created as usual.
-
-</Staging>
 
 Consolidating the same set of waybills again updates the existing draft master rather than
 creating a second one. If you enter a new number that time, the master and its legs are
@@ -83,6 +78,12 @@ dimensions are recorded as 0. The master has a package straight away, so you can
 
 With it off, the master has no package until the warehouse physically consolidates the
 goods and the consolidated package is created.
+
+Until then, the master and its leg sub-waybills have no packages, so booking them with a
+carrier through a [third-party integration](../settings/labels-integrations#third-party-integrations)
+fails with a message that the waybill has no packages to book, instead of reporting success
+without booking anything. A booking started by an [automation rule](../settings/automation)
+shows that run as failed; run it again once the package exists.
 
 ## Afterwards
 

@@ -131,14 +131,10 @@ POST /api/waybills
 
 同一个 `outTradeNo` **同时**推送两次（比如并发重试）时，先到的请求建单，后到的请求无论 `overwrite` 取什么值，都可能返回 `409`（错误码 `1003`，"Waybill already exists"）。稍后重试一次即可：重试时会找到已建的运单，按 `overwrite` 的规则处理。
 
-<Staging source="tms#347">
-
 `outTradeNo` 只需要在你的组织内唯一，"同一个 `outTradeNo`"指的是你组织自己建的运单：
 
 - 别的组织用了同一个 `outTradeNo`，不影响你建单，也不会读到或覆盖它的运单。
-- 别的组织分配给你的运单带着同一个单号时，你推送这个 `outTradeNo` 会建一票你自己的运单，不会覆盖分配来的那票，也不再被拒绝。
-
-</Staging>
+- 别的组织分配给你的运单带着同一个单号时，你推送这个 `outTradeNo` 会建一票你自己的运单，不会覆盖分配来的那票。
 
 ```http
 POST /api/waybills?overwrite=return_existing
@@ -187,7 +183,6 @@ POST /api/waybills?overwrite=return_existing
 |---|---|---|
 | `422` | `1000` | 参数校验失败，`error` 里会指出具体字段 |
 | `409` | `1003` | 运单已存在（`overwrite=reject` 时） |
-| `403` | `1000` | 该单号属于别的组织 |
 | `400` | `1000` | 寄件人地址匹配不到，或缺少寄件人电话 |
 
 同一个 `outTradeNo` 同时推送两次时，后到的请求也可能返回 `409`、错误码 `1003`，见[重复推送的处理](#重复推送的处理)。
@@ -216,11 +211,7 @@ GET /api/waybills/{waybillNo}
 
 `{waybillNo}` 既可以传系统运单号，也可以传你自己的 `outTradeNo`，系统会自动识别。
 
-<Staging source="tms#347">
-
 传外部单号时，先找你组织自己的运单；没有的话，再找别的组织分配给你的运单。分配给你的运单里有多票用同一个单号时，无法确定是哪一票，返回 `404`（运单不存在），这时请改传系统运单号。
-
-</Staging>
 
 ## 修改运单
 
@@ -228,17 +219,22 @@ GET /api/waybills/{waybillNo}
 PATCH /api/waybills/{waybillNo}
 ```
 
-只接受以下 7 个字段，传其他字段会被忽略：
+只接受以下 11 个字段，传其他字段会被忽略：
 
-`reference_no`、`notes`、`tags`、`priority`、`requires_signature`、`sender_account_id`、`product_category_id`
+`reference_no`、`notes`、`tags`、`priority`、`requires_signature`、`sender_account_id`、`product_category_id`、`recipient_id`、`weight`、`volume`、`volumetric_weight`
 
 传空对象会返回 `400 "No valid fields to update"`。
 
-需要改地址、包裹或重量？用 `overwrite=overwrite` 重新推送整张单。
+`recipient_id`（uuid）：把运单的收件地址换成该运单寄件客户已保存的某个收件人。可以单独传，也可以和其他字段一起传。
 
-<Staging source="tms#377">
+| 情况 | 返回 |
+|---|---|
+| 运单没有寄件客户，或该收件人不属于这个寄件客户 | `400` |
+| 这张运单已经下单配送 | `409` |
 
-另外新增三个测量字段，都是数字，必须大于 0：
+需要改成一个没有保存过的地址，或者改包裹？用 `overwrite=overwrite` 重新推送整张单。
+
+三个测量字段都是数字，必须大于 0：
 
 | 字段 | 含义 |
 |---|---|
@@ -251,10 +247,6 @@ PATCH /api/waybills/{waybillNo}
 改 `sender_account_id`（寄件客户）也会重新选择服务并重新计费：新客户按选出的服务计一笔费用，原客户尚未开票的待结费用被取消；传 `null` 时只取消原客户的这笔费用。已开票的费用、按报价计价的费用都不会变。
 
 重新计费在后台进行，响应返回后很快完成。
-
-</Staging>
-
-<Staging source="tms#281">
 
 只改某个包裹的实测重量、尺寸、描述、图片或装载属性，用下面的[更新包裹](#更新包裹)接口，不用重推整张单。
 
@@ -318,8 +310,6 @@ PATCH /api/waybills/{waybillNo}/packages/{packageNo}
 
 Node SDK：`client.waybills.updatePackage(waybillNo, packageNo, { weight, length, width, height, itemDesc, photos, load_properties })`。
 
-</Staging>
-
 ## 取消运单
 
 ```http
@@ -331,8 +321,6 @@ DELETE /api/waybills/{waybillNo}
 :::note
 `DELETE` 的签名字段放在 **JSON body** 里，和 `POST` 一样。
 :::
-
-<Staging source="tms#375">
 
 ## 申请退回寄件人
 
@@ -369,8 +357,6 @@ DELETE /api/waybills/{waybillNo}/return
 
 返回 `{ "waybill_no": "TH26110001", "return_requested_at": null }`。运单没有申请时调用也返回成功。签名字段和取消运单一样放在 JSON body 里。
 
-</Staging>
-
 ## 面单 PDF
 
 ```http
@@ -380,10 +366,20 @@ GET /api/waybills/{waybillNo}/label
 直接返回 `application/pdf` 二进制流，不是 JSON。可选 query 参数 `packageId` 用于只打某一个包裹的面单。
 
 - `packageId` 可以填包裹 ID、包裹号或你传的 `outParcelNo`，三者任选其一。包裹不在这张运单上返回 `404`。
-- 面单来自承运商（如 J&T）时，不传 `packageId` 会把所有包裹的承运商面单合并成一个 PDF 返回。
-- 承运商还没给包裹下单时返回 `409`（`{"error":"Label not ready: …"}`，兼容信封下 `code` 为 `1009`），几秒后重试即可。典型场景：草稿合并主运单的最后一个路段已交给承运商，之后通过新增包裹接口（`POST /api/waybills/{waybillNo}/packages`）补上打好的包裹。新增包裹会让承运商重新下单，下单完成后就能取到这个包裹的面单。草稿运单在承运商下单前没有面单。
+- 不传 `packageId` 时，所有包裹的面单合并成一个 PDF 返回。
+- 运单（或它的某个路段）交给了自带面单的承运商（如 J&T）时，返回的是承运商的面单，草稿运单也一样。否则按适用的面单模板生成，草稿运单也能打：草稿以后还可能加包裹，所以草稿的模板面单上包裹数印成 `1 / N`。
+- 交给自带面单的承运商、但承运商还没存好这个包裹的面单时返回 `409`（`{"error":"Label not ready: …"}`，兼容信封下 `code` 为 `1009`），几秒后重试即可。典型场景：草稿合并主运单的最后一个路段已交给承运商，之后通过新增包裹接口（`POST /api/waybills/{waybillNo}/packages`）补上打好的包裹。新增包裹会让承运商重新下单，下单完成后就能取到这个包裹的面单。如果这次下单或面单上传失败，会一直返回 `409`（不会改用模板面单），直到有人处理好这次下单。
 - 每个包裹单独下单的承运商（如 J&T）给新包裹下单；整票只下一单的承运商不会下第二单，已下的单里不包含新包裹。
 - Node SDK 的 `getLabel` 遇到这种情况抛出 `TMSApiError`，`statusCode` 为 `409`。
+
+**PNG 面单**：只能打印图片的打印机（比如热敏卷纸打印机）可以加 `format=png`，返回一张 `image/png` 图片，不是 PDF。
+
+| 参数 | 说明 |
+|---|---|
+| `format` | `pdf`（默认）或 `png` |
+| `width` | 只在 `format=png` 时有效：图片宽度，像素，200–1600 的整数，默认 `384`（58 mm 打印机，8 点/mm）。面单按原比例缩放 |
+
+不传 `packageId` 时，所有包裹的面单从上到下拼成一张 PNG。`format` 或 `width` 不合法时返回 `400`。Node SDK：`client.waybills.getLabel(waybillNo, { format: 'png', width: 384 })`。
 
 批量打印：
 
@@ -393,6 +389,15 @@ POST /api/waybills/batch-label
 ```
 
 单次最多 100 张，返回合并后的 PDF。
+
+单张面单接口（`GET /api/waybills/{waybillNo}/label`）会在响应头 `X-Sub-Package-No` 里带上面单上的承运商单号，不用再调一次接口去查：
+
+- 传了 `packageId`：只有这个包裹的承运商单号。
+- 没传 `packageId`：所有包裹的承运商单号，按包裹顺序用英文逗号分隔，例如 `JT0001234567,JT0001234568`。
+- 承运商还没给单号的包裹不列出。没有任何包裹有承运商单号时（例如没有交给承运商、由 TMS 按模板生成的面单），不返回这个响应头。
+- 批量打印接口不返回这个响应头。
+
+Node SDK 的 `waybills.getLabelWithInfo(waybillNo, params)` 返回 `{ file, subPackageNos }`，`subPackageNos` 是承运商单号数组，没有时为空数组；`getLabel` 只返回面单文件。
 
 ## 预分配单号
 
@@ -431,14 +436,8 @@ POST /api/waybills/allocate-number
 ```
 
 :::caution
-包裹相关接口（新增包裹、拆分包裹）**强制**使用兼容信封，永远返回 HTTP 200。接入这两个接口时务必检查 `code` 而不是 HTTP 状态码。
+包裹相关接口（新增包裹、拆分包裹、[更新包裹](#更新包裹)）**强制**使用兼容信封，永远返回 HTTP 200。接入这三个接口时务必检查 `code` 而不是 HTTP 状态码。
 :::
-
-<Staging source="tms#281">
-
-[更新包裹](#更新包裹)接口同样强制使用兼容信封。
-
-</Staging>
 
 新增包裹接口（`POST /api/waybills/{waybillNo}/packages`）成功时，`data` 除了原有字段，还会返回 `package_no`、`external_package_no` 和 `waybill_id`。`package_no` 与 `trackingNo` 是同一个系统包裹号，`external_package_no` 与 `outParcelNo` 是同一个外部包裹号。Node SDK 的 `addPackage` 返回的就是这个 `data`。
 
@@ -477,7 +476,7 @@ POST /api/waybills/allocate-number
 | `1006` | 运单不存在 |
 | `1007` | 未分配承运方 |
 | `1008` | 包裹重复 |
-| `1009` | 面单未就绪：承运商还没给包裹下单，稍后重试（见[面单 PDF](#面单-pdf)） |
+| `1009` | 面单未就绪：自带面单的承运商还没存好这个包裹的面单，稍后重试（见[面单 PDF](#面单-pdf)） |
 
 ## 运单状态
 

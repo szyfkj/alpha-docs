@@ -212,6 +212,8 @@ POST /api/quotes
 | `cargo_notes` | string | 否 | 货物备注 |
 | `addons` | array | 否 | 增值服务，每项 `{ "key": "..." }` |
 
+可选字段 `service_ids`（uuid 数组，至少 1 项）：只按你自己的这几个服务（以及绑定到它们的承运方）报价。不传时按 `service_type` 的所有服务报价。
+
 **地址对象**：
 
 | 字段 | 类型 | 必填 |
@@ -531,6 +533,170 @@ GET /api/orders/{id}/tracking
 
 `active`、`accepted`（已支付下单）、`canceled`、`expired`
 
+## 读取价格表（只读）
+
+想在自己的系统里展示或核对报价依据，可以读取组织的价格表：**服务**加上它们的**价格表**（`GET /api/rate-cards`）。服务在 TMS 的 **设置 → 服务** 里配置，接口只读。
+
+```http
+GET /api/services
+GET /api/services/{id}
+```
+
+列表按名称排序，唯一的筛选参数是 `type`（如 `ltl_transport`、`ftl_transport`）。每个服务带一个 `selector`：系统按它的 `conditions` 决定一张运单用不用这个服务，所有条件都满足才算选中。
+
+```json
+[
+  {
+    "id": "uuid",
+    "name": "泰国陆运 ≤30kg",
+    "type": "ltl_transport",
+    "pricing_method": "rate_card",
+    "minimum_spend": 0,
+    "selector": {
+      "id": "uuid",
+      "name": "泰国陆运 ≤30kg",
+      "priority": 0,
+      "conditions": [
+        { "field": "route_id", "operator": "equals", "value": "route-uuid" },
+        { "field": "chargeable_weight", "operator": "less_than_or_equal", "value": 30 }
+      ]
+    }
+  }
+]
+```
+
+例如按重量分档的线路：每一档是一个服务，条件是线路（`route_id`，即 `GET /api/waybill-routes` 列出的运单路线）加一个计费重量区间，各档的价格在对应的价格表里。
+
+| 情况 | 返回 |
+|---|---|
+| 服务没有选择条件（可以指定使用；没有任何选择条件命中的运单也会用它，排在默认服务之前） | `selector` 为 `null` |
+| `{id}` 不是你组织的服务（包括其他组织的服务、格式不对的 id） | `404 {"error":"Service not found"}` |
+
+用 Node SDK 的话，2.15.0 起可以调 `client.services.list()` 和 `client.services.get(id)`。
+
+## 用接口建价格表
+
+价格表也可以完全用接口建：先建一条**路线**，再按档位各建一个**服务**（带选择条件），最后给每个服务建一张**价格表**。路线的分段（线路段）仍然只能在 TMS 的路线设置里加。
+
+**第 1 步：建路线**
+
+```http
+POST /api/waybill-routes
+```
+
+| 字段 | 说明 |
+|---|---|
+| `code` | 必填，最多 50 个字符。在你的组织内唯一，其他组织用同一个代码不受影响 |
+| `name` | 必填，最多 100 个字符 |
+| `description` | 选填，最多 500 个字符 |
+
+```json
+{ "code": "TH-LAND", "name": "泰国陆运", "description": "7–10 天" }
+```
+
+成功返回 `201` 和新建的路线，它的 `id` 就是服务条件里的 `route_id`。
+
+**第 2 步：每个档位建一个服务**
+
+```http
+POST /api/services
+```
+
+| 字段 | 说明 |
+|---|---|
+| `name` | 必填，最多 200 个字符，在你的组织内唯一 |
+| `type` | 必填，`ltl_transport` 或 `ftl_transport` |
+| `description` | 选填，最多 500 个字符 |
+| `round_up` | 选填，`true` 表示按整公斤向上取整计费，默认 `false` |
+| `selector.conditions` | 选择条件，1 到 20 条，全部满足才选中这个服务，格式和上面读到的 `selector` 一样 |
+| `selector.priority` | 选填，整数，默认 `0` |
+
+```json
+{
+  "name": "泰国陆运 ≤30kg",
+  "type": "ltl_transport",
+  "selector": {
+    "conditions": [
+      { "field": "route_id", "operator": "equals", "value": "route-uuid" },
+      { "field": "chargeable_weight", "operator": "less_than_or_equal", "value": 30 }
+    ]
+  }
+}
+```
+
+成功返回 `201` 和新建的服务，格式和 `GET /api/services` 的一项相同。用接口建的服务都按价格表计价；自定义计价、承运商加价和附加服务仍在 TMS 的 **设置 → 服务** 里配置。
+
+不带 `selector` 的服务是组织的兜底服务：没有任何选择条件命中的运单会用它（排在默认服务之前）。所以价格表的每个档位都要带选择条件。
+
+**第 3 步：给每个服务建价格表**
+
+```http
+POST /api/rate-cards
+```
+
+`service_id` 填第 2 步返回的服务 `id`。价格表可以既不指定承运商（`contractor_id`）也不指定客户类型（`sender_account_type`）：这样的价格表是这个服务在整个组织的通用价格，没有更具体的承运商或客户类型价格表匹配时就用它。在 TMS 界面里建价格表时仍要选其中一项。
+
+**出错时**
+
+| 情况 | 返回 |
+|---|---|
+| 请求体缺字段或格式不对 | `400`，`error` 说明原因 |
+| 你的组织已有这个路线代码 | `409`，`code` 为 `route_code_exists` |
+| 你的组织已有同名服务 | `409`，`code` 为 `service_name_exists`，不会留下建了一半的服务或选择条件 |
+| 用 TMS 登录会话调用，账号没有 `System Settings` 权限（权限页面只显示英文） | `403` |
+
+用 Node SDK 的话，2.29.0 起可以调 `client.waybillRoutes.create(...)` 和 `client.services.create(...)`。
+
+### 按货物类别定价：用接口管理货物类别
+
+不同货物价格不同时，每种价格是一个服务，它的选择条件测试运单的**货物类别**。货物类别除了在 TMS 的设置页面里录入，也可以用签名调用来建、改、删。
+
+```http
+POST   /api/product-categories
+PATCH  /api/product-categories/{id}
+DELETE /api/product-categories/{id}
+```
+
+**建货物类别**（`POST`）
+
+| 字段 | 说明 |
+|---|---|
+| `name` | 必填，最多 100 个字符。同一层级（同一个上级类别下，或都是顶级类别）不能重名 |
+| `parent_id` | 选填，上级类别的 `id`；不填就是顶级类别 |
+| `description` | 选填，最多 500 个字符 |
+| `is_active` | 选填，默认 `true` |
+| `sort_order` | 选填，同级之间的排序 |
+| `allowed_service_ids` | 选填，这类货物可以走的服务 `id` 列表；不填表示所有服务都可以。子类别没有自己的列表时，沿用最近一级上级类别的 |
+
+```json
+{ "name": "带电产品", "allowed_service_ids": ["service-uuid"] }
+```
+
+成功返回 `201` 和新建的类别，它的 `id` 用在服务的选择条件里：
+
+```json
+{ "field": "product_category", "operator": "equals", "value": "category-uuid" }
+```
+
+条件测试的类别也覆盖它下面所有的子类别。建运单或调 `POST /api/shipping-fee` 时传 `product_category_id`，选择条件就能按它选中服务。
+
+**改货物类别**（`PATCH`）：请求体可以只带要改的字段，字段和建类别时一样。改 `parent_id` 会把类别移到新的上级下面，不能移到它自己或它的子类别下面。`allowed_service_ids` 传 `[]` 会清空这个类别自己的列表，之后沿用上级类别的（上级也没有就是所有服务都可以），而不是“哪个服务都不能走”。
+
+**删货物类别**（`DELETE`）：连同它下面的所有子类别一起删除。已经用了这个类别的运单不再关联它。
+
+**出错时**
+
+| 情况 | 返回 |
+|---|---|
+| 建类别时同一层级已有同名类别 | `409`，`code` 为 `category_name_exists` |
+| 改类别时新名字或新上级下已有同名类别 | `409`，`code` 为 `category_name_exists`，类别不受影响 |
+| 请求体缺字段或格式不对 | `400`，`error` 说明原因 |
+| `parent_id` 不是你组织的类别 | `400`，不会建出类别 |
+| `allowed_service_ids` 里有不是你组织的服务 | `400`，`error` 列出这些服务 `id`；建类别时不会建出类别，改类别时什么都不改，改正后重发即可 |
+| 改或删时 `{id}` 不是你组织的类别 | `404`，那个类别不受影响 |
+
+用 Node SDK 的话，可以调 `client.productCategories.create(...)`、`client.productCategories.update(id, ...)` 和 `client.productCategories.delete(id)`。
+
 ---
 
 ## 查询运单轨迹
@@ -596,7 +762,7 @@ GET /api/waybills/{waybillNo}/events
 POST /api/delivery-events
 ```
 
-需要 `delivery.tracking` 套餐功能。
+需要 `delivery.tracking` 或 `agent_workbench` 套餐功能，开通任一即可。两者都没有时返回 `403`，错误里写的是 `delivery.tracking`。
 
 ```json
 {
@@ -636,8 +802,6 @@ POST /api/delivery-events
 - 传 `package_id` 时，事件只记录在这个包裹上（同时传了 `waybill_id` 也以 `package_id` 为准）。
 - 传 `waybill_id` 时，事件记录在运单的每个包裹上。系统先检查所有包裹：任何一个包裹冲突就返回 `409`，**一个事件也不记录**；传 `"ignore_conflicts": true` 则不做冲突检查，照常记录。`201` 的响应体是第一个包裹（按创建先后）的事件。
 
-<Staging source="tms#376">
-
 ### 回传事件发生的网点
 
 请求里可以加 `organization_unit_id`：事件发生的网点（站点或仓库），取值见 `GET /api/organization-units`。它必须是你自己组织的网点，否则返回 `400`，什么都不记录。
@@ -664,9 +828,7 @@ POST /api/delivery-events
 | A→B→C | C | `delivered` |
 | 没有线路 | 任意 | `in_transit_hub_inbound` |
 
-是否算终点按回传时的线路判断，之后改线路不会改写已记录的事件。不传 `organization_unit_id` 时，行为和以前完全一样。仓库系统不知道运单线路时，可以把每次入库都回传为 `in_transit_hub_inbound` 并带上网点，由 TMS 判断是否已送达。
-
-</Staging>
+是否算终点按回传时的线路判断，之后改线路不会改写已记录的事件。不传 `organization_unit_id` 时，事件按你传的 `event_type` 原样记录，不做这个判断。仓库系统不知道运单线路时，可以把每次入库都回传为 `in_transit_hub_inbound` 并带上网点，由 TMS 判断是否已送达。
 
 ### 跨境里程碑
 

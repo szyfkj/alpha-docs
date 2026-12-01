@@ -234,10 +234,12 @@ Accept-Language: zh
 |---|---|
 | `/api/waybills` | `waybills` |
 | `/api/load-planning` | `delivery.planning` |
-| `/api/delivery-events` | `delivery.tracking` |
+| `/api/delivery-events` | `delivery.tracking` 或 `agent_workbench`（任一） |
 | `/api/sender-accounts` | `sender_accounts` |
 
 `/api/organizations`、`/api/address/resolve`、`/api/regions`，以及全部报价与订单跟踪接口**不受套餐限制**。
+
+`/api/delivery-events` 开通 `delivery.tracking` **或** `agent_workbench` 任一套餐功能即可调用。两者都没有时返回 `403`，错误里写的是 `delivery.tracking`。
 
 ## 排查
 
