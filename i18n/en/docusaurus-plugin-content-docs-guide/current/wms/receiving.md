@@ -9,17 +9,56 @@ sidebar_position: 2
 Warehouse staff receive packages on their phone: **Warehouse Worker** home → **Inbound**
 (receive, measure, and place package in storage). Pick the warehouse, scan or type the
 tracking number, fill in dimensions, weight and photos, then scan or type the code of the
-storage location under **Location** and tap **Receive Package**.
-
-<Staging source="wms#16">
+storage location under **Temporary location** and tap **Receive Package**. Once the
+dimensions and weight are filled in, a **Recommended location** shows next to it, and if it
+differs from the temporary location, receiving the package creates a move task. See
+[Recommended locations and move tasks](./move-tasks.md).
 
 For roles other than **Warehouse Worker** (such as **Manager** or **Administrator**),
 **Inbound** opens with the warehouse already selected when there's only one to choose:
 the one warehouse assigned to the account or, failing that, the only warehouse the account
 can see. The location this device last used in that warehouse is filled in too. You can
-still switch to another warehouse; with several to choose from, you pick one as before.
+switch to another warehouse; with several to choose from, you pick one yourself.
 
-</Staging>
+## Receiving notes
+
+What you type under **Notes** in **Inbound** is saved on the package: in **Inventory**, tap
+the package's eye icon and the **Package Details** show it under **Notes**, where you
+can also edit it. When the same package is received again, the new note is added to the
+existing notes on a new line; a note that is already there isn't added twice.
+
+The note also goes into the waybill's remark in the TMS. A new waybill is created with it.
+For a waybill the customer has already ordered, the note is added to the existing remark on
+a new line; the customer's own text and the item description stay as they were.
+
+A note entered in **Scan Inbound** is also added to the package's notes when the package has
+already been received in this warehouse. In the TMS it is recorded on the
+arrived-at-hub event only.
+
+## Measurements sent to the TMS
+
+When the warehouse is connected to a TMS, tapping **Receive Package** also writes the weight
+and dimensions entered while receiving to the package in the TMS. They replace the values
+already there, including ones the customer entered when ordering. The TMS recalculates the
+waybill's totals and charges from them. In the TMS waybill details, the
+[Packages](../tms/waybills/detail.md#packages) section shows the warehouse's measurements.
+
+Only the values entered while receiving are replaced; the others stay as they were, and
+nothing changes when none were entered. For a waybill with several packages, each package
+gets its own values. If the update fails (for example, the TMS can't be reached), the
+receive still completes without an error.
+
+## Package details
+
+In **Inventory**, tap a package's eye icon to open its **Package Details**:
+
+- When the package has been consolidated into a box, **Consolidated Into** shows the box's
+  package number.
+- For a box made by a consolidation, **Consolidated packages (n)** lists the original
+  packages in it; filter them with **Search package number**.
+- When the TMS has no weight and dimensions for the package (for example, an original
+  package that went into a box), the weight and volume recorded in the WMS at receiving are
+  shown, marked "(WMS record at receiving)".
 
 ## Which locations accept packages
 
@@ -33,32 +72,14 @@ location) and locations that are **Reserved** or under **Maintenance** can't be 
 receiving. To receive into such a location, ask an administrator to change its type to
 **Bin** or set its status back to **Available**.
 
-When the code doesn't exist in the selected warehouse, the hint under **Location** says
-"Unknown location: B-01-01".
+When the code doesn't exist in the selected warehouse, the hint under **Temporary location**
+says "Unknown location: B-01-01".
 
-<Staging source="wms#11">
-
-When the location exists but can't take packages, the hint under **Location** and the error
-after tapping **Receive Package** say why, instead of "Unknown location":
+When the location exists but can't take packages, the hint under **Temporary location** and the
+error after tapping **Receive Package** say why:
 
 - Wrong type: "B-01-01 is type Rack. Packages can only be received into Bin locations."
 - Unusable status: "B-01-01 has status Maintenance and can't receive packages."
-
-"Unknown location" now only appears when the selected warehouse has no location with that
-code.
-
-</Staging>
-
-<Staging source="wms#26">
-
-**Location** is renamed **Temporary location** and works as before. Once the dimensions
-and weight are filled in, a **Recommended location** shows next to it, and if it differs
-from the temporary location, receiving the package creates a move task. See
-[Recommended locations and move tasks](./move-tasks.md).
-
-</Staging>
-
-<Staging source="wms#48">
 
 ## Printing the storage label
 
@@ -76,20 +97,13 @@ when you open **Inbound** again.
 The barcode label printed by **No barcode — generate label** shows only the generated
 number, with no location. It prints whether or not **Print label** is ticked.
 
-</Staging>
-
 ## Scan Inbound
 
 To tell the TMS a package has arrived without measuring or storing it, use **Warehouse
 Worker** home → **Quick Actions** → **Scan Inbound** (Quick scan — notify TMS of package
 arrival). Scan or type the package number and tap **Confirm Inbound**. On success it says
-"C0MC14661154 scanned in", and the package gets an arrived-at-hub event in the TMS. The package must already have been received in this warehouse
-with **Inbound**.
-
-<Staging source="wms#19">
-
-**Scan Inbound** no longer needs the package to have been received in this warehouse first.
-A package this warehouse hasn't received is looked up in the TMS organizations mapped to
+"C0MC14661154 scanned in", and the package gets an arrived-at-hub event in the TMS. The package doesn't need to have been received in this warehouse first:
+a package this warehouse hasn't received is looked up in the TMS organizations mapped to
 your warehouse (for accounts with no assigned warehouse, such as the owner or an
 administrator, the organizations mapped to any of the company's warehouses):
 
@@ -106,12 +120,9 @@ administrator, the organizations mapped to any of the company's warehouses):
   any TMS organization — ask an admin to map it under Settings → API Keys".
 
 A quick scan doesn't create a receiving record in this warehouse; to measure, photograph and
-store a package, use **Inbound** as before. Error messages appear in the app's language.
-**Scan Outbound** still only works for packages received in this warehouse.
-
-</Staging>
-
-<Staging source="wms#62">
+store a package, use **Inbound**. Error messages appear in the app's language.
+**Scan Outbound** only works for packages received in this warehouse. After a scan out,
+the package is also **Shipped Out** in the WMS and leaves its location.
 
 **Scan Inbound** and **Scan Outbound** also accept the carrier number of a package in this
 warehouse, in any case. The WMS knows the carrier number (the sub-package number in the TMS)
@@ -121,10 +132,6 @@ success message shows the WMS package number, for example "DEMO-0001 scanned in"
 carrier number matches more than one package, it says "DEMO-0001 matches more than one
 package — scan the WMS package number" and nothing is scanned; scan the WMS package number
 instead.
-
-</Staging>
-
-<Staging source="wms#21">
 
 ## TMS tracking
 
@@ -137,4 +144,3 @@ receiving. Receiving the same package again adds another one.
 If the event can't be added (for example, the TMS can't be reached), the receive still
 completes without an error.
 
-</Staging>
