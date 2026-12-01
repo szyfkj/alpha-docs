@@ -14,13 +14,10 @@ When you carry out a **Consolidate** task from the phone's **Warehouse Worker** 
 - **Wt (kg)** is required, above 0.
 
 What's still missing is listed under the button, for example "Missing: box size (L×W×H),
-box weight", and **Finish packing** stays disabled until it's filled in. As before, the box
-also needs packages in it ("no packages in this box") and a photo under **BOX PHOTOS (show
-the label)**.
+box weight", and **Finish packing** stays disabled until it's filled in. The box
+also needs packages in it ("no packages in this box") and a photo under **BOX PHOTOS**.
 
-The size and weight are sent to the TMS with the new package. Before, a box could be
-finished without them, and the new package reached the TMS with no measurements. Boxes
-already finished are not affected.
+The size and weight are sent to the TMS with the new package.
 
 ## Printing the TMS label
 
@@ -39,8 +36,16 @@ label from the TMS's own template. The progress shows under the box:
   label.
 - Any other error shows as "Shipping label:" followed by the reason.
 
-For a finished box, the printer button prints the TMS label instead of the WMS box label.
-Before a box is finished, **Add box** still prints the WMS box label, as before.
+For a finished box, the printer button prints the TMS label. **Add box** prints nothing;
+before a box is finished, its
+printer button prints the WMS box label.
+
+When a box's label is still being fetched and hasn't printed, tapping **Finish packing** on
+another box, or completing the task, first asks **Label not printed yet**, for example "The
+shipping label of DEMO-CONS-0001 hasn't printed yet. Finish this box anyway?". Tap **Keep
+waiting** to stay on the page, or **Finish packing** (**Complete**) to go on. Once the task
+is complete, a label that hasn't printed no longer prints by itself; reprint it from the box
+later.
 
 ## Scanning carrier numbers to verify and pack
 
@@ -60,6 +65,6 @@ WMS package number, for example "Verified DEMO-CONS-0001".
 - A carrier number that matches more than one package: "DEMO-0001 matches more than one
   package — scan the WMS package number". The page doesn't pick one; scan the WMS package
   number instead.
-- A number that matches nothing: as before, "DEMO-0001 is not part of this task — do not mix
+- A number that matches nothing: "DEMO-0001 is not part of this task — do not mix
   it in".
 

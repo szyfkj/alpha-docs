@@ -32,5 +32,4 @@ These accounts can't be set to **Inactive** or **Suspended**; saving shows an er
 
 ## Permission changes
 
-Roles no longer have a **Delete Users** permission. Roles that were granted it before no
-longer show it in their permission list.
+Roles have no **Delete Users** permission.
