@@ -2,7 +2,6 @@
 id: mobile-sign-out
 title: Going back and signing out on the phone
 sidebar_position: 3
-staging: wms#18
 ---
 
 # Going back and signing out on the phone
@@ -15,8 +14,8 @@ sign in again to receive or move packages on this device."
 - Tap **Cancel** to close the dialog and stay on the home page. Pressing back again shows
   the dialog again.
 
-Pressing back on a task page such as **Inbound** or **Move** still returns straight to the
+Pressing back on a task page such as **Inbound** or **Move** returns straight to the
 home page, with no dialog.
 
-Back on the home page no longer closes the app or drops you on the sign-in page; to leave,
+Back on the home page doesn't close the app or drop you on the sign-in page; to leave,
 tap **Sign out** in the dialog.

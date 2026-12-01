@@ -2,7 +2,6 @@
 id: mobile-pick
 title: Picking
 sidebar_position: 6
-staging: wms#49
 ---
 
 # Picking
@@ -39,16 +38,12 @@ sorted by location and shows where each package is now. A pick has three steps:
 
 Progress is saved on every scan, so the same task can be continued on another phone.
 
-<Staging source="wms#74">
-
 The phone remembers the locations of its last pick in this warehouse: step 1 opens with the
 staging location from the last time **Start picking** succeeded on this phone, and step 3
 opens with the target location from the last time **Finish pick** succeeded. If it's right,
 just tap the button; to use another location, scan or type it instead. Staging and target are
 remembered separately and only on this phone, so on another phone or in another warehouse
 the fields start empty.
-
-</Staging>
 
 ## Finishing early
 
@@ -67,51 +62,39 @@ The consolidation task created when a pick ends appears under **Consolidate**. I
 **Collect & verify**: the packages are already at the target location, so there's no move
 step first. A pick created on the web console creates a **Consolidate & Store** task.
 
-## Consolidation tasks no longer start with a move
-
-New **Consolidate & Store** and **Consolidate & Ship** tasks (including those created on the
-web console) no longer have the move step at the start:
+**Consolidate & Store** and **Consolidate & Ship** tasks (including those created on the web
+console) have no move step at the start:
 
 - **Consolidate & Store**: Consolidate → Move;
 - **Consolidate & Ship**: Consolidate → Outbound.
 
-Tasks created earlier keep their steps.
-
-<Staging source="wms#56">
-
-## Consolidations from the TMS start with a pick, by route
+## Consolidations from the TMS, by route
 
 When the TMS hands a master waybill's consolidation to the WMS, the WMS picks the
 consolidation workflow by the master waybill's TMS route. You choose each route's workflow
-on the web console under **Settings → API Keys**, in **Consolidation by route**; routes not
-listed use the default, **Pick → Consolidate**.
+on the web console under **Settings → API Keys**, in **Consolidation by route**, which also
+lists each workflow's steps; routes not listed use the default, **Pick → Consolidate**.
 
 - **Pick → Consolidate** and **Pick → Consolidate → Relocate** (including routes not listed):
   a pick task is created first. It appears under **Pick** on the phone, and you pick it in the
-  three steps above. When the pick finishes, the consolidation task is created. It starts at
-  **Consolidate**, with no move step first:
-  - Pick → Consolidate: consolidate → move to storage;
-  - Pick → Consolidate → Relocate: consolidate → move to storage → relocate in the same
-    warehouse.
+  three steps above. When the pick finishes, the consolidation task is created:
+  consolidate → move to storage.
 - **Consolidate** and **Consolidate → Relocate**: the consolidation task is created directly,
-  without a pick.
+  without a pick: consolidate → move to storage.
+
+**Move to storage** puts the new box away. Its destination is filled in with the location
+this phone last used for that step of the same kind of task in this warehouse; to use another
+location, scan or type it.
 
 Packages the TMS adds while the pick is open go into that pick task. The WMS notifies the TMS
-as soon as the consolidate step is done; later moves don't hold up its outbound. Tasks
-created earlier keep their steps.
-
-</Staging>
-
-<Staging source="wms#65">
+as soon as the consolidate step is done; the move to storage and the relocation don't hold up
+its outbound.
 
 ## The relocation is a move task of its own
 
-On **Pick → Consolidate → Relocate** and **Consolidate → Relocate** routes, the relocation is
-no longer a step of the consolidation task. It becomes a separate move task, created when the
-consolidation task completes:
-
-- Pick → Consolidate → Relocate: the consolidation task is consolidate → move to storage;
-- Consolidate → Relocate: the consolidation task is consolidate only.
+On **Pick → Consolidate → Relocate** and **Consolidate → Relocate** routes, the relocation
+isn't a step of the consolidation task. It is a separate move task, created when the
+consolidation task completes.
 
 When the consolidation task completes, the WMS creates one pending move task for each new box,
 named "Relocate &lt;box number&gt; - TMS outbound &lt;master waybill number&gt;". It appears on
@@ -119,26 +102,3 @@ the phone's **Move** page under **Move tasks**, with the box's current location.
 console's **Workflows** page its type is **Move Location** and its status **Pending**. The
 worker scans the box and the destination location; once the box is moved, the move task is
 complete.
-
-Completing the consolidation task no longer completes the relocation with it. Consolidation
-tasks created before this change keep their steps, with the relocation inside.
-
-</Staging>
-
-<Staging source="wms#73">
-
-## Consolidate routes also move the box to storage
-
-On **Consolidate** and **Consolidate → Relocate** routes, the consolidation task now has a
-**move to storage** step after consolidate, so the new box is put away as on
-**Pick → Consolidate**:
-
-- Consolidate: consolidate → move to storage;
-- Consolidate → Relocate: consolidate → move to storage; the relocation is still a separate
-  move task, created when the consolidation task completes (see the previous section).
-
-The WMS notifies the TMS as soon as the consolidate step is done; the move to storage doesn't
-hold up its outbound. The steps listed in **Consolidation by route** under
-**Settings → API Keys** change to match. Consolidation tasks created earlier keep their steps.
-
-</Staging>
