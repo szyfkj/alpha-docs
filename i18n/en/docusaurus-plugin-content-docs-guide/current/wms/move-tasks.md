@@ -117,3 +117,13 @@ and leaves the list.
 
 Moving a package that has an open move task completes that task even if you scanned the
 package directly instead of tapping the task, and no extra workflow is created.
+
+<Staging source="wms#77">
+
+This applies only to a move task that lists that one package. The move tasks created at
+receive and after a consolidation list one package each, but a move task created on the
+console's **Workflows** page can list several. Scanning one of its packages and moving it
+moves only that package, in a workflow of its own; the task stays open and its other
+packages keep their locations.
+
+</Staging>
