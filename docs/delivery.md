@@ -212,11 +212,7 @@ POST /api/quotes
 | `cargo_notes` | string | 否 | 货物备注 |
 | `addons` | array | 否 | 增值服务，每项 `{ "key": "..." }` |
 
-<Staging source="tms#357">
-
-新增可选字段 `service_ids`（uuid 数组，至少 1 项）：只按你自己的这几个服务（以及绑定到它们的承运方）报价。不传时照旧，按 `service_type` 的所有服务报价。
-
-</Staging>
+可选字段 `service_ids`（uuid 数组，至少 1 项）：只按你自己的这几个服务（以及绑定到它们的承运方）报价。不传时按 `service_type` 的所有服务报价。
 
 **地址对象**：
 
@@ -537,8 +533,6 @@ GET /api/orders/{id}/tracking
 
 `active`、`accepted`（已支付下单）、`canceled`、`expired`
 
-<Staging source="tms#358">
-
 ## 读取价格表（只读）
 
 想在自己的系统里展示或核对报价依据，可以读取组织的价格表：**服务**加上它们的**价格表**（`GET /api/rate-cards`）。服务在 TMS 的 **设置 → 服务** 里配置，接口只读。
@@ -579,10 +573,6 @@ GET /api/services/{id}
 | `{id}` 不是你组织的服务（包括其他组织的服务、格式不对的 id） | `404 {"error":"Service not found"}` |
 
 用 Node SDK 的话，2.15.0 起可以调 `client.services.list()` 和 `client.services.get(id)`。
-
-</Staging>
-
-<Staging source="tms#396">
 
 ## 用接口建价格表
 
@@ -657,13 +647,9 @@ POST /api/rate-cards
 
 用 Node SDK 的话，2.29.0 起可以调 `client.waybillRoutes.create(...)` 和 `client.services.create(...)`。
 
-</Staging>
-
-<Staging source="tms#399">
-
 ### 按货物类别定价：用接口管理货物类别
 
-不同货物价格不同时，每种价格是一个服务，它的选择条件测试运单的**货物类别**。货物类别现在也可以用签名调用来建、改、删，不必再到 TMS 的设置页面里手动录入。
+不同货物价格不同时，每种价格是一个服务，它的选择条件测试运单的**货物类别**。货物类别除了在 TMS 的设置页面里录入，也可以用签名调用来建、改、删。
 
 ```http
 POST   /api/product-categories
@@ -710,8 +696,6 @@ DELETE /api/product-categories/{id}
 | 改或删时 `{id}` 不是你组织的类别 | `404`，那个类别不受影响 |
 
 用 Node SDK 的话，可以调 `client.productCategories.create(...)`、`client.productCategories.update(id, ...)` 和 `client.productCategories.delete(id)`。
-
-</Staging>
 
 ---
 
@@ -778,13 +762,7 @@ GET /api/waybills/{waybillNo}/events
 POST /api/delivery-events
 ```
 
-需要 `delivery.tracking` 套餐功能。
-
-<Staging source="tms#366">
-
-开通了 `agent_workbench` 套餐功能的组织，即使没有 `delivery.tracking` 也可以调用这个接口。两者都没有时返回 `403`，错误里写的是 `delivery.tracking`。登录用户调用时，权限要求不变。
-
-</Staging>
+需要 `delivery.tracking` 或 `agent_workbench` 套餐功能，开通任一即可。两者都没有时返回 `403`，错误里写的是 `delivery.tracking`。
 
 ```json
 {
@@ -824,8 +802,6 @@ POST /api/delivery-events
 - 传 `package_id` 时，事件只记录在这个包裹上（同时传了 `waybill_id` 也以 `package_id` 为准）。
 - 传 `waybill_id` 时，事件记录在运单的每个包裹上。系统先检查所有包裹：任何一个包裹冲突就返回 `409`，**一个事件也不记录**；传 `"ignore_conflicts": true` 则不做冲突检查，照常记录。`201` 的响应体是第一个包裹（按创建先后）的事件。
 
-<Staging source="tms#376">
-
 ### 回传事件发生的网点
 
 请求里可以加 `organization_unit_id`：事件发生的网点（站点或仓库），取值见 `GET /api/organization-units`。它必须是你自己组织的网点，否则返回 `400`，什么都不记录。
@@ -852,9 +828,7 @@ POST /api/delivery-events
 | A→B→C | C | `delivered` |
 | 没有线路 | 任意 | `in_transit_hub_inbound` |
 
-是否算终点按回传时的线路判断，之后改线路不会改写已记录的事件。不传 `organization_unit_id` 时，行为和以前完全一样。仓库系统不知道运单线路时，可以把每次入库都回传为 `in_transit_hub_inbound` 并带上网点，由 TMS 判断是否已送达。
-
-</Staging>
+是否算终点按回传时的线路判断，之后改线路不会改写已记录的事件。不传 `organization_unit_id` 时，事件按你传的 `event_type` 原样记录，不做这个判断。仓库系统不知道运单线路时，可以把每次入库都回传为 `in_transit_hub_inbound` 并带上网点，由 TMS 判断是否已送达。
 
 ### 跨境里程碑
 
