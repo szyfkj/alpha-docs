@@ -48,6 +48,18 @@ nothing changes when none were entered. For a waybill with several packages, eac
 gets its own values. If the update fails (for example, the TMS can't be reached), the
 receive still completes without an error.
 
+## Package details
+
+In **Inventory**, tap a package's eye icon to open its **Package Details**:
+
+- When the package has been consolidated into a box, **Consolidated Into** shows the box's
+  package number.
+- For a box made by a consolidation, **Consolidated packages (n)** lists the original
+  packages in it; filter them with **Search package number**.
+- When the TMS has no weight and dimensions for the package (for example, an original
+  package that went into a box), the weight and volume recorded in the WMS at receiving are
+  shown, marked "(WMS record at receiving)".
+
 ## Which locations accept packages
 
 A package can only be received into a location that is both:
@@ -109,7 +121,8 @@ administrator, the organizations mapped to any of the company's warehouses):
 
 A quick scan doesn't create a receiving record in this warehouse; to measure, photograph and
 store a package, use **Inbound**. Error messages appear in the app's language.
-**Scan Outbound** only works for packages received in this warehouse.
+**Scan Outbound** only works for packages received in this warehouse. After a scan out,
+the package is also **Shipped Out** in the WMS and leaves its location.
 
 **Scan Inbound** and **Scan Outbound** also accept the carrier number of a package in this
 warehouse, in any case. The WMS knows the carrier number (the sub-package number in the TMS)
