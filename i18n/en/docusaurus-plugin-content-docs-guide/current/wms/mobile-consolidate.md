@@ -2,7 +2,6 @@
 id: mobile-consolidate
 title: Packing boxes on the phone
 sidebar_position: 5
-staging: wms#33
 ---
 
 # Packing boxes on the phone
@@ -23,8 +22,6 @@ The size and weight are sent to the TMS with the new package. Before, a box coul
 finished without them, and the new package reached the TMS with no measurements. Boxes
 already finished are not affected.
 
-<Staging source="wms#39">
-
 ## Printing the TMS label
 
 After you tap **Finish packing**, the phone fetches that box's label from the TMS: the
@@ -44,10 +41,6 @@ label from the TMS's own template. The progress shows under the box:
 
 For a finished box, the printer button prints the TMS label instead of the WMS box label.
 Before a box is finished, **Add box** still prints the WMS box label, as before.
-
-</Staging>
-
-<Staging source="wms#62">
 
 ## Scanning carrier numbers to verify and pack
 
@@ -70,4 +63,3 @@ WMS package number, for example "Verified DEMO-CONS-0001".
 - A number that matches nothing: as before, "DEMO-0001 is not part of this task — do not mix
   it in".
 
-</Staging>

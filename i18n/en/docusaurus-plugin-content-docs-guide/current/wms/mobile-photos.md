@@ -2,7 +2,6 @@
 id: mobile-photos
 title: Task photos on the phone
 sidebar_position: 4
-staging: wms#31
 ---
 
 # Task photos on the phone

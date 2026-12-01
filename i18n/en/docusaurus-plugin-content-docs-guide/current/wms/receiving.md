@@ -11,17 +11,11 @@ Warehouse staff receive packages on their phone: **Warehouse Worker** home → *
 tracking number, fill in dimensions, weight and photos, then scan or type the code of the
 storage location under **Location** and tap **Receive Package**.
 
-<Staging source="wms#16">
-
 For roles other than **Warehouse Worker** (such as **Manager** or **Administrator**),
 **Inbound** opens with the warehouse already selected when there's only one to choose:
 the one warehouse assigned to the account or, failing that, the only warehouse the account
 can see. The location this device last used in that warehouse is filled in too. You can
 still switch to another warehouse; with several to choose from, you pick one as before.
-
-</Staging>
-
-<Staging source="wms#30">
 
 ## Receiving notes
 
@@ -38,10 +32,6 @@ A note entered in **Scan Inbound** is also added to the package's notes when the
 already been received in this warehouse. In the TMS it is still recorded on the
 arrived-at-hub event only.
 
-</Staging>
-
-<Staging source="wms#23">
-
 ## Measurements sent to the TMS
 
 When the warehouse is connected to a TMS, tapping **Receive Package** also writes the weight
@@ -54,8 +44,6 @@ Only the values entered while receiving are replaced; the others stay as they we
 nothing changes when none were entered. For a waybill with several packages, each package
 gets its own values. If the update fails (for example, the TMS can't be reached), the
 receive still completes without an error.
-
-</Staging>
 
 ## Which locations accept packages
 
@@ -72,8 +60,6 @@ receiving. To receive into such a location, ask an administrator to change its t
 When the code doesn't exist in the selected warehouse, the hint under **Location** says
 "Unknown location: B-01-01".
 
-<Staging source="wms#11">
-
 When the location exists but can't take packages, the hint under **Location** and the error
 after tapping **Receive Package** say why, instead of "Unknown location":
 
@@ -83,18 +69,10 @@ after tapping **Receive Package** say why, instead of "Unknown location":
 "Unknown location" now only appears when the selected warehouse has no location with that
 code.
 
-</Staging>
-
-<Staging source="wms#26">
-
 **Location** is renamed **Temporary location** and works as before. Once the dimensions
 and weight are filled in, a **Recommended location** shows next to it, and if it differs
 from the temporary location, receiving the package creates a move task. See
 [Recommended locations and move tasks](./move-tasks.md).
-
-</Staging>
-
-<Staging source="wms#48">
 
 ## Printing the storage label
 
@@ -112,8 +90,6 @@ when you open **Inbound** again.
 The barcode label printed by **No barcode — generate label** shows only the generated
 number, with no location. It prints whether or not **Print label** is ticked.
 
-</Staging>
-
 ## Scan Inbound
 
 To tell the TMS a package has arrived without measuring or storing it, use **Warehouse
@@ -121,8 +97,6 @@ Worker** home → **Quick Actions** → **Scan Inbound** (Quick scan — notify 
 arrival). Scan or type the package number and tap **Confirm Inbound**. On success it says
 "C0MC14661154 scanned in", and the package gets an arrived-at-hub event in the TMS. The package must already have been received in this warehouse
 with **Inbound**.
-
-<Staging source="wms#19">
 
 **Scan Inbound** no longer needs the package to have been received in this warehouse first.
 A package this warehouse hasn't received is looked up in the TMS organizations mapped to
@@ -145,10 +119,6 @@ A quick scan doesn't create a receiving record in this warehouse; to measure, ph
 store a package, use **Inbound** as before. Error messages appear in the app's language.
 **Scan Outbound** still only works for packages received in this warehouse.
 
-</Staging>
-
-<Staging source="wms#62">
-
 **Scan Inbound** and **Scan Outbound** also accept the carrier number of a package in this
 warehouse, in any case. The WMS knows the carrier number (the sub-package number in the TMS)
 only for boxes whose TMS label it has fetched: boxes packed on the phone whose label arrived
@@ -157,10 +127,6 @@ success message shows the WMS package number, for example "DEMO-0001 scanned in"
 carrier number matches more than one package, it says "DEMO-0001 matches more than one
 package — scan the WMS package number" and nothing is scanned; scan the WMS package number
 instead.
-
-</Staging>
-
-<Staging source="wms#21">
 
 ## TMS tracking
 
@@ -173,4 +139,3 @@ receiving. Receiving the same package again adds another one.
 If the event can't be added (for example, the TMS can't be reached), the receive still
 completes without an error.
 
-</Staging>

@@ -2,7 +2,6 @@
 id: mobile-photos
 title: 手机端作业照片
 sidebar_position: 4
-staging: wms#31
 ---
 
 # 手机端作业照片

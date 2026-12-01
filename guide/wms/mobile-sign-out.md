@@ -2,7 +2,6 @@
 id: mobile-sign-out
 title: 手机端返回与退出登录
 sidebar_position: 3
-staging: wms#18
 ---
 
 # 手机端返回与退出登录

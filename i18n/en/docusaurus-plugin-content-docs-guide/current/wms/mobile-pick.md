@@ -2,7 +2,6 @@
 id: mobile-pick
 title: Picking
 sidebar_position: 6
-staging: wms#49
 ---
 
 # Picking
@@ -39,16 +38,12 @@ sorted by location and shows where each package is now. A pick has three steps:
 
 Progress is saved on every scan, so the same task can be continued on another phone.
 
-<Staging source="wms#74">
-
 The phone remembers the locations of its last pick in this warehouse: step 1 opens with the
 staging location from the last time **Start picking** succeeded on this phone, and step 3
 opens with the target location from the last time **Finish pick** succeeded. If it's right,
 just tap the button; to use another location, scan or type it instead. Staging and target are
 remembered separately and only on this phone, so on another phone or in another warehouse
 the fields start empty.
-
-</Staging>
 
 ## Finishing early
 
@@ -77,8 +72,6 @@ web console) no longer have the move step at the start:
 
 Tasks created earlier keep their steps.
 
-<Staging source="wms#56">
-
 ## Consolidations from the TMS start with a pick, by route
 
 When the TMS hands a master waybill's consolidation to the WMS, the WMS picks the
@@ -100,10 +93,6 @@ Packages the TMS adds while the pick is open go into that pick task. The WMS not
 as soon as the consolidate step is done; later moves don't hold up its outbound. Tasks
 created earlier keep their steps.
 
-</Staging>
-
-<Staging source="wms#65">
-
 ## The relocation is a move task of its own
 
 On **Pick → Consolidate → Relocate** and **Consolidate → Relocate** routes, the relocation is
@@ -123,10 +112,6 @@ complete.
 Completing the consolidation task no longer completes the relocation with it. Consolidation
 tasks created before this change keep their steps, with the relocation inside.
 
-</Staging>
-
-<Staging source="wms#73">
-
 ## Consolidate routes also move the box to storage
 
 On **Consolidate** and **Consolidate → Relocate** routes, the consolidation task now has a
@@ -141,4 +126,3 @@ The WMS notifies the TMS as soon as the consolidate step is done; the move to st
 hold up its outbound. The steps listed in **Consolidation by route** under
 **Settings → API Keys** change to match. Consolidation tasks created earlier keep their steps.
 
-</Staging>

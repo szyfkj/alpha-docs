@@ -2,7 +2,6 @@
 id: mobile-sign-out
 title: Going back and signing out on the phone
 sidebar_position: 3
-staging: wms#18
 ---
 
 # Going back and signing out on the phone
