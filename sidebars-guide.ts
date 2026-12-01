@@ -105,6 +105,7 @@ const sidebars: SidebarsConfig = {
   guideWmsSidebar: [
     'wms/index',
     'wms/receiving',
+    'wms/workflows',
     'wms/move-tasks',
     'wms/warehouses',
     'wms/users',
