@@ -574,6 +574,34 @@ GET /api/services/{id}
 
 用 Node SDK 的话，2.15.0 起可以调 `client.services.list()` 和 `client.services.get(id)`。
 
+<Staging source="tms#409">
+
+### 按客户类型读价格、试算
+
+按客户类型定价时（价格表指定了客户类型 `sender_account_type`，即寄件人账户类型的 key，如 `wholesale`），可以只看某一类客户的价格表，也可以在还没有这个客户时试算这一类客户的运费。
+
+`GET /api/rate-cards` 加 `sender_account_type` 参数，只返回这个客户类型自己的价格表：
+
+```http
+GET /api/rate-cards?sender_account_type=wholesale
+```
+
+`POST /api/shipping-fee`（运费试算，只读，不会生成任何费用）请求体里传 `sender_account_type`，按这一类客户选服务和价格表，结果和这个类型的客户下单时一样：
+
+```json
+{ "weight_kg": 42, "sender_account_type": "wholesale" }
+```
+
+| 情况 | 结果 |
+|---|---|
+| 同时传了 `sender_account_id` 和 `sender_account_type` | 以 `sender_account_id`（具体客户）的类型为准 |
+| 这个客户类型没有自己的价格表 | 按通用价格计算，和这个类型的客户一样 |
+| key 写错、不对应任何客户类型 | 不报错，按通用价格计算。请先核对 key |
+
+用 Node SDK 的话，2.31.0 起 `client.rateCards.list(...)` 和 `client.shippingFee.calculate(...)` 都可以带 `sender_account_type`。
+
+</Staging>
+
 ## 用接口建价格表
 
 价格表也可以完全用接口建：先建一条**路线**，再按档位各建一个**服务**（带选择条件），最后给每个服务建一张**价格表**。路线的分段（线路段）仍然只能在 TMS 的路线设置里加。
