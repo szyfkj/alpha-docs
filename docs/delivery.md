@@ -727,7 +727,7 @@ DELETE /api/product-categories/{id}
 
 <Staging source="tms#410">
 
-### 用接口管理客户类型 {#sender-account-types-api}
+### 用接口管理客户类型
 
 客户类型就是寄件人账户类型。它的 `key` 是寄件人账户的类型、账单配置和价格表的 `sender_account_type` 里填的值。每个组织都自带 `retail`、`wholesale`、`vip`、`e-commerce` 四个类型，新注册的组织也一样；你可以再加自己的类型。
 

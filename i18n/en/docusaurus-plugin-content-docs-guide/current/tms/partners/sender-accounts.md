@@ -64,7 +64,7 @@ A type that a sender account, a billing profile or a rate card still uses can't 
 deleted or deactivated. Move them to another type first.
 
 Types can also be read and managed over the API: see
-[Managing customer types over the API](/tms/delivery#sender-account-types-api) in the
+[Managing customer types over the API](/tms/delivery#用接口管理客户类型) in the
 Developer Guide.
 
 </Staging>
