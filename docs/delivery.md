@@ -725,6 +725,62 @@ DELETE /api/product-categories/{id}
 
 用 Node SDK 的话，可以调 `client.productCategories.create(...)`、`client.productCategories.update(id, ...)` 和 `client.productCategories.delete(id)`。
 
+<Staging source="tms#410">
+
+### 用接口管理客户类型 {#sender-account-types-api}
+
+客户类型就是寄件人账户类型。它的 `key` 是寄件人账户的类型、账单配置和价格表的 `sender_account_type` 里填的值。每个组织都自带 `retail`、`wholesale`、`vip`、`e-commerce` 四个类型，新注册的组织也一样；你可以再加自己的类型。
+
+```http
+GET    /api/sender-account-types
+POST   /api/sender-account-types
+PATCH  /api/sender-account-types/{id}
+DELETE /api/sender-account-types/{id}
+```
+
+**列出类型**（`GET`）：返回 `{ "data": [...] }`，按 `sort_order` 排序。加 `is_active=true`（或 `false`）只看启用（或停用）的类型。
+
+```json
+{ "data": [{ "id": "type-uuid", "key": "wholesale", "label": "Wholesale", "is_active": true, "sort_order": 2 }] }
+```
+
+**加类型**（`POST`）
+
+| 字段 | 说明 |
+|---|---|
+| `label` | 必填，显示的名称，最多 60 个字符 |
+| `key` | 选填，小写字母、数字和连字符。不填就自动生成（`t-` 加 8 位十六进制字符，如 `t-3f9a1c0e`），适合中文或泰文名称 |
+| `sort_order` | 选填，默认 `0` |
+| `is_active` | 选填，默认 `true` |
+
+```json
+{ "label": "老客户" }
+```
+
+成功返回 `201` 和新建的类型，记下返回的 `key`，建价格表、账单配置和寄件人账户时用它。
+
+**改类型**（`PATCH`）：可以改 `label`、`sort_order`、`is_active`。`key` 建好后不能改。
+
+**删类型**（`DELETE`）：成功返回 `{ "success": true }`。
+
+寄件人账户、账单配置或价格表还在用的类型不能删除，也不能停用。先把它们改到别的类型。
+
+**出错时**
+
+| 情况 | 返回 |
+|---|---|
+| 请求体缺字段或格式不对 | `400`，`error` 为 `Validation failed` |
+| 你的组织已有这个 `key` | `409`，`code` 为 `type_key_exists` |
+| 删除或停用的类型还有寄件人账户、账单配置或价格表在用 | `409`，`code` 为 `type_in_use`，类型不受影响 |
+| 改或删时 `{id}` 不是你组织的类型 | `404` |
+| 用 TMS 登录会话加、改、删，账号没有 `System Settings` 权限（权限页面只显示英文） | `403`；读取不需要这个权限 |
+
+不同组织的类型互不可见，可以用相同的 `key`。
+
+用 Node SDK 的话，2.32.0 起可以调 `client.senderAccountTypes.list(...)`、`client.senderAccountTypes.create(...)`、`client.senderAccountTypes.update(id, ...)` 和 `client.senderAccountTypes.delete(id)`。
+
+</Staging>
+
 ---
 
 ## 查询运单轨迹

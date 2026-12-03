@@ -54,6 +54,21 @@ That page **isn't in the Settings menu** — this button is the way in. See
 [Finding your way around](../getting-started/navigation).
 :::
 
+<Staging source="tms#410">
+
+Every organization comes with four types: Retail, Wholesale, VIP and E-commerce (keys
+`retail`, `wholesale`, `vip` and `e-commerce`), including organizations that sign up
+now, and you can add your own. A new sender account is Retail by default.
+
+A type that a sender account, a billing profile or a rate card still uses can't be
+deleted or deactivated. Move them to another type first.
+
+Types can also be read and managed over the API: see
+[Managing customer types over the API](/tms/delivery#sender-account-types-api) in the
+Developer Guide.
+
+</Staging>
+
 ## Active and inactive
 
 An inactive account takes no new goods, but its history and billing remain. Deactivate a
