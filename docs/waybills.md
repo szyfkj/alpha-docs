@@ -187,6 +187,12 @@ POST /api/waybills?overwrite=return_existing
 
 同一个 `outTradeNo` 同时推送两次时，后到的请求也可能返回 `409`、错误码 `1003`，见[重复推送的处理](#重复推送的处理)。
 
+<Staging source="tms#341">
+
+`outTradeNo` 已被别的组织使用时，不再返回 `403`，改为返回 `409`、错误码 `1003`（运单已存在），与 `overwrite` 的取值无关。
+
+</Staging>
+
 `route_id` 不是你自己组织的线路时，也返回 `400`、错误码 `1000`，见[常用可选字段](#常用可选字段)。
 
 ## 查询运单
