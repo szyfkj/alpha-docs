@@ -574,6 +574,12 @@ GET /api/services/{id}
 
 用 Node SDK 的话，2.15.0 起可以调 `client.services.list()` 和 `client.services.get(id)`。
 
+<Staging source="tms#411">
+
+每个服务还带 `is_active`：`true` 是正常使用的服务，`false` 是已停用的服务（见下面的[改、删、停用服务](#改删停用服务)）。
+
+</Staging>
+
 <Staging source="tms#409">
 
 ### 按客户类型读价格、试算
@@ -674,6 +680,70 @@ POST /api/rate-cards
 | 用 TMS 登录会话调用，账号没有 `System Settings` 权限（权限页面只显示英文） | `403` |
 
 用 Node SDK 的话，2.29.0 起可以调 `client.waybillRoutes.create(...)` 和 `client.services.create(...)`。
+
+<Staging source="tms#411">
+
+### 改、删、停用服务
+
+建好的价格表也可以用接口调整：把一个重量档从 30kg 挪到 50kg、把一档拆成两档、或把两档合并成一档。
+
+```http
+PATCH  /api/services/{id}
+DELETE /api/services/{id}
+```
+
+**改服务**（`PATCH`）：只传要改的字段，至少一个。
+
+| 字段 | 说明 |
+|---|---|
+| `name` | 最多 200 个字符，在你的组织内唯一 |
+| `description` | 最多 500 个字符，传 `null` 清空 |
+| `round_up` | `true` 表示按整公斤向上取整计费 |
+| `is_active` | `false` 停用服务，`true` 重新启用 |
+| `selector.conditions` | 新的选择条件，1 到 20 条，整组替换原来的条件，格式和建服务时一样 |
+| `selector.priority` | 选填，整数 |
+
+例如把“≤30kg”这一档改成“≤50kg”（另一档的条件也要相应改成“>50kg”）：
+
+```json
+{
+  "name": "泰国陆运 ≤50kg",
+  "selector": {
+    "conditions": [
+      { "field": "route_id", "operator": "equals", "value": "route-uuid" },
+      { "field": "chargeable_weight", "operator": "less_than_or_equal", "value": 50 }
+    ]
+  }
+}
+```
+
+成功返回改好的服务，格式和 `GET /api/services` 的一项相同。选择条件不能用这个接口去掉：没有选择条件的服务会变成组织的兜底服务。如果这个服务的选择条件和其他服务共用，改动只作用于这个服务，它会得到一个自己的选择条件（返回里 `selector.id` 会变），其他服务不受影响。
+
+**停用服务**：传 `{ "is_active": false }`。停用的服务：
+
+- 不会再被选中，无论是按选择条件、作为兜底服务还是作为默认服务；运费试算（`POST /api/shipping-fee`）也一样；
+- 不能再手动指定给运单；
+- 已经用了它的运单和费用保持不变。
+
+传 `{ "is_active": true }` 就重新启用。合并两档后，多出来的那个服务如果已经有运单用过，删不掉，就停用它。
+
+**删服务**（`DELETE`）：只能删没有任何运单或配送用过的服务，它的价格表和它自己的选择条件一起删除。成功返回 `{"success": true}`。
+
+**出错时**
+
+| 情况 | 返回 |
+|---|---|
+| 请求体格式不对，或一个字段都没传 | `400`，`error` 说明原因 |
+| `{id}` 不是你组织的服务 | `404 {"error":"Service not found"}` |
+| 改名时你的组织已有同名服务 | `409`，`code` 为 `service_name_exists` |
+| 删的服务已经有运单或配送用过 | `409`，`code` 为 `service_in_use`。请改为停用 |
+| 用 TMS 登录会话调用，账号没有 `System Settings` 权限（权限页面只显示英文） | `403` |
+
+用 Node SDK 的话，2.33.0 起可以调 `client.services.update(id, ...)` 和 `client.services.delete(id)`，`Service` 类型带 `is_active`。
+
+TMS 的 **设置 → 服务** 页面暂时还不显示服务是否已停用，也不能在那里停用或重新启用；目前只能用接口停用。
+
+</Staging>
 
 ### 按货物类别定价：用接口管理货物类别
 
