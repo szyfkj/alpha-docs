@@ -190,6 +190,55 @@ warehouse's reply:
 | 502 | The warehouse refused it; `wms_status` and `wms_response` hold its status code and reply |
 | 500 | Nothing was sent: the waybill doesn't exist, the Alpha WMS integration isn't set up, the waybill has no packages, or there's no warehouse in the template and no **Default Warehouse ID** |
 
+<Staging source="tms#418">
+
+## Have the warehouse consolidate once a master is paid (Alpha WMS)
+
+When you consolidate waybills through the API (`POST /api/waybills/consolidated-waybills`), a
+new parameter, `request_wms_consolidation`, decides when Alpha WMS is asked to consolidate the
+master's packages:
+
+- Not sent, or `false` (the default): the master is only created in the TMS and **the
+  warehouse isn't told**.
+- `true`: the warehouse is asked right after the master is created, as before.
+
+Consolidating by hand in the TMS (**Assign → Consolidate Waybills**) is unchanged: it still asks
+the warehouse at once.
+
+:::warning
+Masters consolidated through the API used to ask the warehouse straight away. Without the
+parameter they no longer do: an organization that uses Alpha WMS and consolidates through the
+API should either send `"request_wms_consolidation": true` or add the rule below, which asks
+the warehouse once the master is paid.
+:::
+
+To have the warehouse consolidate once the master is paid:
+
+1. Under **Settings → Integrations → Alpha WMS**, fill in **Base URL**, **API Key** and
+   **API Secret**.
+2. Under **Settings → Automation**, add a rule with the **Waybill Paid** trigger and an
+   **HTTP Webhook** action.
+3. Set **Webhook URL** to your TMS address followed by
+   `/api/integrations/alpha-wms/consolidate`, and **Method** to `POST`. Leave **Request Body
+   Template (Optional)** empty.
+
+The rule fires for every paid waybill, but only a consolidated master is sent to the warehouse;
+other waybills are skipped. The TMS doesn't remember whether the warehouse was already asked: a
+master created with `true`, or a retried webhook, asks again, and the warehouse decides whether
+to refuse the repeat.
+
+What **Fire Now** returns:
+
+| Result | Meaning |
+|---|---|
+| 200, `action` is `requested` | The warehouse accepted the request; `wms_status` and `wms_response` hold its reply |
+| 200, `action` is `skipped` | The waybill isn't a consolidated master, so the warehouse wasn't told; `reason` says why |
+| 400 | A package in the master has been asked back; take it out of the master first |
+| 502 | The warehouse refused it; `wms_status` and `wms_response` hold its status code and reply |
+| 500 | Nothing was sent: the master has no linked waybills or packages, the Alpha WMS integration isn't set up, or the warehouse can't be reached |
+
+</Staging>
+
 ## Technical detail
 
 The payload format, retry behaviour and how to receive it in code are in the
