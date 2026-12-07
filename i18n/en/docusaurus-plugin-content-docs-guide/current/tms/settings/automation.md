@@ -252,9 +252,17 @@ gets a leg's event, it first checks whether the master and all its leg sub-waybi
 - Not all paid yet: it answers 200 with `action` `skipped`, and `reason` says the master isn't
   fully paid yet. The warehouse isn't told.
 
-When several legs are paid at the same moment (on one invoice, say), each leg's event asks the
-warehouse, and the warehouse decides whether to refuse the repeat (a refusal answers 502). Masters with no route or a
-one-leg route, and ordinary waybills, behave as above.
+Masters with no route or a one-leg route, and ordinary waybills, behave as above.
+
+</Staging>
+
+<Staging source="tms#422">
+
+Once all the legs are paid, only the event of the leg paid **last** asks the warehouse to
+consolidate. The other legs' events answer 200 with `action` `skipped`, and `reason` says
+another leg's payment asks the warehouse. This holds whatever order the legs are paid in, so
+each master is sent to the warehouse once and gets one picking task. When several legs are paid
+at the same moment (on one invoice, say), the first leg's event asks.
 
 </Staging>
 
