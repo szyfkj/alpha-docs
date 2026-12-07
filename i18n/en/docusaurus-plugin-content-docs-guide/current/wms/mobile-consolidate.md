@@ -19,6 +19,23 @@ also needs packages in it ("no packages in this box") and a photo under **BOX PH
 
 The size and weight are sent to the TMS with the new package.
 
+<Staging source="wms#82">
+
+The TMS is also told which original packages went into each box whole. Once the box
+ships, those original packages follow the box's status in the TMS instead of staying at
+their old status.
+
+- In a task with **Unpack & repack allowed (拆包合箱)** whose boxes you finish one by one
+  with **Finish packing**, the originals are unpacked and spread over the boxes, so no box
+  holds a whole original and the originals don't follow any box. When there's only one
+  box and the whole task is completed at once, every original follows that box.
+- An original package the TMS can't find doesn't follow the box, but the box still
+  finishes packing.
+- Boxes finished before this change aren't updated: their original packages keep their
+  old status.
+
+</Staging>
+
 ## Printing the TMS label
 
 After you tap **Finish packing**, the phone fetches that box's label from the TMS: the
