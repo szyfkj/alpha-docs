@@ -222,6 +222,50 @@ Accept-Language: zh
 
 只有错误**文案**会翻译，HTTP 状态码和错误码不变。
 
+<Staging source="tms#417">
+
+## 修改组织名称和 Logo
+
+用组织的 API 密钥签名调用，可以修改你自己组织的名称和 Logo。Logo 会显示在 TMS 后台的顶部，以及你组织的[公开查件页](/guide/tms/customers/tracking)上，替换 Alpha Cargo 的 Logo。这和在后台 **设置 → 机构 → 常规** 里修改的是同一份资料（见[机构设置](/guide/tms/settings/organization)）。
+
+```
+PATCH /api/organizations/profile
+```
+
+`name` 和 `logo` 至少传一个，也可以一起传：
+
+| 字段 | 说明 |
+|---|---|
+| `name` | 组织名称，1–100 个字符。名称在整个 TMS 里唯一 |
+| `logo` | 新的 Logo；传 `null` 删除现有 Logo |
+| `logo.content_type` | `image/png`、`image/jpeg` 或 `image/webp`，不支持 SVG |
+| `logo.data` | 图片内容，Base64 编码，解码后不超过 512 KB |
+
+```json
+{
+  "name": "阿明物流",
+  "logo": { "content_type": "image/png", "data": "iVBORw0KGgoAAAANSUhEUgAA…" }
+}
+```
+
+成功返回修改后的名称和 Logo 地址（删除 Logo 后 `logo_url` 为 `null`）：
+
+```json
+{ "name": "阿明物流", "logo_url": "https://…/logo-….png" }
+```
+
+换 Logo 时旧的图片会被删掉，不需要另外清理。
+
+| 情况 | 结果 |
+|---|---|
+| 两个字段都没传、名称为空、图片类型不在上面三种之内 | `400` |
+| 名称已被别的组织使用 | `409`，`code` 为 `organization_name_taken` |
+| 图片解码后超过 512 KB，或内容和 `content_type` 不符（比如 PNG 图片标成 `image/jpeg`） | `422`，`code` 为 `logo_invalid` |
+
+这个接口**不受套餐限制**。用 Node SDK 的话，2.34.0 起可以调 `client.organizations.updateProfile({ name, logo })`，删除 Logo 传 `{ logo: null }`。
+
+</Staging>
+
 ## 套餐限制
 
 部分接口按订阅套餐开通。未开通时返回：
