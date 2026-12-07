@@ -239,6 +239,25 @@ What **Fire Now** returns:
 
 </Staging>
 
+<Staging source="tms#420">
+
+### Masters on a multi-leg route
+
+When a master's route has more than one leg, its freight is billed on the leg sub-waybills, so
+**Waybill Paid** fires when a leg sub-waybill is paid, not for the master itself. When the rule
+gets a leg's event, it first checks whether the master and all its leg sub-waybills are paid:
+
+- All paid: the warehouse is asked to consolidate the **master's** packages, and the response
+  is the same as for a paid master.
+- Not all paid yet: it answers 200 with `action` `skipped`, and `reason` says the master isn't
+  fully paid yet. The warehouse isn't told.
+
+When several legs are paid at the same moment (on one invoice, say), each leg's event asks the
+warehouse, and the warehouse decides whether to refuse the repeat (a refusal answers 502). Masters with no route or a
+one-leg route, and ordinary waybills, behave as above.
+
+</Staging>
+
 ## Technical detail
 
 The payload format, retry behaviour and how to receive it in code are in the
