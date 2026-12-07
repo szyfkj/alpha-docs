@@ -136,6 +136,41 @@ HTTP 回调的请求方法下拉里有 POST、PUT、PATCH、GET 和 **DELETE**�
 | 502 | 仓库拒绝了请求，`wms_status` 和 `wms_response` 里是仓库返回的状态码和内容 |
 | 500 | 没发出去：运单不存在、没配置 Alpha WMS 集成、运单没有包裹，或者既没在模板里写仓库也没填 **Default Warehouse ID** |
 
+<Staging source="tms#418">
+
+## 主运单付款后让仓库合并包裹（Alpha WMS）
+
+通过开放接口合并运单（`POST /api/waybills/consolidated-waybills`）时，新参数 `request_wms_consolidation` 决定什么时候请 Alpha WMS 合并主运单的包裹：
+
+- 不传或传 `false`（默认）：主运单只在 TMS 里建好，**不通知仓库**。
+- 传 `true`：主运单建好后马上请仓库合并，和以前一样。
+
+在 TMS 里用 **分配 → 合并运单** 手动合并不受影响，照旧马上请仓库合并。
+
+:::warning
+以前通过接口合并的主运单都会马上请仓库合并。现在不传这个参数就不会了：接了 Alpha WMS、又通过接口合并运单的组织，要么在调用里传 `"request_wms_consolidation": true`，要么按下面的步骤建一条付款后请仓库合并的规则。
+:::
+
+让主运单付清后再请仓库合并：
+
+1. 在 **设置 → 集成 → Alpha WMS** 填好 **Base URL**、**API Key** 和 **API Secret**。
+2. 在 **设置 → 自动化** 新建规则，触发选 **Waybill Paid**，动作选 **HTTP Webhook**。
+3. **Webhook 地址** 填你的 TMS 地址加 `/api/integrations/alpha-wms/consolidate`，**方式** 选 `POST`。**请求正文模板（可选）** 留空。
+
+规则对每票付清的运单都会触发，但只有合并主运单才会通知仓库，普通运单直接跳过。TMS 不记录是否已经请过仓库：传了 `true` 的主运单付款后，或者回调重试时，会再请一次，由仓库决定是否拒绝重复的请求。
+
+用 **立即触发** 测试时的返回：
+
+| 结果 | 含义 |
+|---|---|
+| 200，`action` 为 `requested` | 仓库已接受合并请求，`wms_status` 和 `wms_response` 里是仓库的回复 |
+| 200，`action` 为 `skipped` | 这票不是合并主运单，没有通知仓库，`reason` 里是原因 |
+| 400 | 主运单里有包裹已被申请退回，先把它移出主运单 |
+| 502 | 仓库拒绝了请求，`wms_status` 和 `wms_response` 里是仓库返回的状态码和内容 |
+| 500 | 没发出去：主运单没有关联的原运单或包裹、没配置 Alpha WMS 集成，或者连不上仓库 |
+
+</Staging>
+
 ## 技术细节
 
 回调的数据格式、重试行为、以及从代码那边怎么接，见
