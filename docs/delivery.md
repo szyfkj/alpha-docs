@@ -725,7 +725,11 @@ DELETE /api/services/{id}
 - 不能再手动指定给运单；
 - 已经用了它的运单和费用保持不变。
 
-停用目前还不影响报价（`POST /api/quotes`）：停用的整车服务在那里仍然会被报价，在 `service_ids` 里指定它时也一样。
+<Staging source="tms#425">
+
+- 也不会再被报价（`POST /api/quotes`）：报价结果里没有停用的服务，在 `service_ids` 里指定它时它也会被略过，只对其余的服务报价。
+
+</Staging>
 
 传 `{ "is_active": true }` 就重新启用。合并两档后，多出来的那个服务如果已经有运单用过，删不掉，就停用它。
 
