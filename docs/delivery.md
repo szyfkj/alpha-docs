@@ -214,6 +214,8 @@ POST /api/quotes
 
 可选字段 `service_ids`（uuid 数组，至少 1 项）：只按你自己的这几个服务（以及绑定到它们的承运方）报价。不传时按 `service_type` 的所有服务报价。
 
+可选字段 `include_cost`（boolean）：设为 `true` 时，响应多一个 `cost` 字段，即你的组织要付给中标服务所属卖家的成本价。请求带了 `X-Sender-Account-Id` 时这个字段会被忽略。报价结果要给客户看时**不要设置它**。
+
 **地址对象**：
 
 | 字段 | 类型 | 必填 |
@@ -265,6 +267,8 @@ POST /api/quotes
 ```
 
 报价**默认有效期 30 分钟**（`expires_at`）。
+
+`cost`：`{ "amount": 3800.00, "currency": "THB" }`（`currency` 为 ISO 4217 代码），即你的组织要付给中标服务所属卖家的金额；没有卖家中标时为 `null`。只有用你组织自己的 key 且设置了 `include_cost` 时才返回，带 `X-Sender-Account-Id` 的调用永远不会返回。
 
 当货物装不进任何单台车时，会返回**多车组合**报价：`vehicle` 为 `null`，`vehicles` 列出每台车及其价格和分配到的货，`estimated_total` 是各车价格之和：
 
