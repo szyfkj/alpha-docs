@@ -19,8 +19,6 @@ also needs packages in it ("no packages in this box") and a photo under **BOX PH
 
 The size and weight are sent to the TMS with the new package.
 
-<Staging source="wms#82">
-
 The TMS is also told which original packages went into each box whole. Once the box
 ships, those original packages follow the box's status in the TMS instead of staying at
 their old status.
@@ -31,10 +29,8 @@ their old status.
   box and the whole task is completed at once, every original follows that box.
 - An original package the TMS can't find doesn't follow the box, but the box still
   finishes packing.
-- Boxes finished before this change aren't updated: their original packages keep their
-  old status.
-
-</Staging>
+- Boxes finished before this feature went live aren't updated: their original packages
+  keep their old status.
 
 ## Printing the TMS label
 
