@@ -136,8 +136,6 @@ HTTP 回调的请求方法下拉里有 POST、PUT、PATCH、GET 和 **DELETE**�
 | 502 | 仓库拒绝了请求，`wms_status` 和 `wms_response` 里是仓库返回的状态码和内容 |
 | 500 | 没发出去：运单不存在、没配置 Alpha WMS 集成、运单没有包裹，或者既没在模板里写仓库也没填 **Default Warehouse ID** |
 
-<Staging source="tms#418">
-
 ## 主运单付款后让仓库合并包裹（Alpha WMS）
 
 通过开放接口合并运单（`POST /api/waybills/consolidated-waybills`）时，新参数 `request_wms_consolidation` 决定什么时候请 Alpha WMS 合并主运单的包裹：
@@ -169,10 +167,6 @@ HTTP 回调的请求方法下拉里有 POST、PUT、PATCH、GET 和 **DELETE**�
 | 502 | 仓库拒绝了请求，`wms_status` 和 `wms_response` 里是仓库返回的状态码和内容 |
 | 500 | 没发出去：主运单没有关联的原运单或包裹、没配置 Alpha WMS 集成，或者连不上仓库 |
 
-</Staging>
-
-<Staging source="tms#420">
-
 ### 走多路段路线的主运单
 
 主运单的路线有多个路段时，运费记在各路段的子运单上，所以 **Waybill Paid** 是子运单付款时触发，主运单本身不触发。这条规则收到子运单的付款事件时，会先看主运单和它所有路段的子运单是否都已付清：
@@ -182,19 +176,9 @@ HTTP 回调的请求方法下拉里有 POST、PUT、PATCH、GET 和 **DELETE**�
 
 没有路线或路线只有一个路段的主运单，以及普通运单，和上面一样。
 
-</Staging>
-
-<Staging source="tms#422">
-
 几个路段的子运单都付清后，只有**最后付清**的那个子运单的事件会请仓库合并，其他子运单的事件返回 200，`action` 为 `skipped`，`reason` 说明由另一个路段的付款来请仓库。这和路段按什么顺序付款无关，所以每个主运单只会请一次仓库，仓库里只生成一个拣货任务。几个路段同时付清（比如在同一张账单里）时，由第一个路段的子运单来请。
 
-</Staging>
-
-<Staging source="tms#425">
-
 主运单自己的增值服务费用记在主运单上，付清这些费用时，主运单本身也会触发 **Waybill Paid**。这个事件和子运单的事件一样处理：主运单和所有路段的子运单还没都付清时，返回 200，`action` 为 `skipped`，`reason` 说明路段还没付清；都付清了，但最后付清的是某个路段的子运单时，也返回 `skipped`，由那个子运单的事件来请仓库。只有主运单的付款是最后一笔时，才由它来请仓库。
-
-</Staging>
 
 ## 技术细节
 

@@ -222,8 +222,6 @@ Accept-Language: zh
 
 只有错误**文案**会翻译，HTTP 状态码和错误码不变。
 
-<Staging source="tms#417">
-
 ## 修改组织名称和 Logo
 
 用组织的 API 密钥签名调用，可以修改你自己组织的名称和 Logo。Logo 会显示在 TMS 后台的顶部，以及你组织的[公开查件页](/guide/tms/customers/tracking)上，替换 Alpha Cargo 的 Logo。这和在后台 **设置 → 机构 → 常规** 里修改的是同一份资料（见[机构设置](/guide/tms/settings/organization)）。
@@ -263,8 +261,6 @@ PATCH /api/organizations/profile
 | 图片解码后超过 512 KB，或内容和 `content_type` 不符（比如 PNG 图片标成 `image/jpeg`） | `422`，`code` 为 `logo_invalid` |
 
 这个接口**不受套餐限制**。用 Node SDK 的话，2.34.0 起可以调 `client.organizations.updateProfile({ name, logo })`，删除 Logo 传 `{ logo: null }`。
-
-</Staging>
 
 ## 套餐限制
 
