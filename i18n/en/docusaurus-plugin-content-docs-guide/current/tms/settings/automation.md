@@ -266,6 +266,16 @@ at the same moment (on one invoice, say), the first leg's event asks.
 
 </Staging>
 
+<Staging source="tms#425">
+
+A master's own add-on service charges are billed on the master, so paying them fires **Waybill Paid**
+for the master itself. That event is handled like a leg's: while the master and its legs aren't
+all paid, it answers 200 with `action` `skipped`, and `reason` says the legs aren't fully paid
+yet. Once they're all paid but a leg was paid last, it's `skipped` too, and that leg's event
+asks the warehouse. Only when the master's payment is the last one does its event ask.
+
+</Staging>
+
 ## Technical detail
 
 The payload format, retry behaviour and how to receive it in code are in the
