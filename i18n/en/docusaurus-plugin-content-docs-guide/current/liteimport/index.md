@@ -39,6 +39,23 @@ A product detail you viewed before may keep its earlier translation for a while.
 
 Taobao provides product information in Chinese, English and Russian. In Thai or any other language, the English text is translated into the customer's language.
 
+<Staging source="liteimport#155">
+
+## Order notifications
+
+**Language:** order notifications to a customer (tracking updates, a cancelled order and so on) use the first of these that applies:
+
+1. the language the customer set themselves;
+2. the language of the market the company's customer-service channel serves: a company on Zalo is in the Vietnam market, so its notifications are in Vietnamese;
+3. the company's default language;
+4. English.
+
+A new customer (signing in with a social account such as Zalo, or registering by email) no longer gets the company's default language copied onto them; until they set a language themselves, the channel and the company default decide. Languages copied this way earlier have been cleared: those equal to the company's default, and on a Zalo company any language other than Vietnamese. A customer who had chosen the company's default language themselves (or a language other than Vietnamese on a Zalo company) needs to set it again.
+
+**Cancelled by the supplier:** when a 1688 supplier closes an order, the order is still cancelled, but the customer gets a cancellation notice only if they had paid for it. A customer who hadn't paid gets no notice.
+
+</Staging>
+
 ## Settling in Vietnamese dong (VND)
 
 A company's default currency can be Vietnamese dong: in the dashboard, go to **Settings → Company → Company Information → Default Currency** and pick **VND - Vietnamese Dong**.
