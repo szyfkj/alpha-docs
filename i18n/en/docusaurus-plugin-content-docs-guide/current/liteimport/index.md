@@ -39,7 +39,9 @@ A product detail you viewed before may keep its earlier translation for a while.
 
 Taobao provides product information in Chinese, English and Russian. In Thai or any other language, the English text is translated into the customer's language.
 
-<Staging source="liteimport#155">
+## Indonesian
+
+The storefront, the dashboard, the delivery app and the sender mini-app can all be switched to Indonesian, listed as **Bahasa Indonesia** in the language options. A customer can set it on their profile page in the storefront, and a company can pick it under **Settings → Company → Company Information → Default Language** in the dashboard. A customer whose language is Indonesian also gets the chatbot's replies and order notifications in Indonesian, and product titles and details are translated into Indonesian. The storefront's guide articles have no Indonesian version yet and are shown in English.
 
 ## Order notifications
 
@@ -54,11 +56,16 @@ A new customer (signing in with a social account such as Zalo, or registering by
 
 **Cancelled by the supplier:** when a 1688 supplier closes an order, the order is still cancelled, but the customer gets a cancellation notice only if they had paid for it. A customer who hadn't paid gets no notice.
 
-</Staging>
+## The company's default currency
+
+Under **Settings → Company → Company Information → Default Currency** in the dashboard, a company can pick **THB - Thai Baht (฿)**, **USD - US Dollar ($)**, **CNY - Chinese Yuan (¥)**, **VND - Vietnamese Dong (₫)**, **IDR - Indonesian Rupiah (Rp)** or **PHP - Philippine Peso (₱)**. The storefront shows prices in the company's default currency, and a customer can switch to any of these on their profile page.
+
+- **Indonesian rupiah (IDR):** prices are whole numbers with dots between thousands, such as `Rp1.500.000`. As with dong, an amount due under Rp1,000 (say, the remainder after a coupon) isn't charged: the order counts as paid straight away.
+- **Philippine peso (PHP):** prices have two decimals, such as `₱1,234.50`.
 
 ## Settling in Vietnamese dong (VND)
 
-A company's default currency can be Vietnamese dong: in the dashboard, go to **Settings → Company → Company Information → Default Currency** and pick **VND - Vietnamese Dong**.
+A company's default currency can be Vietnamese dong: in the dashboard, go to **Settings → Company → Company Information → Default Currency** and pick **VND - Vietnamese Dong (₫)**.
 
 - **PromptPay QR codes charge in Thai baht.** PromptPay settles only in baht, so a VND order is converted at the current rate when its QR code is created, rounded up to the whole baht so it is never undercharged. The pay page shows both the order amount and what the QR code charges ("The QR charges ฿X"), and so does a payment QR code sent in chat. The order and its payment stay recorded in VND.
 - **Refunds go back in baht at the original rate.** A refund of an order paid by QR code pays back baht at the rate the payment was charged at, not at the rate on the day of the refund. Partial refunds work the same way.
