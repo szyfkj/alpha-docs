@@ -42,6 +42,7 @@ Once the notice is saved and active, customers who tap it in the notice bar on t
 Note:
 
 - The link's domain must already be one of the mini app's business domains, or the mini app can't open the page.
-- The personal link is valid for 24 hours. A customer who opens it later, or someone the link was forwarded to, sees **This link is no longer valid**; the customer can go back to the mini app and open the review from the notice again. To share with friends, use the share image on the page rather than the link.
+- The personal link is valid for 24 hours after it is made. Opened later, it shows **This link is no longer valid**; the customer can go back to the mini app and open the review from the notice again.
+- Until then, anyone who has the link can open it and sees that customer's own figures. So to share with friends, use the share image on the page, not the link.
 - Typing the address straight into a browser (not through the notice) also shows **This link is no longer valid**.
 - Notices with any other link are unaffected and open their address as before.
