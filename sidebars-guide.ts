@@ -123,6 +123,7 @@ const sidebars: SidebarsConfig = {
     'liteimport/affiliate-analytics',
     'liteimport/taobao',
     'liteimport/returns',
+    'liteimport/return-coupons',
   ],
 
   guideMarketingSidebar: [
