@@ -213,6 +213,35 @@ GET /api/waybills/{waybillNo}
 
 传外部单号时，先找你组织自己的运单；没有的话，再找别的组织分配给你的运单。分配给你的运单里有多票用同一个单号时，无法确定是哪一票，返回 `404`（运单不存在），这时请改传系统运单号。
 
+<Staging source="tms#433">
+
+### 合并关系和包裹的快递公司
+
+运单被合并进一票合并主运单后，可以从两边查到彼此，并按合并状态筛选列表。
+
+运单详情（`GET /api/waybills/{waybillNo}`）新增两个字段：
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `consolidated_into` | object \| null | 这票运单所在的合并主运单：`{ waybill_no, status, package_count }`。`package_count` 是主运单的包裹（箱子）数，不含已取消的；为 `0` 表示仓库还没打包，也就是客户已申请打包、尚未打包。不在任何合并主运单里时为 `null`。已取消的主运单不算，也只返回你的组织参与的主运单。同时在多票主运单里时，优先返回已有包裹的那票，其次是最新的一票。 |
+| `consolidated_waybills` | array | 合并主运单才有：合并进来的、你的组织参与的原运单，按创建时间从早到晚，每项 `{ waybill_no, external_waybill_no, status, weight, product_category }`。其他组织的原运单不返回。其他运单为空数组。哪一箱装了哪票原运单不记录。 |
+
+列表（`GET /api/waybills`）的每一项也带 `consolidated_into`（和详情相同），并新增查询参数 `consolidation_states`，多个值用英文逗号分隔：
+
+| 值 | 含义 |
+|---|---|
+| `none` | 不在任何合并主运单里 |
+| `requested` | 在一票仓库还没打包的合并主运单里（已申请打包） |
+| `packed` | 在一票已有包裹的合并主运单里（已打包） |
+
+例如 `consolidation_states=none,requested` 列出还在仓库里、尚未打进箱子的原运单。只计你的组织参与的、未取消的合并主运单。先筛选再分页，`total` 是筛选后的数量。传未知的值返回 `400`。
+
+包裹的 `supplements[]` 里，`sub_package_no` 是快递公司的单号，新增的 `provider` 是出这个单号的快递公司，例如 `jnt_express_vn`、`flash_express`。不知道时为 `null`，2026 年 12 月以前记录的单号都是这样。
+
+Node SDK 2.38.0：`WaybillDetails.consolidated_into`、`WaybillDetails.consolidated_waybills`、`WaybillSummary.consolidated_into`、`WaybillListParams.consolidation_states`（可以传数组或逗号分隔的字符串）、`WaybillPackageSupplement.provider`。
+
+</Staging>
+
 ## 修改运单
 
 ```http
@@ -358,6 +387,12 @@ POST /api/waybills/consolidated-waybills
 主运单在仓库打包前是 `draft`，没有包裹；仓库每打好一箱，就加成它的一个包裹（运单详情的 `packages[]`，有重量、尺寸和图片）。仓库打包之前，客户可以用上面的取消接口撤回申请。
 
 Node SDK 2.37.0：`ConsolidateWaybillsRequest.packing_mode`、`WaybillDetails.packing_mode`。
+
+</Staging>
+
+<Staging source="tms#433">
+
+查看打包申请的进度：原运单的 `consolidated_into` 指向它所在的主运单（`package_count` 为 `0` 表示还没打包），主运单的 `consolidated_waybills` 列出它的原运单，列表传 `consolidation_states=none,requested` 可以排除已经打包的原运单，见[合并关系和包裹的快递公司](#合并关系和包裹的快递公司)。打好的箱子订了快递后，`supplements[].provider` 是快递公司。
 
 </Staging>
 
