@@ -124,6 +124,7 @@ const sidebars: SidebarsConfig = {
     'liteimport/taobao',
     'liteimport/returns',
     'liteimport/return-coupons',
+    'liteimport/annual-recap',
   ],
 
   guideMarketingSidebar: [
