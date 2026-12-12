@@ -236,7 +236,7 @@ GET /api/waybills/{waybillNo}
 
 例如 `consolidation_states=none,requested` 列出还在仓库里、尚未打进箱子的原运单。只计你的组织参与的、未取消的合并主运单。先筛选再分页，`total` 是筛选后的数量。传未知的值返回 `400`。
 
-包裹的 `supplements[]` 里，`sub_package_no` 是快递公司的单号，新增的 `provider` 是出这个单号的快递公司，例如 `jnt_express_vn`、`flash_express`。不知道时为 `null`，2026 年 12 月以前记录的单号都是这样。
+包裹的 `supplements[]` 里，`sub_package_no` 是快递公司的单号，新增的 `provider` 是出这个单号的快递公司，例如 `jnt_express_vn`、`flash_express`。不知道时为 `null`：这个字段上线以前记录的单号，以及不是由快递公司出的单号，都是这样。
 
 Node SDK 2.38.0：`WaybillDetails.consolidated_into`、`WaybillDetails.consolidated_waybills`、`WaybillSummary.consolidated_into`、`WaybillListParams.consolidation_states`（可以传数组或逗号分隔的字符串）、`WaybillPackageSupplement.provider`。
 
