@@ -162,6 +162,34 @@ GET /api/regions?country=TH&postal_code=10330
 
 名称都是当地语言（泰国为泰文）。
 
+<Staging source="tms#435">
+
+每一级（省、区/县、街道）在 `name` 旁边多了 `name_en`：该行政区的英文名，没有英文名时为 `null`。`name` 仍是当地语言，不受影响。需要给看不懂泰文的用户显示时，可以两个都显示，或在 `name_en` 为 `null` 时回退到 `name`。
+
+```json
+{
+  "provinces": [
+    {
+      "name": "กรุงเทพมหานคร",
+      "name_en": "Bangkok",
+      "cities": [
+        {
+          "name": "เขต พระนคร",
+          "name_en": "Phra Nakhon",
+          "districts": [
+            { "name": "พระบรมมหาราชวัง", "name_en": "Phra Borom Maha Ratchawang", "code": "10200" }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+Node SDK 从 2.40.0 起在 `RegionProvince`、`RegionCity`、`RegionDistrict` 上带可选的 `name_en`。
+
+</Staging>
+
 查询支持的国家列表：
 
 ```http
