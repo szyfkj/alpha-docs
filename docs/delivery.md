@@ -608,6 +608,64 @@ GET /api/rate-cards?sender_account_type=wholesale
 
 </Staging>
 
+<Staging source="tms#430">
+
+### 列出客户可选的运输服务
+
+集运申请、运费计算器这类页面要让客户选“运输方式”。货物还没称重时，可以问 TMS 去某个目的地有哪些服务可选：
+
+```http
+POST /api/services/selectable
+```
+
+和运费试算一样，这是只读接口，用 POST 传查询条件。所有字段都是选填：
+
+| 字段 | 说明 |
+|---|---|
+| `destination_postal_code` | 收件邮编，按它确定派送路线，和 `POST /api/shipping-fee` 一样 |
+| `country` | 目的地国家（ISO 国家码），默认 `TH` |
+| `before_consolidation_route_id` | 集运前的路线，有的话就传 |
+| `sender_account_id` | 客户（寄件人账户），按它的客户类型匹配选择条件 |
+| `sender_account_type` | 还没有具体客户时，传客户类型的 key |
+| `tags` | 运单标签，用于测试标签的选择条件 |
+| `product_category_id` | 货物类别，用于选择条件和货物类别的服务限制 |
+
+```json
+{ "destination_postal_code": "10110", "country": "TH", "sender_account_id": "uuid" }
+```
+
+返回：
+
+```json
+{
+  "services": [
+    { "id": "uuid-a", "name": "泰国陆运", "description": null, "type": "ltl_transport", "service_ids": ["uuid-a", "uuid-b", "uuid-c"] },
+    { "id": "uuid-d", "name": "泰国海运", "description": null, "type": "ltl_transport", "service_ids": ["uuid-d"] }
+  ],
+  "route_ids": ["uuid"]
+}
+```
+
+- 列出的是正在使用（未停用）、不是增值服务、这个货物类别允许用的服务，并且它的选择条件按称重前已知的信息仍可能选中这批货：路线、客户类型、承运方、货物类别和标签。路线条件只要对集运前路线或派送路线之一成立就算满足。
+- 重量、体积、件数、尺寸、服务区域和当前服务这些条件当作还没确定，不会把服务排除。
+- **按重量分档的服务算一个选项**：几个服务的选择条件只在重量、体积、件数或尺寸上不同，就是同一个服务的不同档位，只返回一项。`id` 是第一档，`service_ids` 列出所有档位，`name` 取各档名称的共同部分（`泰国陆运 ≤30kg`、`泰国陆运 >30kg` → `泰国陆运`；没有共同部分时用第一档的名称）。
+- 同一条路线上有两组分档服务（例如陆运、海运各分几档）时，要用一个能区分它们的条件（例如标签），否则会被当成一个选项。
+- 没有任何选择条件能选中这批货时，列出组织的兜底服务（没有选择条件的服务）。
+- `services` 按选择条件的优先级从高到低排列。`route_ids` 是按请求确定的路线，一条都没确定时为空数组。
+
+客户选好后，把这一项的 `id` 作为 `service_id` 传给运费试算（`POST /api/shipping-fee`）或建运单，系统会按称重后的货物用合适的那一档。
+
+**运费试算指定某一档时**：`POST /api/shipping-fee` 的 `service_id` 是分档服务中的一档时，按货物实际适合的那一档计价（只在这组档位里找），返回的 `service_id` 是实际计价的那一档。以前指定一档、而重量不在这一档范围内时，会按指定那一档的价格表计价；现在和建运单时实际计费的一致。不分档的服务还是按指定的服务计价。
+
+| 情况 | 返回 |
+|---|---|
+| 请求体格式不对 | `400` |
+| `sender_account_id` 不是你组织的客户 | `422`，`error` 为 `no_service` |
+
+用 Node SDK 的话，2.36.0 起可以调 `client.services.selectable({ ... })`。
+
+</Staging>
+
 ## 用接口建价格表
 
 价格表也可以完全用接口建：先建一条**路线**，再按档位各建一个**服务**（带选择条件），最后给每个服务建一张**价格表**。路线的分段（线路段）仍然只能在 TMS 的路线设置里加。
