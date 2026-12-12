@@ -42,6 +42,17 @@ For transfers, **upload the bank slip** as evidence — "Bank slip has been uplo
 verification." The slip joins the **Pending Verification** queue on the
 [Payments](./payments) page for someone with the permission to check.
 
+<Staging source="tms#434">
+
+While the slip waits for verification, the invoice stays **Payment Processing**: it no longer
+goes back to **Issued** or **Partially Paid**, so the customer isn't asked to pay again. Once
+the slip is verified, the invoice becomes **Paid** or **Partially Paid**, depending on what has
+been received. If the slip is rejected or the payment is canceled, the invoice returns to
+**Partially Paid** (what was already paid, such as a wallet part, stays on it) or **Issued**,
+with the same amount still due.
+
+</Staging>
+
 The bank accounts you collect into are maintained on the **Receiving Bank Accounts**
 page, reached from Payments.
 
