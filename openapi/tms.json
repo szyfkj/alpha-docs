@@ -221,6 +221,24 @@
           "error"
         ]
       },
+      "OrganizationProfile": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "logo_url": {
+            "type": "string",
+            "nullable": true,
+            "description": "The logo's public address, or null when there is none."
+          }
+        },
+        "required": [
+          "name",
+          "logo_url"
+        ],
+        "description": "The organization's name and logo."
+      },
       "SenderAccount": {
         "type": "object",
         "properties": {
@@ -2484,6 +2502,24 @@
             "items": {
               "$ref": "#/components/schemas/QuoteBreakdownLine"
             }
+          },
+          "cost": {
+            "type": "object",
+            "nullable": true,
+            "properties": {
+              "amount": {
+                "type": "number"
+              },
+              "currency": {
+                "type": "string",
+                "description": "ISO 4217 code."
+              }
+            },
+            "required": [
+              "amount",
+              "currency"
+            ],
+            "description": "What your organization pays the seller whose service won the quote, or null when no seller won. Present only when the request set `include_cost` with your organization's own key; never when the call names a sender account."
           }
         },
         "required": [
@@ -3583,6 +3619,139 @@
           },
           "404": {
             "description": "Organization not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "System error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/organizations/profile": {
+      "patch": {
+        "tags": [
+          "Organization"
+        ],
+        "operationId": "updateOrganizationProfile",
+        "summary": "Change your organization's name and logo",
+        "description": "Send `name`, `logo` or both. The logo (PNG, JPEG or WebP, base64, 512 KB at most once decoded) replaces the Alpha Cargo logo in the app's header and on your tracking page; `logo: null` removes it. Organization names are unique. A session needs the organization-settings permission. Not gated by subscription plan.",
+        "security": [
+          {
+            "signature": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "description": "The organization's name, as its customers see it."
+                  },
+                  "logo": {
+                    "type": "object",
+                    "nullable": true,
+                    "properties": {
+                      "content_type": {
+                        "type": "string",
+                        "enum": [
+                          "image/png",
+                          "image/jpeg",
+                          "image/webp"
+                        ],
+                        "description": "The image's type: image/png, image/jpeg or image/webp."
+                      },
+                      "data": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 800000,
+                        "description": "The image, base64-encoded: 512 KB at most once decoded."
+                      }
+                    },
+                    "required": [
+                      "content_type",
+                      "data"
+                    ],
+                    "description": "A new logo, or null to remove it."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The organization's name and logo after the change.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganizationProfile"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed: neither field sent, an empty name, or a type other than PNG, JPEG or WebP.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid signature / session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The signed-in user lacks the organization-settings permission.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Another organization has this name (`organization_name_taken`).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The logo is larger than 512 KB, or not the image type it states (`logo_invalid`).",
             "content": {
               "application/json": {
                 "schema": {
@@ -6956,6 +7125,10 @@
                     },
                     "minItems": 1,
                     "description": "Price only these of your services (and the sellers they are bound to). Omit to price every service of `service_type`."
+                  },
+                  "include_cost": {
+                    "type": "boolean",
+                    "description": "Return `cost`, what your organization pays the seller whose service won. Ignored when the call names a sender account. Don't set it when the answer goes to a customer."
                   }
                 },
                 "required": [

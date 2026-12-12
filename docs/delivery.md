@@ -214,6 +214,8 @@ POST /api/quotes
 
 可选字段 `service_ids`（uuid 数组，至少 1 项）：只按你自己的这几个服务（以及绑定到它们的承运方）报价。不传时按 `service_type` 的所有服务报价。
 
+可选字段 `include_cost`（boolean）：设为 `true` 时，响应多一个 `cost` 字段，即你的组织要付给中标服务所属卖家的成本价。请求带了 `X-Sender-Account-Id` 时这个字段会被忽略。报价结果要给客户看时**不要设置它**。
+
 **地址对象**：
 
 | 字段 | 类型 | 必填 |
@@ -265,6 +267,8 @@ POST /api/quotes
 ```
 
 报价**默认有效期 30 分钟**（`expires_at`）。
+
+`cost`：`{ "amount": 3800.00, "currency": "THB" }`（`currency` 为 ISO 4217 代码），即你的组织要付给中标服务所属卖家的金额；没有卖家中标时为 `null`。只有用你组织自己的 key 且设置了 `include_cost` 时才返回，带 `X-Sender-Account-Id` 的调用永远不会返回。
 
 当货物装不进任何单台车时，会返回**多车组合**报价：`vehicle` 为 `null`，`vehicles` 列出每台车及其价格和分配到的货，`estimated_total` 是各车价格之和：
 
@@ -574,13 +578,7 @@ GET /api/services/{id}
 
 用 Node SDK 的话，2.15.0 起可以调 `client.services.list()` 和 `client.services.get(id)`。
 
-<Staging source="tms#411">
-
 每个服务还带 `is_active`：`true` 是正常使用的服务，`false` 是已停用的服务（见下面的[改、删、停用服务](#改删停用服务)）。
-
-</Staging>
-
-<Staging source="tms#409">
 
 ### 按客户类型读价格、试算
 
@@ -605,8 +603,6 @@ GET /api/rate-cards?sender_account_type=wholesale
 | key 写错、不对应任何客户类型 | 不报错，按通用价格计算。请先核对 key |
 
 用 Node SDK 的话，2.31.0 起 `client.rateCards.list(...)` 和 `client.shippingFee.calculate(...)` 都可以带 `sender_account_type`。
-
-</Staging>
 
 <Staging source="tms#430">
 
@@ -739,8 +735,6 @@ POST /api/rate-cards
 
 用 Node SDK 的话，2.29.0 起可以调 `client.waybillRoutes.create(...)` 和 `client.services.create(...)`。
 
-<Staging source="tms#411">
-
 ### 改、删、停用服务
 
 建好的价格表也可以用接口调整：把一个重量档从 30kg 挪到 50kg、把一档拆成两档、或把两档合并成一档。
@@ -783,11 +777,7 @@ DELETE /api/services/{id}
 - 不能再手动指定给运单；
 - 已经用了它的运单和费用保持不变。
 
-<Staging source="tms#425">
-
 - 也不会再被报价（`POST /api/quotes`）：报价结果里没有停用的服务，在 `service_ids` 里指定它时它也会被略过，只对其余的服务报价。
-
-</Staging>
 
 传 `{ "is_active": true }` 就重新启用。合并两档后，多出来的那个服务如果已经有运单用过，删不掉，就停用它。
 
@@ -806,8 +796,6 @@ DELETE /api/services/{id}
 用 Node SDK 的话，2.33.0 起可以调 `client.services.update(id, ...)` 和 `client.services.delete(id)`，`Service` 类型带 `is_active`。
 
 TMS 的 **设置 → 服务** 页面暂时还不显示服务是否已停用，也不能在那里停用或重新启用；目前只能用接口停用。
-
-</Staging>
 
 ### 按货物类别定价：用接口管理货物类别
 
@@ -858,8 +846,6 @@ DELETE /api/product-categories/{id}
 | 改或删时 `{id}` 不是你组织的类别 | `404`，那个类别不受影响 |
 
 用 Node SDK 的话，可以调 `client.productCategories.create(...)`、`client.productCategories.update(id, ...)` 和 `client.productCategories.delete(id)`。
-
-<Staging source="tms#410">
 
 ### 用接口管理客户类型
 
@@ -912,8 +898,6 @@ DELETE /api/sender-account-types/{id}
 不同组织的类型互不可见，可以用相同的 `key`。
 
 用 Node SDK 的话，2.32.0 起可以调 `client.senderAccountTypes.list(...)`、`client.senderAccountTypes.create(...)`、`client.senderAccountTypes.update(id, ...)` 和 `client.senderAccountTypes.delete(id)`。
-
-</Staging>
 
 ---
 
