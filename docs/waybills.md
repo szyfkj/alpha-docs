@@ -322,6 +322,45 @@ DELETE /api/waybills/{waybillNo}
 `DELETE` 的签名字段放在 **JSON body** 里，和 `POST` 一样。
 :::
 
+<Staging source="tms#431">
+
+可取消的状态是 `draft`、`created` 和 `accepted`。
+
+**合并主运单**只能在仓库打包之前取消：
+
+- 主运单已经有包裹（仓库已经把打好的箱子加成它的包裹）时，返回 `409`。
+- 刚创建、正在通知仓库合并时（`request_wms_consolidation: true`，创建后几秒内），返回 `409`，稍后重试即可。
+- 如果已经通知了 Alpha WMS 合并，会先取消 WMS 里的合并任务：WMS 已经完成这个任务时返回 `409`；WMS 连不上或拒绝时返回 `502`，主运单保持不变，可以稍后重试。
+- 取消成功后，原来的运单可以重新合并。
+
+### 客户的打包申请
+
+客户在你的应用里申请打包（把几票货合并寄出、称重后再付款）时，创建一票合并主运单，传 `request_wms_consolidation: true` 让仓库马上开始合并，并用 `packing_mode` 告诉仓库怎么打包：
+
+```http
+POST /api/waybills/consolidated-waybills
+{
+  "waybill_ids": ["<原运单 ID>", "<原运单 ID>"],
+  "request_wms_consolidation": true,
+  "packing_mode": "repack"
+}
+```
+
+`waybill_ids` 必填，是要合并的原运单的 ID（UUID）。其余字段可以不传：不传收件人时用路线终点的地址，不传服务时用原运单共同的服务（原运单没有服务或服务不同时返回 `400`），不传路线时按收件人地址自动选派送路线。
+
+| `packing_mode` | 说明 |
+|---|---|
+| `as_is` | 原包出库：每个包裹按原样发出 |
+| `repack` | 拆包合并：仓库可以拆开包裹，把里面的货物重新分装到箱子里 |
+
+不传时由 WMS 按默认方式处理。`packing_mode` 保存在主运单上，运单详情（`GET /api/waybills/{waybillNo}`）会返回它。重新合并一票草稿主运单时要重新传：不传会清空原来的值。
+
+主运单在仓库打包前是 `draft`，没有包裹；仓库每打好一箱，就加成它的一个包裹（运单详情的 `packages[]`，有重量、尺寸和图片）。仓库打包之前，客户可以用上面的取消接口撤回申请。
+
+Node SDK 2.37.0：`ConsolidateWaybillsRequest.packing_mode`、`WaybillDetails.packing_mode`。
+
+</Staging>
+
 ## 申请退回寄件人
 
 客户退货时，可以要求把还没发出的包裹退回寄件人，而不是继续集运、出库。只有运单的拥有方可以申请。
