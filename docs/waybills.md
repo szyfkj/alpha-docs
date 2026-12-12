@@ -335,7 +335,18 @@ DELETE /api/waybills/{waybillNo}
 
 ### 客户的打包申请
 
-客户在你的应用里申请打包（把几票货合并寄出、称重后再付款）时，用合并接口 `POST /api/waybills/consolidated-waybills` 创建一票主运单，传 `request_wms_consolidation: true` 让仓库马上开始合并，并用 `packing_mode` 告诉仓库怎么打包：
+客户在你的应用里申请打包（把几票货合并寄出、称重后再付款）时，创建一票合并主运单，传 `request_wms_consolidation: true` 让仓库马上开始合并，并用 `packing_mode` 告诉仓库怎么打包：
+
+```http
+POST /api/waybills/consolidated-waybills
+{
+  "waybill_ids": ["<原运单 ID>", "<原运单 ID>"],
+  "request_wms_consolidation": true,
+  "packing_mode": "repack"
+}
+```
+
+`waybill_ids` 必填，是要合并的原运单的 ID（UUID）。其余字段可以不传：不传收件人时用路线终点的地址，不传服务时用原运单共同的服务（原运单没有服务或服务不同时返回 `400`），不传路线时按收件人地址自动选派送路线。
 
 | `packing_mode` | 说明 |
 |---|---|
