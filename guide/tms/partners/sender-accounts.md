@@ -49,15 +49,11 @@ sidebar_position: 4
 这一页**不在设置菜单里**，只能从寄件人账户页面点进去。见[界面导航](../getting-started/navigation)。
 :::
 
-<Staging source="tms#410">
-
 每个组织都自带四个类型：Retail、Wholesale、VIP、E-commerce（key 分别是 `retail`、`wholesale`、`vip`、`e-commerce`），新注册的组织也一样，可以再加自己的类型。新建寄件人账户默认是 Retail。
 
 寄件人账户、账单配置或价格表还在用的类型不能删除，也不能停用。先把它们改到别的类型，再删或停用。
 
 类型也可以用接口读取和维护，见开发者指南的[用接口管理客户类型](/tms/delivery#用接口管理客户类型)。
-
-</Staging>
 
 ## 启用和未启用
 

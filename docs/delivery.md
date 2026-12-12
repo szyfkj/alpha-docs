@@ -214,6 +214,8 @@ POST /api/quotes
 
 可选字段 `service_ids`（uuid 数组，至少 1 项）：只按你自己的这几个服务（以及绑定到它们的承运方）报价。不传时按 `service_type` 的所有服务报价。
 
+可选字段 `include_cost`（boolean）：设为 `true` 时，响应多一个 `cost` 字段，即你的组织要付给中标服务所属卖家的成本价。请求带了 `X-Sender-Account-Id` 时这个字段会被忽略。报价结果要给客户看时**不要设置它**。
+
 **地址对象**：
 
 | 字段 | 类型 | 必填 |
@@ -265,6 +267,8 @@ POST /api/quotes
 ```
 
 报价**默认有效期 30 分钟**（`expires_at`）。
+
+`cost`：`{ "amount": 3800.00, "currency": "THB" }`（`currency` 为 ISO 4217 代码），即你的组织要付给中标服务所属卖家的金额；没有卖家中标时为 `null`。只有用你组织自己的 key 且设置了 `include_cost` 时才返回，带 `X-Sender-Account-Id` 的调用永远不会返回。
 
 当货物装不进任何单台车时，会返回**多车组合**报价：`vehicle` 为 `null`，`vehicles` 列出每台车及其价格和分配到的货，`estimated_total` 是各车价格之和：
 
@@ -574,13 +578,7 @@ GET /api/services/{id}
 
 用 Node SDK 的话，2.15.0 起可以调 `client.services.list()` 和 `client.services.get(id)`。
 
-<Staging source="tms#411">
-
 每个服务还带 `is_active`：`true` 是正常使用的服务，`false` 是已停用的服务（见下面的[改、删、停用服务](#改删停用服务)）。
-
-</Staging>
-
-<Staging source="tms#409">
 
 ### 按客户类型读价格、试算
 
@@ -605,6 +603,63 @@ GET /api/rate-cards?sender_account_type=wholesale
 | key 写错、不对应任何客户类型 | 不报错，按通用价格计算。请先核对 key |
 
 用 Node SDK 的话，2.31.0 起 `client.rateCards.list(...)` 和 `client.shippingFee.calculate(...)` 都可以带 `sender_account_type`。
+
+<Staging source="tms#430">
+
+### 列出客户可选的运输服务
+
+集运申请、运费计算器这类页面要让客户选“运输方式”。货物还没称重时，可以问 TMS 去某个目的地有哪些服务可选：
+
+```http
+POST /api/services/selectable
+```
+
+和运费试算一样，这是只读接口，用 POST 传查询条件。所有字段都是选填：
+
+| 字段 | 说明 |
+|---|---|
+| `destination_postal_code` | 收件邮编，按它确定派送路线，和 `POST /api/shipping-fee` 一样 |
+| `country` | 目的地国家（ISO 国家码），默认 `TH` |
+| `before_consolidation_route_id` | 集运前的路线，有的话就传 |
+| `sender_account_id` | 客户（寄件人账户），按它的客户类型匹配选择条件 |
+| `sender_account_type` | 还没有具体客户时，传客户类型的 key |
+| `tags` | 运单标签，用于测试标签的选择条件 |
+| `product_category_id` | 货物类别，用于选择条件和货物类别的服务限制 |
+
+```json
+{ "destination_postal_code": "10110", "country": "TH", "sender_account_id": "uuid" }
+```
+
+返回：
+
+```json
+{
+  "services": [
+    { "id": "uuid-a", "name": "泰国陆运", "description": null, "type": "ltl_transport", "service_ids": ["uuid-a", "uuid-b", "uuid-c"] },
+    { "id": "uuid-d", "name": "泰国海运", "description": null, "type": "ltl_transport", "service_ids": ["uuid-d"] }
+  ],
+  "route_ids": ["uuid"]
+}
+```
+
+- 列出的是正在使用（未停用）、不是增值服务、这个货物类别允许用的服务，并且它的选择条件按称重前已知的信息仍可能选中这批货：路线、客户类型、客户（把货委托给你的上家组织）、货物类别和标签。路线条件只要对集运前路线或派送路线之一成立就算满足。
+- 这个接口把货物当作你组织自己的货，没有上家委托，`sender_account_id` 也不会设定上家。所以“客户 等于 / 属于”某个上家的条件不会成立，“客户 不属于”的条件会成立。
+- 重量、体积、件数、尺寸、服务区域和当前服务这些条件当作还没确定，不会把服务排除。
+- **按重量分档的服务算一个选项**：几个服务的选择条件只在重量、体积、件数或尺寸上不同，就是同一个服务的不同档位，只返回一项。`id` 是第一档，`service_ids` 列出所有档位，`name` 取各档名称的共同部分（`泰国陆运 ≤30kg`、`泰国陆运 >30kg` → `泰国陆运`；没有共同部分时用第一档的名称）。
+- 同一条路线上有两组分档服务（例如陆运、海运各分几档）时，要用一个能区分它们的条件（例如标签），否则会被当成一个选项。
+- 没有任何选择条件能选中这批货时，列出组织的兜底服务（没有选择条件的服务）。
+- `services` 按选择条件的优先级从高到低排列。`route_ids` 是按请求确定的路线，一条都没确定时为空数组。
+
+客户选好后，把这一项的 `id` 作为 `service_id` 传给运费试算（`POST /api/shipping-fee`）或建运单，系统会按称重后的货物用合适的那一档。
+
+**运费试算指定某一档时**：`POST /api/shipping-fee` 的 `service_id` 是分档服务中的一档时，按货物实际适合的那一档计价（只在这组档位里找），返回的 `service_id` 是实际计价的那一档。以前指定一档、而重量不在这一档范围内时，会按指定那一档的价格表计价；现在和建运单时实际计费的一致。不分档的服务还是按指定的服务计价。
+
+| 情况 | 返回 |
+|---|---|
+| 请求体格式不对 | `400` |
+| `sender_account_id` 不是你组织的客户 | `422`，`error` 为 `no_service` |
+
+用 Node SDK 的话，2.36.0 起可以调 `client.services.selectable({ ... })`。
 
 </Staging>
 
@@ -681,8 +736,6 @@ POST /api/rate-cards
 
 用 Node SDK 的话，2.29.0 起可以调 `client.waybillRoutes.create(...)` 和 `client.services.create(...)`。
 
-<Staging source="tms#411">
-
 ### 改、删、停用服务
 
 建好的价格表也可以用接口调整：把一个重量档从 30kg 挪到 50kg、把一档拆成两档、或把两档合并成一档。
@@ -725,11 +778,7 @@ DELETE /api/services/{id}
 - 不能再手动指定给运单；
 - 已经用了它的运单和费用保持不变。
 
-<Staging source="tms#425">
-
 - 也不会再被报价（`POST /api/quotes`）：报价结果里没有停用的服务，在 `service_ids` 里指定它时它也会被略过，只对其余的服务报价。
-
-</Staging>
 
 传 `{ "is_active": true }` 就重新启用。合并两档后，多出来的那个服务如果已经有运单用过，删不掉，就停用它。
 
@@ -748,8 +797,6 @@ DELETE /api/services/{id}
 用 Node SDK 的话，2.33.0 起可以调 `client.services.update(id, ...)` 和 `client.services.delete(id)`，`Service` 类型带 `is_active`。
 
 TMS 的 **设置 → 服务** 页面暂时还不显示服务是否已停用，也不能在那里停用或重新启用；目前只能用接口停用。
-
-</Staging>
 
 ### 按货物类别定价：用接口管理货物类别
 
@@ -800,8 +847,6 @@ DELETE /api/product-categories/{id}
 | 改或删时 `{id}` 不是你组织的类别 | `404`，那个类别不受影响 |
 
 用 Node SDK 的话，可以调 `client.productCategories.create(...)`、`client.productCategories.update(id, ...)` 和 `client.productCategories.delete(id)`。
-
-<Staging source="tms#410">
 
 ### 用接口管理客户类型
 
@@ -854,8 +899,6 @@ DELETE /api/sender-account-types/{id}
 不同组织的类型互不可见，可以用相同的 `key`。
 
 用 Node SDK 的话，2.32.0 起可以调 `client.senderAccountTypes.list(...)`、`client.senderAccountTypes.create(...)`、`client.senderAccountTypes.update(id, ...)` 和 `client.senderAccountTypes.delete(id)`。
-
-</Staging>
 
 ---
 

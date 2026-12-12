@@ -190,8 +190,6 @@ warehouse's reply:
 | 502 | The warehouse refused it; `wms_status` and `wms_response` hold its status code and reply |
 | 500 | Nothing was sent: the waybill doesn't exist, the Alpha WMS integration isn't set up, the waybill has no packages, or there's no warehouse in the template and no **Default Warehouse ID** |
 
-<Staging source="tms#418">
-
 ## Have the warehouse consolidate once a master is paid (Alpha WMS)
 
 When you consolidate waybills through the API (`POST /api/waybills/consolidated-waybills`), a
@@ -237,10 +235,6 @@ What **Fire Now** returns:
 | 502 | The warehouse refused it; `wms_status` and `wms_response` hold its status code and reply |
 | 500 | Nothing was sent: the master has no linked waybills or packages, the Alpha WMS integration isn't set up, or the warehouse can't be reached |
 
-</Staging>
-
-<Staging source="tms#420">
-
 ### Masters on a multi-leg route
 
 When a master's route has more than one leg, its freight is billed on the leg sub-waybills, so
@@ -254,27 +248,17 @@ gets a leg's event, it first checks whether the master and all its leg sub-waybi
 
 Masters with no route or a one-leg route, and ordinary waybills, behave as above.
 
-</Staging>
-
-<Staging source="tms#422">
-
 Once all the legs are paid, only the event of the leg paid **last** asks the warehouse to
 consolidate. The other legs' events answer 200 with `action` `skipped`, and `reason` says
 another leg's payment asks the warehouse. This holds whatever order the legs are paid in, so
 each master is sent to the warehouse once and gets one picking task. When several legs are paid
 at the same moment (on one invoice, say), the first leg's event asks.
 
-</Staging>
-
-<Staging source="tms#425">
-
 A master's own add-on service charges are billed on the master, so paying them fires **Waybill Paid**
 for the master itself. That event is handled like a leg's: while the master and its legs aren't
 all paid, it answers 200 with `action` `skipped`, and `reason` says the legs aren't fully paid
 yet. Once they're all paid but a leg was paid last, it's `skipped` too, and that leg's event
 asks the warehouse. Only when the master's payment is the last one does its event ask.
-
-</Staging>
 
 ## Technical detail
 

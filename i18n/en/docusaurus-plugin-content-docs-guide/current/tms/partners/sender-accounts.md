@@ -54,8 +54,6 @@ That page **isn't in the Settings menu** — this button is the way in. See
 [Finding your way around](../getting-started/navigation).
 :::
 
-<Staging source="tms#410">
-
 Every organization comes with four types: Retail, Wholesale, VIP and E-commerce (keys
 `retail`, `wholesale`, `vip` and `e-commerce`), including organizations that sign up
 now, and you can add your own. A new sender account is Retail by default.
@@ -66,8 +64,6 @@ deleted or deactivated. Move them to another type first.
 Types can also be read and managed over the API: see
 [Managing customer types over the API](/tms/delivery#用接口管理客户类型) in the
 Developer Guide.
-
-</Staging>
 
 ## Active and inactive
 
