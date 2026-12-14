@@ -604,8 +604,6 @@ GET /api/rate-cards?sender_account_type=wholesale
 
 用 Node SDK 的话，2.31.0 起 `client.rateCards.list(...)` 和 `client.shippingFee.calculate(...)` 都可以带 `sender_account_type`。
 
-<Staging source="tms#430">
-
 ### 列出客户可选的运输服务
 
 集运申请、运费计算器这类页面要让客户选“运输方式”。货物还没称重时，可以问 TMS 去某个目的地有哪些服务可选：
@@ -650,11 +648,7 @@ POST /api/services/selectable
 - 没有任何选择条件能选中这批货时，列出组织的兜底服务（没有选择条件的服务）。
 - `services` 按选择条件的优先级从高到低排列。`route_ids` 是按请求确定的路线，一条都没确定时为空数组。
 
-<Staging source="tms#437">
-
 客户的打包申请（合并主运单）要用 `target_service_id` 传客户选的这一项，主运单会一直用这个服务，不会被换成别的服务，见[客户选的服务](./waybills.md#客户选的服务)。
-
-</Staging>
 
 客户选好后，把这一项的 `id` 作为 `service_id` 传给运费试算（`POST /api/shipping-fee`）或建运单，系统会按称重后的货物用合适的那一档。
 
@@ -666,8 +660,6 @@ POST /api/services/selectable
 | `sender_account_id` 不是你组织的客户 | `422`，`error` 为 `no_service` |
 
 用 Node SDK 的话，2.36.0 起可以调 `client.services.selectable({ ... })`。
-
-</Staging>
 
 ## 用接口建价格表
 
