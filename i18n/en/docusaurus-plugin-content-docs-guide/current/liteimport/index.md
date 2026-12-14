@@ -75,6 +75,20 @@ A company's default currency can be Vietnamese dong: in the dashboard, go to **S
 
 When you import a bank statement in **Reconciliation**, an amount that uses only one kind of separator (only dots, or only commas) is read like this: a separator that repeats (`1.500.000`, `1,500,000`), or appears once with exactly three digits after it (`500.000`, `1,500`), separates thousands; otherwise it is the decimal point (`1500.50`, `1500,5`). So `500.000` VND reads as 500,000, and `1,500` THB as 1,500. When an amount has both dots and commas (`1,234.56`, `1.234,56`), the last separator is still the decimal point.
 
+## Taking an invoice payment by bank transfer
+
+<Staging source="liteimport#179">
+
+When you take an invoice payment by bank transfer in the dashboard, the modal shows where the customer sends the money. Open an invoice under **Invoices** and click **Take Payment**, or click **Create Invoice** under **Shipments**, and choose bank transfer: the **Where the customer sends the money** box lists the amount, bank, account name, account number and transfer reference (and the branch, if the account has one). The account number and the reference each have a **Copy** button, so you can pass them on to the customer. Ask the customer to put the transfer reference in the transfer note, so the payment is matched to this invoice. Then record the transfer and upload the payment slip as before.
+
+The receiving account is picked from the bank accounts the company added under **Settings → Bank Accounts**.
+
+- **No receiving bank account can take this transfer:** when no account can take it (there is none, or the accounts have reached their monthly cap), the bank transfer isn't started and the modal says "No receiving bank account can take this transfer. Add one or raise its monthly cap in Settings, or choose another payment method." Add an account or raise its monthly cap under **Settings → Bank Accounts** and try again, or use another payment method. **Record payment** shows the same message in the same case.
+- **The bank transfer could not be started:** try again a little later.
+- If the transfer started but no receiving account is shown, the modal says "No receiving account came back for this transfer". Check the bank accounts in Settings, and give the customer the account yourself.
+
+</Staging>
+
 ## Purchase numbers in the dashboard
 
 ### 1688 order numbers
