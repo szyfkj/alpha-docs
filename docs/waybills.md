@@ -114,8 +114,6 @@ POST /api/waybills
 
 运单还是 `draft`、`created` 或 `accepted` 状态时，通过包裹接口新增、更新或拆分包裹（比如入库时回传尺寸和重量），系统会按同样的线路规则重新选线路：规则选的线路不变就保留；改完后规则选中另一条，运单换到那条线路。只有没有规则匹配时，才按收件地址选线路。
 
-<Staging source="tms#436">
-
 ### 增值服务和保价
 
 用 API key 建单时，`additional_service_ids` 和 `insurance` 会和运单一起保存，在同一个事务里：任何一项保存不了，整票运单都不会创建。
@@ -135,8 +133,6 @@ POST /api/waybills/{waybillNo}/additional-services
 ```
 
 添加的规则和建单时一样：只能加你自己组织的仓库阶段增值服务，否则返回 `400`。
-
-</Staging>
 
 ### 重复推送的处理
 
@@ -213,11 +209,7 @@ POST /api/waybills?overwrite=return_existing
 
 `route_id` 不是你自己组织的线路时，也返回 `400`、错误码 `1000`，见[常用可选字段](#常用可选字段)。
 
-<Staging source="tms#436">
-
 增值服务不能加到运单上（不存在、别的组织的，或运输阶段的），或者保价金额超过服务的最高保价金额时，也返回 `400`、错误码 `1000`，运单不会创建，见[增值服务和保价](#增值服务和保价)。
-
-</Staging>
 
 ## 查询运单
 
@@ -243,8 +235,6 @@ GET /api/waybills/{waybillNo}
 
 传外部单号时，先找你组织自己的运单；没有的话，再找别的组织分配给你的运单。分配给你的运单里有多票用同一个单号时，无法确定是哪一票，返回 `404`（运单不存在），这时请改传系统运单号。
 
-<Staging source="tms#433">
-
 ### 合并关系和包裹的快递公司
 
 运单被合并进一票合并主运单后，可以从两边查到彼此，并按合并状态筛选列表。
@@ -269,8 +259,6 @@ GET /api/waybills/{waybillNo}
 包裹的 `supplements[]` 里，`sub_package_no` 是快递公司的单号，新增的 `provider` 是出这个单号的快递公司，例如 `jnt_express_vn`、`flash_express`。不知道时为 `null`：这个字段上线以前记录的单号，以及不是由快递公司出的单号，都是这样。
 
 Node SDK 2.38.0：`WaybillDetails.consolidated_into`、`WaybillDetails.consolidated_waybills`、`WaybillSummary.consolidated_into`、`WaybillListParams.consolidation_states`（可以传数组或逗号分隔的字符串）、`WaybillPackageSupplement.provider`。
-
-</Staging>
 
 ## 修改运单
 
@@ -381,8 +369,6 @@ DELETE /api/waybills/{waybillNo}
 `DELETE` 的签名字段放在 **JSON body** 里，和 `POST` 一样。
 :::
 
-<Staging source="tms#431">
-
 可取消的状态是 `draft`、`created` 和 `accepted`。
 
 **合并主运单**只能在仓库打包之前取消：
@@ -418,15 +404,7 @@ POST /api/waybills/consolidated-waybills
 
 Node SDK 2.37.0：`ConsolidateWaybillsRequest.packing_mode`、`WaybillDetails.packing_mode`。
 
-</Staging>
-
-<Staging source="tms#433">
-
 查看打包申请的进度：原运单的 `consolidated_into` 指向它所在的主运单（`package_count` 为 `0` 表示还没打包），主运单的 `consolidated_waybills` 列出它的原运单，列表传 `consolidation_states=none,requested` 可以排除已经打包的原运单，见[合并关系和包裹的快递公司](#合并关系和包裹的快递公司)。打好的箱子订了快递后，`supplements[].provider` 是快递公司。
-
-</Staging>
-
-<Staging source="tms#437">
 
 ### 客户选的服务
 
@@ -449,8 +427,6 @@ POST /api/waybills/consolidated-waybills
 - **重新合并**同一批原运单到它们的草稿主运单时，要重新传 `target_service_id`。
 
 旧字段名 `service_id` 保持原来的行为：不校验，组织的服务选择条件仍可能把它换掉。只传 `target_service_id` 时才按上面的规则处理；两个都传时以 `target_service_id` 为准。Node SDK 不需要升级，请求和返回的类型没有变化。
-
-</Staging>
 
 ## 申请退回寄件人
 

@@ -41,8 +41,6 @@ against those amounts without looking the invoice up.
 the customer's balance. Don't click through without looking.
 :::
 
-<Staging source="tms#439">
-
 ## Recreating a FlashPay QR code
 
 A FlashPay QR code is meant to be scannable by Thai banking apps, WeChat, Alipay and some
@@ -64,8 +62,6 @@ is recorded as paid and you're told so.
 
 Only FlashPay payments with a QR code and invoices behind them have the button; wallet
 top-ups and banking-app payment links don't. It needs the **Payments** permission.
-
-</Staging>
 
 ## Receiving bank accounts
 

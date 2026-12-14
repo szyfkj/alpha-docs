@@ -671,6 +671,11 @@
             "type": "string",
             "description": "Subdistrict (tambon) name in the local language."
           },
+          "name_en": {
+            "type": "string",
+            "nullable": true,
+            "description": "The subdistrict's English name; null when the reference data has none."
+          },
           "code": {
             "type": "string",
             "nullable": true,
@@ -679,6 +684,7 @@
         },
         "required": [
           "name",
+          "name_en",
           "code"
         ]
       },
@@ -688,6 +694,11 @@
           "name": {
             "type": "string",
             "description": "District (amphoe) name in the local language."
+          },
+          "name_en": {
+            "type": "string",
+            "nullable": true,
+            "description": "The district's English name; null when the reference data has none."
           },
           "districts": {
             "type": "array",
@@ -699,6 +710,7 @@
         },
         "required": [
           "name",
+          "name_en",
           "districts"
         ]
       },
@@ -708,6 +720,11 @@
           "name": {
             "type": "string",
             "description": "Province name in the local language."
+          },
+          "name_en": {
+            "type": "string",
+            "nullable": true,
+            "description": "The province's English name; null when the reference data has none."
           },
           "cities": {
             "type": "array",
@@ -719,6 +736,7 @@
         },
         "required": [
           "name",
+          "name_en",
           "cities"
         ]
       },
@@ -771,6 +789,29 @@
           "in_transit_hub_inbound",
           "in_transit_hub_outbound"
         ]
+      },
+      "ConsolidatedInto": {
+        "type": "object",
+        "nullable": true,
+        "properties": {
+          "waybill_no": {
+            "type": "string",
+            "description": "The consolidated waybill's number."
+          },
+          "status": {
+            "$ref": "#/components/schemas/WaybillStatus"
+          },
+          "package_count": {
+            "type": "integer",
+            "description": "Its packages (boxes). 0 while the warehouse has not packed it: a consolidation request not yet packed."
+          }
+        },
+        "required": [
+          "waybill_no",
+          "status",
+          "package_count"
+        ],
+        "description": "The consolidated waybill this waybill is in. A canceled consolidated waybill is not one; only consolidated waybills your organization is on are given."
       },
       "WaybillSummary": {
         "type": "object",
@@ -830,6 +871,9 @@
           "is_consolidated": {
             "type": "boolean",
             "description": "True for a consolidation parent."
+          },
+          "consolidated_into": {
+            "$ref": "#/components/schemas/ConsolidatedInto"
           }
         },
         "required": [
@@ -872,6 +916,37 @@
           "page",
           "pageSize",
           "totalPages"
+        ]
+      },
+      "ConsolidatedOriginal": {
+        "type": "object",
+        "properties": {
+          "waybill_no": {
+            "type": "string"
+          },
+          "external_waybill_no": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "$ref": "#/components/schemas/WaybillStatus"
+          },
+          "weight": {
+            "type": "number",
+            "nullable": true,
+            "description": "kg"
+          },
+          "product_category": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "waybill_no",
+          "external_waybill_no",
+          "status",
+          "weight",
+          "product_category"
         ]
       },
       "Address": {
@@ -922,6 +997,25 @@
           "zip_code",
           "country",
           "formatted_address"
+        ]
+      },
+      "PackageSupplement": {
+        "type": "object",
+        "properties": {
+          "sub_package_no": {
+            "type": "string",
+            "nullable": true,
+            "description": "The courier's tracking number for the package."
+          },
+          "provider": {
+            "type": "string",
+            "nullable": true,
+            "description": "The courier that issued `sub_package_no`, e.g. `jnt_express_vn`, `flash_express`, `best_express`, `thai_parcel`, `kyd`, `cns`. Null when not known, as for numbers recorded before December 2026."
+          }
+        },
+        "required": [
+          "sub_package_no",
+          "provider"
         ]
       },
       "Package": {
@@ -990,6 +1084,13 @@
               "type": "object",
               "properties": {}
             }
+          },
+          "supplements": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PackageSupplement"
+            },
+            "description": "The courier's numbers for the package, once a courier order is booked; empty before."
           }
         },
         "required": [
@@ -1004,7 +1105,8 @@
           "piece_count",
           "notes",
           "photos",
-          "products"
+          "products",
+          "supplements"
         ]
       },
       "Waybill": {
@@ -1067,6 +1169,25 @@
           "return_note": {
             "type": "string",
             "nullable": true
+          },
+          "packing_mode": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "as_is",
+              "repack"
+            ],
+            "description": "A consolidated waybill's packing mode, as requested; null when none was stated."
+          },
+          "consolidated_into": {
+            "$ref": "#/components/schemas/ConsolidatedInto"
+          },
+          "consolidated_waybills": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConsolidatedOriginal"
+            },
+            "description": "Get Waybill only: for a consolidated waybill, the waybills consolidated into it that your organization is on, oldest first; empty for any other waybill."
           },
           "weight": {
             "type": "number",
@@ -4424,6 +4545,15 @@
             "description": "true: only consolidation parents; false: exclude them.",
             "name": "is_consolidated",
             "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "Comma-separated consolidation states of a waybill: `none` (in no consolidated waybill), `requested` (in one the warehouse has not packed yet), `packed` (in one with packages). E.g. `none,requested` leaves out waybills already packed into boxes."
+            },
+            "required": false,
+            "name": "consolidation_states",
+            "in": "query"
           }
         ],
         "responses": {
@@ -4433,6 +4563,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/WaybillPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Unknown `consolidation_states` value.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
                 }
               }
             }
@@ -4783,7 +4923,7 @@
                       "type": "string",
                       "format": "uuid"
                     },
-                    "description": "Add-on services."
+                    "description": "Add-on services: your organization's warehouse-phase add-ons. An unknown service, another organization's, or a transport-phase one is refused with 400 and no waybill is created."
                   },
                   "insurance": {
                     "type": "object",
@@ -4805,7 +4945,7 @@
                     "required": [
                       "declaredValue"
                     ],
-                    "description": "Insurance. declaredValue is in the organization's billing currency; inputAmount/inputCurrency only record what the customer entered."
+                    "description": "Insurance. declaredValue is in the organization's billing currency; inputAmount/inputCurrency only record what the customer entered. Attached when the waybill's service offers insurance; a declaredValue above the service's maximum insured amount is refused with 400 and no waybill is created."
                   },
                   "autoSplit": {
                     "type": "boolean",
@@ -4857,7 +4997,7 @@
             }
           },
           "400": {
-            "description": "Sender location not found for `senderPhone`, `senderPhone` missing, or `route_id` is not one of your routes.",
+            "description": "Sender location not found for `senderPhone`, `senderPhone` missing, `route_id` is not one of your routes, an add-on in `additional_service_ids` is unknown, another organization's or transport-phase, or `insurance.declaredValue` is above the service's maximum. Nothing is created.",
             "content": {
               "application/json": {
                 "schema": {
