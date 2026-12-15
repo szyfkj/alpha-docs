@@ -39,7 +39,7 @@ POST /api/address/resolve
 
 <Staging source="tms#448">
 
-从 Google Maps 手机 App 分享出来的地点链接（例如 `https://maps.app.goo.gl/…?g_st=ic`）跳转后往往只带地点名称和地址，没有坐标。这种链接现在按名称做地点检索：返回该地点本身的坐标，`source` 为 `google_places`，`place_name` 为地点名称，`confidence` 为 `0.75`。链接里或跳转过程中出现坐标时，仍以坐标为准，结果和以前一样（`google_geocoding`，返回传入的坐标）。
+从 Google Maps 手机 App 分享出来的地点链接（例如 `https://maps.app.goo.gl/…?g_st=ic`）跳转后往往只带地点名称和地址，没有坐标。这种链接现在按名称做地点检索：返回该地点本身的坐标，`source` 为 `google_places`，`place_name` 为地点名称，`confidence` 为 `0.75`。链接里或跳转过程中出现坐标时，仍以坐标为准，结果和以前一样（`google_geocoding`，返回链接里的坐标）。
 
 如果已经从链接里拿到了地点名称，后面的跳转去了其他页面（例如 Google 同意页）也不影响，仍按名称检索。地图链接的结果**不会**落到邮编或省中心点：名称检索不到时返回 `404`。
 
