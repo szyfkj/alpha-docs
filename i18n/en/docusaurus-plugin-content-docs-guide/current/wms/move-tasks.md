@@ -39,6 +39,13 @@ location already holds this customer's packages, or is the empty location that f
 is skipped and the next rule applies. Changing the temporary location works the
 recommendation out again.
 
+While a package still waits in its temporary location and the move task created when it was
+received is not done yet, the recommendation counts that package at the task's target (where
+it is going), not at the temporary location: its sender account code, volume and weight all
+count there. So the same customer's next package, even when received into the same temporary
+location, is recommended to the location the earlier one is headed for (or next to it) and
+gets its own move task.
+
 **Recommended location** is a field you can edit. The
 recommendation fills it in, and you can change it to another location by typing or scanning
 a location code. Once you've changed it, editing the dimensions or weight doesn't
