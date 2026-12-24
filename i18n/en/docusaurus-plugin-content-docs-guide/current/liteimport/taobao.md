@@ -46,6 +46,12 @@ Customers order Taobao products in the storefront (web, Telegram mini-app, Zalo 
 - **Shipping and coupons:** shipping is charged on the 1688 orders; a coupon is spread across the checkout's orders.
 - **Handled separately:** cancelling, refunding or completing a 1688 order doesn't affect the Taobao products. The Taobao order's status follows its Taobao purchase, and it can be returned or bought again on Taobao on its own.
 
+<Staging source="liteimport#187">
+
+**When the total can be higher than at checkout:** splitting the checkout into several orders doesn't change the total, but if 1688 charges more shipping when the order is placed than the checkout page showed, the order is charged the actual shipping. Products are also checked against their current price at that point; see [Price check when an order is placed](./index.md#price-check-when-an-order-is-placed).
+
+</Staging>
+
 Orders placed earlier can hold both 1688 and Taobao products. Their status doesn't follow the Taobao purchase: it follows the 1688 purchase, as for an order with only 1688 products, so the order can't show shipped or completed while its 1688 products haven't been bought.
 
 ## Order status and tracking
