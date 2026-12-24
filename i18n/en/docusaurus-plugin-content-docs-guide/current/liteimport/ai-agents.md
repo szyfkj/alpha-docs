@@ -12,7 +12,7 @@ Customers can let an outside AI agent (an AI chat assistant, for example) connec
 
 :::note[Current limits]
 
-Agents can be connected and disconnected now, but the tools that let them search products, manage the cart, look up orders and so on are not available yet. Until they are, a connected agent can't do the things listed below.
+A connected agent can currently search products, look up orders and track shipments; see [What an agent can look up](#what-an-agent-can-look-up). Managing the cart, preparing orders and messaging customer service are not available yet: an agent can't do these even if the customer allowed them.
 
 :::
 
@@ -42,6 +42,48 @@ Before allowing an agent, customers should know:
 - **The agent cannot pay**: the customer still makes every payment on the storefront website.
 - **The cart is shared**: every agent the customer connects uses the same cart as the customer, so each sees the items the others add.
 - **It works for this storefront only**: the connection is good for the storefront where the customer allowed it, not for another company's.
+
+## What an agent can look up
+
+<Staging source="liteimport#193">
+
+Agents reach the storefront through MCP, a common protocol for connecting AI agents to outside services. If the agent asks for a server address, enter `https://<storefront domain>/api/agent/mcp`, replacing `<storefront domain>` with the domain customers use to open the storefront. We haven't yet tested a connection from a specific AI product such as ChatGPT or Claude, so try it yourself before recommending one to customers.
+
+An agent can only find the customer's own orders and shipments. Asking for someone else's order or waybill number gets the same answer as a number that doesn't exist.
+
+### Searching products
+
+The customer can describe a product in words or send a 1688 or Taobao product link. A search in words returns up to 5 products; a link returns that one product. Each comes with its title, photo, starting price, minimum order quantity and a link to it on the storefront.
+
+### Looking up orders
+
+The customer can ask about one order by its number, or see recent orders (10 by default, 20 at most). The agent sees the order status, payment status and total, and each item's variant and quantity. The Chinese courier numbers the sellers shipped with are given only when the customer asks by order number.
+
+### Tracking shipments
+
+- **Without a number:** lists boxes awaiting payment, then boxes in transit, then packages that haven't been consolidated yet, up to 20 of each. Delivered shipments aren't included.
+- **With an order number:** lists the packages of that order and the boxes they were consolidated into.
+- **With a waybill number or Chinese courier number:** shows that package or box and its tracking events. The delivery courier's number for a consolidated box can't be looked up; the customer can ask the agent to list all shipments and find the box there.
+
+Customers should know:
+
+- **Recipient details:** the agent sees only the recipient's name and city, not the phone number or street address.
+- **Estimated arrival:** the agent can't give one.
+- **Shipping fees due:** when a consolidated shipment has unpaid fees, the agent tells the customer the amount but gives no payment link. It tells the customer to pay in the shop's mini app, if there is one, or to ask the shop how to pay, so your customer service may hear from them.
+
+### Limits on the number of lookups
+
+Counts start again at the top of each hour. Each agent connection has its own limit, and all of a company's connections together have another:
+
+| Lookup | Per connection, per hour | Per company, per hour |
+|---|---|---|
+| Searching products | 30 | 600 |
+| Looking up orders | 60 | 3,000 |
+| Tracking shipments | 60 | 3,000 |
+
+Over a limit, the agent is told how long to wait before trying again.
+
+</Staging>
 
 ## Viewing and disconnecting agents
 
