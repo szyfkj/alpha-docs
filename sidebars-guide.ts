@@ -125,6 +125,7 @@ const sidebars: SidebarsConfig = {
     'liteimport/returns',
     'liteimport/return-coupons',
     'liteimport/annual-recap',
+    'liteimport/ai-agents',
   ],
 
   guideMarketingSidebar: [
