@@ -174,13 +174,28 @@ The **Check your order** page shows the China warehouse address, the items by se
 - **Changing the order:** changes to the cart don't change a checkout that has already been made. The customer changes the cart, then checks out again.
 - **Coupons** can't be used on this page.
 
+</Staging>
+
+<Staging source="liteimport#201">
+
 ### If prices or stock change
 
-Prices are held for the 24 hours the link works, and are checked with 1688 again when the customer confirms:
+Prices are held for the 24 hours the link works, and are checked with 1688 again when the customer confirms. Unless the total is up by more than 2%, the customer never pays more than the amount shown on the page:
 
-- **The total is up by 2% or less, or is down:** the customer pays the amount shown on the page.
+- **Prices are down:** each item, and each seller's shipping to the China warehouse, is charged at the lower of the price shown and the latest price. The customer may pay less than the page showed; the payment page has the actual amount.
+- **The total is up by 2% or less:** the order is placed, and the customer isn't charged for the increase.
 - **The total is up by more than 2%:** nothing is ordered yet. The page shows the old and new totals, and the order is placed only if the customer clicks **Approve the new total and pay**.
 - **An item can no longer be bought:** nothing is ordered. The customer changes the cart and checks out again.
+
+Other times when a customer can't check out right away:
+
+- **The international shipping service can't be used:** if the chosen service is no longer offered, or the services can't be read at the moment, nothing is ordered. The page says so, and the customer chooses a service again or tries later.
+- **The order is being confirmed in another tab or on another device:** the **Confirm and pay** button can't be clicked for the moment. The page updates by itself every few seconds, with no need to reload: it shows **Go to payment** once the order is placed, or turns the button back on if it wasn't.
+- **The cart changes just as the customer clicks Check out:** no checkout is made. The cart page says so and shows the current cart, and the customer checks it and clicks **Check out** again.
+
+</Staging>
+
+<Staging source="liteimport#200">
 
 ### After confirming
 
