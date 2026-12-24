@@ -10,7 +10,7 @@ staging: liteimport#191
 
 Customers can let an outside AI agent (an AI chat assistant, for example) connect to their storefront account. The customer confirms the connection on the storefront website, never gives the agent a password, and can disconnect it at any time.
 
-:::note Current limits
+:::note[Current limits]
 
 Agents can be connected and disconnected now, but the tools that let them search products, manage the cart, look up orders and so on are not available yet. Until they are, a connected agent can't do the things listed below.
 
