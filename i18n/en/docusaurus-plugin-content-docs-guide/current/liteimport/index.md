@@ -128,7 +128,12 @@ After selecting packages under **At Warehouse** and tapping **Consolidate & Pay*
    - **Paid:** "Card payment received. Your shipment shows as paid once the payment is confirmed." The packages show **Paid** only after Stripe has notified TMS, which can take a moment. Remind customers not to pay again in the meantime.
    - **Canceled:** "Card payment was canceled. Nothing was charged."
 
-**When the invoice can't be paid by card:** the page says "This payment method is not accepted for this invoice. Please choose another method." and stops listing that method, so the customer can pay the same invoice another way. If the company hasn't connected Stripe yet, **Card** shows as temporarily unavailable and can't be chosen.
+**When the invoice can't be paid by card:** the page says "This payment method is not accepted for this invoice. Please choose another method." and stops listing that method, so the customer can pay the same invoice another way.
+
+**If customers don't see Card or can't choose it,** check in TMS:
+
+- **Card isn't listed:** **Card (Stripe)** isn't ticked in the payment methods.
+- **Card is grayed out as temporarily unavailable:** **Card (Stripe)** is ticked, but no Stripe account is connected yet.
 
 </Staging>
 
