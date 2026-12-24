@@ -39,7 +39,7 @@ An agent can ask for these permissions, and the page lists only the ones it aske
 
 Before allowing an agent, customers should know:
 
-- **The agent cannot pay**: the customer still makes every payment on the storefront website.
+- **The agent cannot pay**: the customer still makes every payment personally.
 - **The cart is shared**: every agent the customer connects uses the same cart as the customer, so each sees the items the others add.
 - **It works for this storefront only**: the connection is good for the storefront where the customer allowed it, not for another company's.
 
@@ -69,7 +69,7 @@ Customers should know:
 
 - **Recipient details:** the agent sees only the recipient's name and city, not the phone number or street address.
 - **Estimated arrival:** the agent can't give one.
-- **Shipping fees due:** when a consolidated shipment has unpaid fees, the agent tells the customer the amount but gives no payment link. It tells the customer to pay in the shop's mini app, if there is one, or to ask the shop how to pay, so your customer service may hear from them.
+- **Shipping fees due:** when a consolidated shipment has unpaid fees, the agent tells the customer the amount but gives no payment link. Customers can pay shipping on the storefront website while they consolidate, but the website has no page for paying fees still due afterwards. The agent tells the customer to pay in the shop's mini app, if there is one, or to ask the shop how to pay, so your customer service may hear from them.
 
 ### Limits on the number of lookups
 
