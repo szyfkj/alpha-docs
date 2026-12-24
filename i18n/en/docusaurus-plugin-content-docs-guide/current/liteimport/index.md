@@ -41,13 +41,13 @@ The customer can then check out again.
 
 When a checkout contains products from several 1688 sellers, a separate 1688 order is placed with each seller. If one of them fails, the customer sees "Failed to create order. Please try again." This works the same on the web, the Telegram mini-app and the Zalo mini-app:
 
-- **Retrying from the checkout page:** if the products, quantities and shipping address are unchanged, the 1688 orders already placed are kept and only the remaining sellers are ordered from, so nothing is bought twice.
+- **Retrying from the checkout page:** if the products, quantities, shipping address and international shipping service are unchanged, the 1688 orders already placed are kept and only the remaining sellers are ordered from, so nothing is bought twice.
 - **Changing something first, or leaving the checkout page and checking out again:** this counts as a new checkout, and new 1688 orders are placed. The 1688 orders left by the earlier attempt are cancelled as described below.
 - **While the previous attempt is still being processed:** submitting again shows the same message. Wait a moment, then try again.
 
-**Checkouts that are never finished:** the 1688 orders already placed are cancelled on 1688 automatically after about 30 to 40 minutes. A customer who retries after that long may see "Failed to create order. Please try again." once more; the next try places new orders.
+**Checkouts that are never finished:** the 1688 orders already placed are cancelled on 1688 automatically about 30 to 40 minutes after the customer's last attempt. A customer who retries after that long may see "Failed to create order. Please try again." once more; the next try places new orders.
 
-**If 1688 refuses the cancellation** (for example, because the order is already paid), it isn't tried again, and the dashboard doesn't currently show a notice. If you see an order in your 1688 purchasing account that you can't find in the dashboard, handle it on 1688 yourself.
+**If 1688 refuses the cancellation** (for example, because the order is already paid), it isn't tried again, and the dashboard doesn't currently show a notice. You need to handle such an order on 1688 yourself, but not too early: while a checkout is unfinished, its 1688 orders are normally missing from the dashboard, the customer's retry may still use them, and each retry restarts the wait. Wait until at least 2 hours after the order was placed on 1688. If it still isn't cancelled there and you still can't find it in the dashboard, handle it then.
 
 </Staging>
 
