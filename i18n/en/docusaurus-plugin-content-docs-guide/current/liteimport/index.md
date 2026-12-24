@@ -132,7 +132,7 @@ After selecting packages under **At Warehouse** and tapping **Consolidate & Pay*
 
 **If customers don't see Card or can't choose it,** check in TMS:
 
-- **Card isn't listed:** **Card (Stripe)** isn't ticked in the payment methods.
+- **Card isn't listed:** **Card (Stripe)** isn't ticked in the payment methods, or the service on the invoice has **Restrict payment methods** turned on and **Card (Stripe)** isn't ticked in that service.
 - **Card is grayed out as temporarily unavailable:** **Card (Stripe)** is ticked, but no Stripe account is connected yet.
 
 </Staging>
