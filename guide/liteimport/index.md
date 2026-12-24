@@ -112,7 +112,7 @@ Liteimport 面向从中国进货、发往东南亚的客户：可以在商城里
 
 客户在 **到达仓库** 中选择包裹、点击 **合包并支付** 后，可以选 **银行卡** 付运费，在 Stripe 的安全支付页面上完成付款。Zalo 和 Telegram 小程序不能用银行卡付运费。
 
-**开通**：在 TMS 接入你自己的 Stripe 账号，并在支付方式里勾选 **银行卡（Stripe）**，步骤见 [Stripe（银行卡收款）](/guide/tms/settings/labels-integrations#stripe银行卡收款)。Liteimport 后台不用另外设置：页面上有哪些支付方式、按什么顺序排列，都由 TMS 决定。只有一种支付方式可用时，页面不显示选择，直接用这一种。
+**开通**：在 TMS 接入你自己的 Stripe 账号，并在支付方式里勾选 **银行卡（Stripe）**，步骤见 [Stripe（银行卡收款）](/guide/tms/settings/labels-integrations#stripe银行卡收款)。Liteimport 后台不用另外设置：页面上有哪些支付方式、按什么顺序排列，都由 TMS 决定。TMS 只提供一种支付方式时，页面不显示选择，直接用这一种。
 
 **付款过程**：
 
