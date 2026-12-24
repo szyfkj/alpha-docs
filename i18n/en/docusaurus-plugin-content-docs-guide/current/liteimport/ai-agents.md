@@ -12,7 +12,7 @@ Customers can let an outside AI agent (an AI chat assistant, for example) connec
 
 :::note[Current limits]
 
-A connected agent can currently search products, look up orders and track shipments; see [What an agent can look up](#what-an-agent-can-look-up). Managing the cart, preparing orders and messaging customer service are not available yet: an agent can't do these even if the customer allowed them.
+A connected agent can currently search products, look up orders and track shipments; see [What an agent can look up](#what-an-agent-can-look-up). It can also get prices and manage a cart; see [Prices and the cart](#prices-and-the-cart). Preparing orders and messaging customer service are not available yet: an agent can't do these even if the customer allowed them.
 
 :::
 
@@ -40,7 +40,7 @@ An agent can ask for these permissions, and the page lists only the ones it aske
 Before allowing an agent, customers should know:
 
 - **The agent cannot pay**: the customer still makes every payment personally.
-- **The cart is shared**: every agent the customer connects uses the same cart as the customer, so each sees the items the others add.
+- **The cart is shared**: all the agents the customer connects share one cart, so each sees the items the others add. The customer can see and change it under **Me → AI agent cart**.
 - **It works for this storefront only**: the connection is good for the storefront where the customer allowed it, not for another company's.
 
 ## What an agent can look up
@@ -53,7 +53,7 @@ An agent can only find the customer's own orders and shipments. Asking for someo
 
 ### Searching products
 
-The customer can describe a product in words or send a 1688 or Taobao product link. A search in words returns up to 5 products; a link returns that one product. Each comes with its title, photo, starting price, minimum order quantity and a link to it on the storefront.
+The customer can describe a product in words or send a 1688 product link. Only 1688 products can be searched for now; a Taobao link gets a "not found" answer. A search in words returns up to 5 products; a link returns that one product. Each comes with its title, photo, starting price, minimum order quantity and a link to it on the storefront.
 
 ### Looking up orders
 
@@ -93,13 +93,65 @@ Poppy (Personal Agent Protocol 1.0) is an open protocol that lets personal AI ag
 
 **Finding the storefront:** the agent can read the storefront's name, logo, the MCP server address described above and the permissions it can ask for from `https://<storefront domain>/.well-known/poppy.json`, so customers don't have to enter a server address. The file is public and contains no customer information. For a company that doesn't have the feature turned on, the address returns a 404.
 
-**Searching before connecting:** an agent that supports Poppy can search the storefront's products before the customer connects an account, with the same results as in [Searching products](#searching-products). Looking up orders and tracking shipments still require the customer to sign in and allow the connection. Agents that don't support Poppy must be connected before they can search.
+**Searching before connecting:** an agent that supports Poppy can search the storefront's products before the customer connects an account, with the same results as in [Searching products](#searching-products). Getting prices, using the cart, looking up orders and tracking shipments still require the customer to sign in and allow the connection. Agents that don't support Poppy must be connected before they can search.
 
 Searches before connecting are counted separately and don't use up connected customers' lookups. These counts also start again at the top of each hour:
 
 | Lookup | Per user of an agent, per hour | Per company, per hour |
 |---|---|---|
 | Searching products (before connecting) | 10 | 200 |
+
+</Staging>
+
+<Staging source="liteimport#198">
+
+## Prices and the cart
+
+Once a customer has connected an agent and allowed the permissions, they can ask it for prices and have it put products in the AI agent cart. Agents can currently look up and add 1688 products only.
+
+### Asking for a price
+
+The customer can have the agent list a product's variants with their list prices and stock, then pick one variant and compare the price of up to 3 order quantities at a time. Each price is based on what 1688 quotes for that exact quantity, bulk prices included, and is split into:
+
+- the goods
+- China shipping
+- the service fee
+- the amount due at checkout, which is the sum of the three
+
+International shipping is not included; it is paid separately after the goods are weighed. If the customer gives a country or a saved address and the seller gives the product's weight, the agent can also give a separate estimate of international shipping, for comparison only. A product without a weight can still be priced, just without the shipping estimate.
+
+If a quantity is below the seller's minimum order or more than the stock, the agent is told why, and the other quantities are still priced. Prices can change until checkout.
+
+### The AI agent cart
+
+Each customer has one AI agent cart on the storefront, shared by all the agents they connect. It is separate from the cart the customer normally uses on the storefront, and items don't move between the two.
+
+On the storefront website, **Me → AI agent cart** shows each item's variant, unit price, line total, who added it and when its price was checked. The customer can change quantities or remove items here, and agents then see the cart as the customer left it.
+
+- **Up to 50 lines:** each variant of a product takes a line of its own.
+- **Out of stock** or **No longer sold:** the line isn't counted in the goods total.
+- **Below the seller's minimum order:** this is only a reminder, and the item can stay in the cart. Quantities of all variants of the same product count together.
+- **No more than the stock:** if the quantity is higher, the page shows **The seller does not have that many in stock.** and the quantity stays as it was.
+- **Estimated goods total:** covers the goods only, at the last checked list prices, without China shipping, the service fee or international shipping. The price an agent gets for a specific quantity can differ. Opening the cart checks again any price last checked more than an hour ago, for up to 10 products at a time.
+
+If an agent changed the cart at the same moment, the page says so and shows the current cart, and the customer makes the change again. The same goes for agents, so nobody's change is overwritten.
+
+:::note[Ordering from this cart isn't available yet]
+
+The page says to ask the agent for a checkout link, but that feature isn't available yet. To buy now, the customer can click an item's title in the cart to open the product page and order as usual.
+
+:::
+
+### Limits on prices and cart changes
+
+These are counted in the same way as the [limits on the number of lookups](#limits-on-the-number-of-lookups):
+
+| Action | Per connection, per hour | Per company, per hour |
+|---|---|---|
+| Viewing product details and prices | 20 | 400 |
+| Viewing or changing the cart | 60 | 1,200 |
+
+Customers viewing or changing the cart themselves on the storefront don't count towards these limits.
 
 </Staging>
 
@@ -115,7 +167,7 @@ If an agent doesn't use the connection for 30 days, its access expires and the c
 
 ## Seeing agents' calls in the dashboard
 
-**Growth → AI agents** in the dashboard shows what connected agents looked up in your shop, for which customer, and how it went. Staff see the page if connecting AI agents is turned on for your company and they have permission to view customers.
+**Growth → AI agents** in the dashboard shows what connected agents did in your shop, for which customer, and how it went. Staff see the page if connecting AI agents is turned on for your company and they have permission to view customers.
 
 The page shows the **Last 7 days** by default; you can switch to the last 24 hours, 30 days or 90 days. Calls are kept for 90 days.
 
@@ -128,13 +180,31 @@ Tools appear under their technical names: `find_products` searches products, `ge
 
 | Code | Meaning |
 |---|---|
-| `not_found` | The order, shipment or product link wasn't found, for example because the number is mistyped or isn't this customer's. A Taobao link can also get this code when the day's Taobao lookups are used up. |
+| `not_found` | The order, shipment or product link wasn't found, for example because the number is mistyped or isn't this customer's. Taobao links also get this code, and so does adding a variant that is no longer sold. |
 | `invalid_arguments` | What the agent sent isn't valid, for example an order number that isn't made of digits. |
-| `unavailable` | The storefront couldn't answer at that moment, for example because product search or shipment tracking was temporarily unavailable. |
+| `unavailable` | The storefront couldn't answer at that moment, for example because product search, product information or shipment tracking was temporarily unavailable. |
 
 **What customers say isn't stored:** the **Arguments** column holds only the names of the arguments (`query`, for example), not the words, links or numbers the customer asked about, and not the answers the agent got.
 
 Requests refused before any lookup, because the agent isn't connected, its connection has ended or the customer didn't allow that permission, don't appear here. Neither do product searches made before a customer connects an account.
+
+</Staging>
+
+<Staging source="liteimport#198">
+
+### Calls for prices and the cart
+
+The page also records when an agent asks for a price or views or changes the cart: `get_product` gets product details and prices, and `update_cart` views or changes the cart. Changes customers make themselves on the storefront aren't recorded.
+
+Besides the codes above, these calls can show:
+
+| Code | Meaning |
+|---|---|
+| `out_of_stock` | The quantity for the cart is more than the seller has in stock. |
+| `cart_changed` | The customer or another agent changed the cart before this agent's change. The agent gets the current cart and can make its change again. |
+| `cart_full` | The cart would go over 50 lines; some items have to be removed first. |
+
+When an agent changes several items at once and one of them isn't accepted, none of the changes are made. A price request where one quantity is below the minimum order or more than the stock doesn't count as an error.
 
 </Staging>
 
