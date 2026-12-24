@@ -63,6 +63,45 @@ is recorded as paid and you're told so.
 Only FlashPay payments with a QR code and invoices behind them have the button; wallet
 top-ups and banking-app payment links don't. It needs the **Payments** permission.
 
+<Staging source="tms#458">
+
+## Card payments (Stripe)
+
+Once Stripe is connected (see
+[Third-party integrations](../settings/labels-integrations#third-party-integrations)),
+customers can pay invoices by card. Stripe hosts the payment page; TMS never sees the card
+number.
+
+The page is opened by a customer-facing system connected to TMS, such as your ordering site.
+The TMS portal has no button to start a card payment. Quotes can't be paid by card.
+
+- **Currency:** the card is charged in the invoice's currency, with no conversion. All
+  invoices in one payment must share a currency.
+- **Amount:** never more than the invoice still owes. If part was paid from the wallet first,
+  the rest can go on the card.
+- **Expiry:** the payment page expires after one hour.
+
+Once the page is open, the invoice shows **Payment Processing** until Stripe reports the
+result:
+
+| Result | Invoice |
+|---|---|
+| Paid | Becomes **Paid** or **Partially Paid**, by the amount received |
+| Failed, or the page expired unpaid | Can be paid again; anything paid earlier still counts |
+
+If the customer also pays part from the wallet while the page is open, the card payment
+covers only what the invoice still owes, and the rest becomes the customer's credit.
+
+These payments appear as **Card (Stripe)** in the list and in **Payment Details**, and you can
+pick them out with the payment method filter.
+
+:::note
+If the amount or currency Stripe collected doesn't match the payment record, TMS doesn't
+settle it and the payment stays pending. Check it in your Stripe dashboard.
+:::
+
+</Staging>
+
 ## Receiving bank accounts
 
 **Receiving Bank Accounts** in the top right opens the account maintenance page — the
