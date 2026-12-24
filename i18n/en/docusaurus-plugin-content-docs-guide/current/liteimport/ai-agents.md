@@ -180,8 +180,8 @@ Tools appear under their technical names: `find_products` searches products, `ge
 
 | Code | Meaning |
 |---|---|
-| `not_found` | The order, shipment or product link wasn't found, for example because the number is mistyped or isn't this customer's. Taobao links also get this code, and so does adding a variant that is no longer sold. |
-| `invalid_arguments` | What the agent sent isn't valid, for example an order number that isn't made of digits. |
+| `not_found` | The order, shipment or product link wasn't found, for example because the number is mistyped or isn't this customer's. Taobao links also get this code. |
+| `invalid_arguments` | What the agent sent isn't valid, for example an order number that isn't made of digits, or a product variant that doesn't exist or that the seller has removed. |
 | `unavailable` | The storefront couldn't answer at that moment, for example because product search, product information or shipment tracking was temporarily unavailable. |
 
 **What customers say isn't stored:** the **Arguments** column holds only the names of the arguments (`query`, for example), not the words, links or numbers the customer asked about, and not the answers the agent got.
@@ -196,7 +196,7 @@ Requests refused before any lookup, because the agent isn't connected, its conne
 
 The page also records when an agent asks for a price or views or changes the cart: `get_product` gets product details and prices, and `update_cart` views or changes the cart. Changes customers make themselves on the storefront aren't recorded.
 
-Besides the codes above, these calls can show:
+A call over one of the [limits on prices and cart changes](#limits-on-prices-and-cart-changes) shows as **Rate limited**. Besides the codes above, these calls can show:
 
 | Code | Meaning |
 |---|---|
