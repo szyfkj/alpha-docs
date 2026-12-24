@@ -44,7 +44,7 @@ Customers order Taobao products in the storefront (web, Telegram mini-app, Zalo 
 
 **When the day's Taobao lookups are used up:** the platform can make a limited number of Taobao lookups and purchase requests a day, and part of them is now kept for orders. Once search and product pages have used their share, search shows the 1688 results only and a Taobao product page may not open, but the part kept for orders still covers the price check when an order is placed, and creating, paying and tracking Taobao purchases.
 
-- **Taobao products already in the cart:** those added in the last 24 hours can still be checked out. Older ones are looked up again when the cart is opened, so they may be listed under **The following items are no longer available** and are removed from the cart once the customer confirms. That doesn't always mean the product is gone; ask the customer to add it again the next day.
+- **Taobao products already in the cart:** those added, or successfully looked up again by the cart, in the last 24 hours can still be checked out. After 24 hours, a product is looked up again when the cart is opened, so it may be listed under **The following items are no longer available** and is removed from the cart once the customer confirms. That doesn't always mean the product is gone; ask the customer to add it again the next day.
 - **When the part kept for orders is used up too:** Taobao products usually can't be ordered that day, and Taobao purchases can't be created, paid or updated until the next day. The count restarts at midnight China time.
 
 </Staging>
