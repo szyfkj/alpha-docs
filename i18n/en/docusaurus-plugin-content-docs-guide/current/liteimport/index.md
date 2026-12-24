@@ -113,6 +113,30 @@ If the customer uses a coupon or points, the discount is then taken off the tota
 
 </Staging>
 
+<Staging source="liteimport#192">
+
+### Paying shipping fees by card
+
+After selecting packages under **At Warehouse** and tapping **Consolidate & Pay**, customers can choose **Card** and pay the shipping fee on Stripe's secure payment page. The Zalo and Telegram mini-apps don't take card payments for shipping fees.
+
+**Turning it on:** connect your own Stripe account in TMS and tick **Card (Stripe)** in its payment methods; see [Stripe (card payments)](/guide/tms/settings/labels-integrations#stripe-card-payments) for the steps. There's nothing else to set up in the Liteimport dashboard: TMS decides which payment methods the page shows, and in what order. When only one payment method is offered, the page shows no choice and uses that one.
+
+**How a payment goes:**
+
+1. The customer chooses **Card** and taps **Pay now**, and the page goes to Stripe's payment page.
+2. After paying or canceling, the customer comes back to **At Warehouse** under **Shipments**, with the result at the top:
+   - **Paid:** "Card payment received. Your shipment shows as paid once the payment is confirmed." The packages show **Paid** only after Stripe has notified TMS, which can take a moment. Remind customers not to pay again in the meantime.
+   - **Canceled:** "Card payment was canceled. Nothing was charged."
+
+**When the invoice can't be paid by card:** the page says "This payment method is not accepted for this invoice. Please choose another method." and stops listing that method, so the customer can pay the same invoice another way.
+
+**If customers don't see Card or can't choose it,** check in TMS:
+
+- **Card isn't listed:** **Card (Stripe)** isn't ticked in the payment methods, or the service on the invoice has **Restrict payment methods** turned on and **Card (Stripe)** isn't ticked in that service.
+- **Card is grayed out as temporarily unavailable:** **Card (Stripe)** is ticked, but no Stripe account is connected yet.
+
+</Staging>
+
 ## Settling in Vietnamese dong (VND)
 
 A company's default currency can be Vietnamese dong: in the dashboard, go to **Settings → Company → Company Information → Default Currency** and pick **VND - Vietnamese Dong (₫)**.
