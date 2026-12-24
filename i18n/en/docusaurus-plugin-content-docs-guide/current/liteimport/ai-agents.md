@@ -200,7 +200,7 @@ The page also records product searches that an agent supporting Poppy makes befo
 - **By customer:** all searches before connecting are combined in one **Signed out** row; you can't tell which customer they were for.
 - **Latest calls:** the agent column shows the web address and the customer column shows **Signed out**.
 
-A search over one of the limits for searching before connecting shows as **Rate limited**. At most 300 calls made before connecting are recorded per company per hour. Calls beyond that don't appear here, but the agent is answered as usual. Records of connected customers' calls aren't affected.
+A search over one of the limits for searching before connecting shows as **Rate limited**. At most 300 calls made before connecting are recorded per company per hour. Calls beyond that don't appear here; whether a call is recorded doesn't change the answer the agent gets. Records of connected customers' calls aren't affected.
 
 </Staging>
 
