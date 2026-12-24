@@ -85,6 +85,24 @@ Over a limit, the agent is told how long to wait before trying again.
 
 </Staging>
 
+<Staging source="liteimport#194">
+
+## Agents that support Poppy
+
+Poppy (Personal Agent Protocol 1.0) is an open protocol that lets personal AI agents discover and use a business's services. Once connecting AI agents is turned on for your company, the storefront supports it automatically, with nothing else to set up. We haven't yet tested it with a real Poppy agent, so try it yourself before recommending one to customers.
+
+**Finding the storefront:** the agent can read the storefront's name, logo, the MCP server address described above and the permissions it can ask for from `https://<storefront domain>/.well-known/poppy.json`, so customers don't have to enter a server address. The file is public and contains no customer information. For a company that doesn't have the feature turned on, the address returns a 404.
+
+**Searching before connecting:** an agent that supports Poppy can search the storefront's products before the customer connects an account, with the same results as in [Searching products](#searching-products). Looking up orders and tracking shipments still require the customer to sign in and allow the connection. Agents that don't support Poppy must be connected before they can search.
+
+Searches before connecting are counted separately and don't use up connected customers' lookups. These counts also start again at the top of each hour:
+
+| Lookup | Per user of an agent, per hour | Per company, per hour |
+|---|---|---|
+| Searching products (before connecting) | 10 | 200 |
+
+</Staging>
+
 ## Viewing and disconnecting agents
 
 On the storefront website, **Me → Connected AI agents** lists each agent with its name, the date it was connected and the date it was last used.
