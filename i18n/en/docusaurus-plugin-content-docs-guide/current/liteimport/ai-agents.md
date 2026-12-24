@@ -12,7 +12,7 @@ Customers can let an outside AI agent (an AI chat assistant, for example) connec
 
 :::note[Current limits]
 
-A connected agent can currently search products, look up orders and track shipments; see [What an agent can look up](#what-an-agent-can-look-up). It can also get prices and manage a cart; see [Prices and the cart](#prices-and-the-cart). Preparing orders and messaging customer service are not available yet: an agent can't do these even if the customer allowed them.
+A connected agent can currently search products, look up orders and track shipments; see [What an agent can look up](#what-an-agent-can-look-up). It can also get prices and manage a cart; see [Prices and the cart](#prices-and-the-cart). And it can contact customer service for the customer; see [Contacting support](#contacting-support). Preparing orders is not available yet: an agent can't do this even if the customer allowed it.
 
 :::
 
@@ -93,7 +93,7 @@ Poppy (Personal Agent Protocol 1.0) is an open protocol that lets personal AI ag
 
 **Finding the storefront:** the agent can read the storefront's name, logo, the MCP server address described above and the permissions it can ask for from `https://<storefront domain>/.well-known/poppy.json`, so customers don't have to enter a server address. The file is public and contains no customer information. For a company that doesn't have the feature turned on, the address returns a 404.
 
-**Searching before connecting:** an agent that supports Poppy can search the storefront's products before the customer connects an account, with the same results as in [Searching products](#searching-products). Getting prices, using the cart, looking up orders and tracking shipments still require the customer to sign in and allow the connection. Agents that don't support Poppy must be connected before they can search.
+**Searching before connecting:** an agent that supports Poppy can search the storefront's products before the customer connects an account, with the same results as in [Searching products](#searching-products). Getting prices, using the cart, looking up orders, tracking shipments and contacting support still require the customer to sign in and allow the connection. Agents that don't support Poppy must be connected before they can search.
 
 Searches before connecting are counted separately and don't use up connected customers' lookups. These counts also start again at the top of each hour:
 
@@ -155,6 +155,65 @@ Customers viewing or changing the cart themselves on the storefront don't count 
 
 </Staging>
 
+<Staging source="liteimport#197">
+
+## Contacting support
+
+Once a customer has connected an agent and allowed it to send messages to customer service for them, they can ask it to pass a problem on to the shop, for example "two lamps in order 1985 arrived broken, tell the shop". The agent opens a support case and gives the customer a case number (S followed by 6 letters or digits) and a link to the case's page.
+
+- **Order number:** optional. If given, it must be one of the customer's own orders; otherwise no case is opened.
+- **Problem:** up to 2,000 characters.
+- **Photos:** up to 5 `https` links to photos. The links are not opened or checked.
+
+A case only tells the shop about the problem; it doesn't cancel or refund anything by itself. Sending exactly the same request again within an hour doesn't open a second case: the customer gets the same case number with a new link, and the earlier link stops working.
+
+### Setting up the inbox for cases
+
+Cases go to your Chatwoot. Until you set an inbox for them, agents can't open cases.
+
+1. In Chatwoot, create an inbox of the API type for cases from AI agents, and add the staff who will handle them.
+2. In the dashboard, under **Settings → Integrations → Chatwoot**, enter that inbox's ID in **AI agent inbox ID** and save.
+
+If you want a chatbot to answer first, assign the bot to this inbox in Chatwoot. We haven't tested this with a real Chatwoot account yet, so open a case yourself before you rely on it.
+
+### Handling cases
+
+Each case is a new conversation in that inbox. It starts with the customer's problem, followed by a private note that only staff can see, with the case number, the agent's name, the customer's contact details, the order's status and payment status, a link to the order in the dashboard, and the photo links. Photo links come from the agent and haven't been checked, so take care when opening them.
+
+Staff reply in the conversation, and the customer sees the reply on the case's page. The page shows text only: a photo or file sent on its own doesn't appear. Private notes are never shown to the customer.
+
+:::note[Customers aren't told about replies]
+
+Customers get no notification when staff reply; they see the reply only when they open the case's page again. If the problem is urgent, contact the customer another way as well.
+
+:::
+
+### What customers see
+
+The agent's link opens the **Support case** page. The link works for 30 days.
+
+| Who opens the link | What they see |
+|---|---|
+| The customer the case was opened for, signed in | The case number, problem, order, photo links and messages with the shop, with a box to write more. The page refreshes every 15 seconds while it is open. |
+| Someone who isn't signed in, or is signed in to another account | Only the case number and when the case was opened, not the problem, order or messages. |
+| Staff signed in as that customer from the dashboard | The same, and they can't write messages. Staff handle the case in Chatwoot. |
+
+If your company has set a chat channel under **Settings → Chat Channel**, the page also shows that channel (LINE, WhatsApp, Zalo, Telegram or WeChat) to anyone who opens the link, so the customer can chat instead, and reminds them to quote the case number.
+
+After the link expires, the page shows only the case number, when the case was opened and the chat channel. The customer can no longer see the details or write there, and needs to contact the shop directly and quote the case number.
+
+### Limits on contacting support
+
+These are counted in the same way as the [limits on the number of lookups](#limits-on-the-number-of-lookups):
+
+| Action | Per connection, per hour | Per company, per hour |
+|---|---|---|
+| Contacting support | 5 | 200 |
+
+Messages customers write themselves on the case's page don't count towards this limit.
+
+</Staging>
+
 ## Viewing and disconnecting agents
 
 On the storefront website, **Me → Connected AI agents** lists each agent with its name, the date it was connected and the date it was last used.
@@ -205,6 +264,20 @@ A call over one of the [limits on prices and cart changes](#limits-on-prices-and
 | `cart_full` | The cart would go over 50 lines; some items have to be removed first. |
 
 When an agent changes several items at once and one of them isn't accepted, none of the changes are made. A price request where one quantity is below the minimum order or more than the stock doesn't count as an error.
+
+</Staging>
+
+<Staging source="liteimport#197">
+
+### Calls to contact support
+
+The page also records when an agent contacts support, under the tool name `contact_support`. It doesn't show the case number or the problem; see the case itself in Chatwoot. A call over one of the [limits on contacting support](#limits-on-contacting-support) shows as **Rate limited**. The codes for errors:
+
+| Code | Meaning |
+|---|---|
+| `not_found` | The order wasn't found or isn't this customer's. |
+| `invalid_arguments` | The problem is missing or too long, the order number isn't valid, there are more than 5 photo links, or a photo link isn't `https`. |
+| `unavailable` | **AI agent inbox ID** isn't set, or Chatwoot couldn't be reached at that moment. |
 
 </Staging>
 
