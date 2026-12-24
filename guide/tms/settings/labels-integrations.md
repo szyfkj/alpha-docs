@@ -48,6 +48,31 @@ sidebar_position: 6
 
 填的是对方给你的凭证。填好之后，相关的服务就能通过这个渠道下单了。
 
+<Staging source="tms#458">
+
+### Stripe（银行卡收款）
+
+接入你自己的 Stripe 账号后，客户可以用银行卡付发票。钱直接进你的 Stripe 账号，按发票的币种扣款，不做换汇。套餐里要有在线支付渠道才能配置。
+
+1. 在 Stripe 后台新建一个 Webhook 端点，地址填 `https://<你的 TMS 域名>/api/webhooks/stripe`，勾选这四个事件：
+   - `checkout.session.completed`
+   - `checkout.session.async_payment_succeeded`
+   - `checkout.session.async_payment_failed`
+   - `checkout.session.expired`
+2. 在 TMS 打开 **设置 → 集成**，点 **Stripe** 卡片。
+3. 填 **密钥**（Stripe 的 Secret key，`sk_` 开头）和 **Webhook 签名密钥**（上面那个端点的签名密钥，`whsec_` 开头），点 **保存**。
+4. 打开 **账单 → 付款 → 收款银行账户**，看 **支付方式** 里的 **银行卡（Stripe）** 有没有勾选。以前保存过支付方式的机构要自己勾上，再点 **保存支付方式**；从没保存过的默认已勾选。
+
+如果某个服务开了 **限制支付方式**，也要在那个服务里勾选 **银行卡（Stripe）**，它的发票才能用银行卡付。
+
+:::warning
+**Webhook 没配好，付款就不会自动到账。** 客户在 Stripe 付了款，TMS 要收到 Stripe 的通知才会更新付款和发票。
+:::
+
+客户怎么付、付款状态怎么变，见[付款与核验](../billing/payments)。
+
+</Staging>
+
 :::note
 自己的系统要对接 TMS，是另一个方向——用 **设置 → 机构 → API 凭证** 里的密钥，
 见[开发者指南](/tms/authentication)。

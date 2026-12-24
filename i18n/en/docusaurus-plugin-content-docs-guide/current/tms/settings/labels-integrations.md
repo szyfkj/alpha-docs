@@ -60,6 +60,42 @@ exist but not configure them. See the plan gate in
 What you enter are the credentials that provider gave you. Once saved, services can
 order through that channel.
 
+<Staging source="tms#458">
+
+### Stripe (card payments)
+
+Connect your own Stripe account and customers can pay invoices by card. The money goes
+straight to your Stripe account, and the card is charged in the invoice's currency, with no
+conversion. Your plan needs online payment gateways to set it up.
+
+1. In your Stripe dashboard, create a webhook endpoint for
+   `https://<your TMS domain>/api/webhooks/stripe` with these four events:
+   - `checkout.session.completed`
+   - `checkout.session.async_payment_succeeded`
+   - `checkout.session.async_payment_failed`
+   - `checkout.session.expired`
+2. In TMS, open **Settings → Integrations** and click the **Stripe** card.
+3. Enter the **Secret Key** (Stripe's secret key, starting with `sk_`) and the **Webhook
+   Signing Secret** (that endpoint's signing secret, starting with `whsec_`), then click
+   **Save**.
+4. Open **Billing → Payments → Receiving Bank Accounts** and check that **Card (Stripe)** is
+   ticked under **Payment methods**. If your organization has saved its payment methods
+   before, tick it yourself and click **Save payment methods**; if it never has, it's already
+   ticked.
+
+If a service has **Restrict payment methods** turned on, tick **Card (Stripe)** there too, or
+its invoices can't be paid by card.
+
+:::warning
+**Without a working webhook, card payments aren't recorded automatically.** After a customer
+pays at Stripe, TMS updates the payment and the invoice only when Stripe notifies it.
+:::
+
+For how customers pay and how the payment's status changes, see
+[Payments and verification](../billing/payments).
+
+</Staging>
+
 :::note
 Connecting **your own** system to TMS is the other direction — use the keys under
 **Settings → Organization → API Credentials**, and see the
