@@ -18,6 +18,23 @@ to the last mile.
 
 The storefront offers two shopping channels: **1688** and **Taobao**. Products from both appear in the same search results and the same cart, and every product and order carries a **1688** or **Taobao** badge. After the order is placed, 1688 products are bought from the 1688 sellers and Taobao products are ordered on Taobao as a Taobao purchase; both are shipped to your company's China warehouse and consolidated from there. Search, ordering, purchasing and dashboard work for the Taobao channel are covered in [Taobao products](./taobao.md).
 
+## Price check when an order is placed
+
+<Staging source="liteimport#187">
+
+When a customer places an order from the checkout page, each product is checked again against its current price. This applies to both 1688 and Taobao products, on the web, the Telegram mini-app and the Zalo mini-app.
+
+If a product's price has gone up noticeably, or the product or the chosen option can no longer be read, the order isn't created. The customer sees "Some prices or items in your cart have changed. Check your cart before ordering again." and goes back to the cart. The cart reloads those products and lists what changed in a **Cart items updated** window:
+
+- **Prices have been updated:** shows the old and new price; the cart now uses the new one.
+- **The following items are no longer available:** these products are removed from the cart once the customer confirms. A product without enough stock is listed here too, with the number left, and its quantity is reduced to that number.
+
+The customer can then check out again.
+
+**Shipping within China:** if 1688 charges more shipping when the order is placed than the checkout page showed, the order is charged the actual shipping, so the amount to pay is higher than on the checkout page. On the web, the payment page shows the actual amount to pay. In the Telegram and Zalo mini-apps, the payment page still shows the amount from the checkout page, which can be lower than the amount due. The payment details the customer receives after sending the payment code in the chat show the actual amount; ask customers to pay that one.
+
+</Staging>
+
 ## How it relates to TMS
 
 A pre-alerted parcel becomes a waybill in TMS — consolidation, billing and tracking
