@@ -12,7 +12,7 @@ Customers can let an outside AI agent (an AI chat assistant, for example) connec
 
 :::note[Current limits]
 
-A connected agent can currently search products, look up orders and track shipments; see [What an agent can look up](#what-an-agent-can-look-up). It can also get prices and manage a cart; see [Prices and the cart](#prices-and-the-cart). And it can contact customer service for the customer; see [Contacting support](#contacting-support). Preparing orders is not available yet: an agent can't do this even if the customer allowed it.
+A connected agent can currently search products, look up orders and track shipments; see [What an agent can look up](#what-an-agent-can-look-up). It can also get prices and manage a cart; see [Prices and the cart](#prices-and-the-cart). It can prepare an order for the customer to check and pay; see [Checking out from the AI agent cart](#checking-out-from-the-ai-agent-cart). And it can contact customer service for the customer; see [Contacting support](#contacting-support). An agent can't place an order or pay by itself.
 
 :::
 
@@ -93,7 +93,7 @@ Poppy (Personal Agent Protocol 1.0) is an open protocol that lets personal AI ag
 
 **Finding the storefront:** the agent can read the storefront's name, logo, the MCP server address described above and the permissions it can ask for from `https://<storefront domain>/.well-known/poppy.json`, so customers don't have to enter a server address. The file is public and contains no customer information. For a company that doesn't have the feature turned on, the address returns a 404.
 
-**Searching before connecting:** an agent that supports Poppy can search the storefront's products before the customer connects an account, with the same results as in [Searching products](#searching-products). Getting prices, using the cart, looking up orders, tracking shipments and contacting support still require the customer to sign in and allow the connection. Agents that don't support Poppy must be connected before they can search.
+**Searching before connecting:** an agent that supports Poppy can search the storefront's products before the customer connects an account, with the same results as in [Searching products](#searching-products). Getting prices, using the cart, getting a checkout link, looking up orders, tracking shipments and contacting support still require the customer to sign in and allow the connection. Agents that don't support Poppy must be connected before they can search.
 
 Searches before connecting are counted separately and don't use up connected customers' lookups. These counts also start again at the top of each hour:
 
@@ -136,11 +136,7 @@ On the storefront website, **Me → AI agent cart** shows each item's variant, u
 
 If an agent changed the cart at the same moment, the page says so and shows the current cart, and the customer makes the change again. The same goes for agents, so nobody's change is overwritten.
 
-:::note[Ordering from this cart isn't available yet]
-
-The page says to ask the agent for a checkout link, but that feature isn't available yet. To buy now, the customer can click an item's title in the cart to open the product page and order as usual.
-
-:::
+To order what is in this cart, see [Checking out from the AI agent cart](#checking-out-from-the-ai-agent-cart).
 
 ### Limits on prices and cart changes
 
@@ -152,6 +148,53 @@ These are counted in the same way as the [limits on the number of lookups](#limi
 | Viewing or changing the cart | 60 | 1,200 |
 
 Customers viewing or changing the cart themselves on the storefront don't count towards these limits.
+
+</Staging>
+
+<Staging source="liteimport#200">
+
+## Checking out from the AI agent cart
+
+An agent can't place an order or spend the customer's money. It can only make a checkout link; the order is placed when the customer opens the link, signs in, checks the order and confirms it. We haven't yet tested this with real 1688 orders and payments, so go through it once yourself before recommending it to customers.
+
+### Getting to the checkout page
+
+- **From the agent:** the customer asks for a checkout link, for everything in the cart or only some of the items. The agent needs the **Prepare an order for you to review and pay** permission. It gets the amount due now, the items left out and the link.
+- **On the storefront website:** the customer clicks **Check out** under **Me → AI agent cart**, which covers everything in the cart that can be bought.
+
+A link works for 24 hours, and only for the customer it was made for. Each customer has one open checkout at a time: a new one replaces the earlier one, whose link then offers **Open the newest checkout** instead.
+
+### Checking and confirming
+
+The **Check your order** page shows the China warehouse address, the items by seller, and the amount due now, which is made up of the goods, shipping to the China warehouse and the service fee. The customer chooses an international shipping service, then clicks **Confirm and pay**. The order is placed at that point, and the storefront's usual payment page opens. Items from several sellers become one order per seller, paid for together in one payment.
+
+- **International shipping isn't included:** the customer pays it separately, after the goods reach the warehouse and are weighed.
+- **Prices follow the quantity:** they are what 1688 quotes for the exact quantities, so they can differ from the prices in the cart. The page then also shows the cart price.
+- **Not in this order:** lists items that are out of stock, below the seller's minimum order or can't be bought right now. If 1688 refuses a seller's order, all of that seller's items are left out. They stay in the cart.
+- **Changing the order:** changes to the cart don't change a checkout that has already been made. The customer changes the cart, then checks out again.
+- **Coupons** can't be used on this page.
+
+### If prices or stock change
+
+Prices are held for the 24 hours the link works, and are checked with 1688 again when the customer confirms:
+
+- **The total is up by 2% or less, or is down:** the customer pays the amount shown on the page.
+- **The total is up by more than 2%:** nothing is ordered yet. The page shows the old and new totals, and the order is placed only if the customer clicks **Approve the new total and pay**.
+- **An item can no longer be bought:** nothing is ordered. The customer changes the cart and checks out again.
+
+### After confirming
+
+The ordered quantities leave the AI agent cart, and everything else stays. Confirming again doesn't place a second order. A customer who hasn't paid yet can open the link again and click **Go to payment**. Once confirmed, the link keeps working for this after the 24 hours, unless the orders have been cancelled.
+
+### Limits on checkout links
+
+These are counted in the same way as the [limits on the number of lookups](#limits-on-the-number-of-lookups):
+
+| Action | Per connection, per hour | Per company, per hour |
+|---|---|---|
+| Making a checkout link | 5 | 100 |
+
+Customers clicking **Check out** themselves don't count towards these limits.
 
 </Staging>
 
@@ -278,6 +321,24 @@ A call over one of the [limits on prices and cart changes](#limits-on-prices-and
 | `cart_full` | The cart would go over 50 lines; some items have to be removed first. |
 
 When an agent changes several items at once and one of them isn't accepted, none of the changes are made. A price request where one quantity is below the minimum order or more than the stock doesn't count as an error.
+
+</Staging>
+
+<Staging source="liteimport#200">
+
+### Calls for checkout links
+
+The page also records when an agent makes a checkout link, under the tool name `checkout`. An **OK** call means only that a link was made, not that the customer ordered or paid. What customers do themselves on the cart and checkout pages isn't recorded. A call over one of the [limits on checkout links](#limits-on-checkout-links) shows as **Rate limited**. The codes for errors:
+
+| Code | Meaning |
+|---|---|
+| `cart_changed` | The cart changed after the agent last read it. The agent gets the current cart and can try again. |
+| `checkout_in_progress` | The customer was confirming the earlier checkout at that moment, so it couldn't be replaced. |
+| `out_of_stock`, `below_minimum` | None of the items could be ordered, for example because the seller doesn't have enough in stock or the quantity is below the seller's minimum order. |
+| `invalid_arguments` | What the agent sent isn't valid, for example the cart is empty, an item it named isn't in the cart, it didn't say which variant or cart version it meant, or there are more than 50 variants from one seller. |
+| `unavailable` | None of the items can be bought right now, or the prices couldn't be checked. |
+
+If only some of the items can't be bought, the link is still made without them, and the call counts as **OK**.
 
 </Staging>
 
