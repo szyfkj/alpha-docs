@@ -184,7 +184,7 @@ Prices are held for the 24 hours the link works, and are checked with 1688 again
 
 ### After confirming
 
-The ordered quantities leave the AI agent cart, and everything else stays. Confirming again doesn't place a second order. A customer who hasn't paid yet can open the link again and click **Go to payment**.
+The ordered quantities leave the AI agent cart, and everything else stays. Confirming again doesn't place a second order. A customer who hasn't paid yet can open the link again and click **Go to payment**. Once confirmed, the link keeps working for this after the 24 hours, unless the orders have been cancelled.
 
 ### Limits on checkout links
 
@@ -335,7 +335,7 @@ The page also records when an agent makes a checkout link, under the tool name `
 | `cart_changed` | The cart changed after the agent last read it. The agent gets the current cart and can try again. |
 | `checkout_in_progress` | The customer was confirming the earlier checkout at that moment, so it couldn't be replaced. |
 | `out_of_stock`, `below_minimum` | None of the items could be ordered, for example because the seller doesn't have enough in stock or the quantity is below the seller's minimum order. |
-| `invalid_arguments` | The cart is empty, or the agent named an item that isn't in it. |
+| `invalid_arguments` | What the agent sent isn't valid, for example the cart is empty, an item it named isn't in the cart, it didn't say which variant or cart version it meant, or there are more than 50 variants from one seller. |
 | `unavailable` | None of the items can be bought right now, or the prices couldn't be checked. |
 
 If only some of the items can't be bought, the link is still made without them, and the call counts as **OK**.
