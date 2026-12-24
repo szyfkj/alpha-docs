@@ -88,10 +88,12 @@ In the web storefront, customers see their shipping fees under **Shipments**, an
 
 **Currency:** shipping fees show in the company's default currency, no longer always in Thai baht. A company with no default currency set still sees baht. This only decides which currency the amounts are shown in; nothing is converted, so the default currency should match the currency TMS bills shipping in.
 
-**Fee breakdown:** this depends on **Settings → Integrations → Alpha Cargo → Consolidation Model** in the dashboard. If the customer uses a coupon or points, the discount is then taken off the total:
+**Fee breakdown:** this depends on **Settings → Integrations → Alpha Cargo → Consolidation Model** in the dashboard:
 
 - **Destination warehouse (e.g. Thailand):** **International Shipping** lists each package's fee and a subtotal, **Local Shipping** is the delivery fee of the consolidated master waybill, and the total is the sum of the two. A company that has never picked a model gets this one.
 - **Origin warehouse (e.g. Vietnam):** packages aren't billed before consolidation, so **Packages** lists only their waybill numbers, with no amounts. **Shipping Fee** lists the master waybill's fee leg by leg, **International Shipping** first and then **Local Shipping**, and the total is the sum of the legs. For now, the web storefront's delivery address page can only look up areas by Thai postal code, so customers can't add an address in Vietnam or another country there, and may not be able to consolidate and pay on the web.
+
+If the customer uses a coupon or points, the discount is then taken off the total.
 
 </Staging>
 
