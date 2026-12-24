@@ -111,6 +111,33 @@ After the customer clicks **Disconnect** and confirms, the agent loses access to
 
 If an agent doesn't use the connection for 30 days, its access expires and the customer needs to connect again.
 
+<Staging source="liteimport#196">
+
+## Seeing agents' calls in the dashboard
+
+**Growth → AI agents** in the dashboard shows what connected agents looked up in your shop, for which customer, and how it went. Staff see the page if connecting AI agents is turned on for your company and they have permission to view customers.
+
+The page shows the **Last 7 days** by default; you can switch to the last 24 hours, 30 days or 90 days. Calls are kept for 90 days.
+
+- **Summary:** choose **By agent** or **By customer**. Each row shows the number of calls, how many were **OK**, **Errors** or **Rate limited**, the average duration, the tools used and the time of the last call. The busiest come first.
+- **Latest calls:** lists each call with its time, agent, customer, tool, outcome, duration and arguments. Click a row in the summary to see only that agent's or customer's calls, and click it again to clear the selection. You can also filter by outcome.
+
+Tools appear under their technical names: `find_products` searches products, `get_orders` looks up orders and `get_shipments` tracks shipments.
+
+**Rate limited** means the call was over one of the [limits on the number of lookups](#limits-on-the-number-of-lookups). In **Latest calls**, a call that ended in an error also shows a code for the reason, which doesn't always mean something is broken:
+
+| Code | Meaning |
+|---|---|
+| `not_found` | The order, shipment or product link wasn't found, for example because the number is mistyped or isn't this customer's. A Taobao link can also get this code when the day's Taobao lookups are used up. |
+| `invalid_arguments` | What the agent sent isn't valid, for example an order number that isn't made of digits. |
+| `unavailable` | The storefront couldn't answer at that moment, for example because product search or shipment tracking was temporarily unavailable. |
+
+**What customers say isn't stored:** the **Arguments** column holds only the names of the arguments (`query`, for example), not the words, links or numbers the customer asked about, and not the answers the agent got.
+
+Requests refused before any lookup, because the agent isn't connected, its connection has ended or the customer didn't allow that permission, don't appear here. Neither do product searches made before a customer connects an account.
+
+</Staging>
+
 ## When an agent can't connect
 
 | Message on the page | Cause and what to do |
