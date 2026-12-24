@@ -89,6 +89,17 @@ A new customer (signing in with a social account such as Zalo, or registering by
 
 **Cancelled by the supplier:** when a 1688 supplier closes an order, the order is still cancelled, but the customer gets a cancellation notice only if they had paid for it. A customer who hadn't paid gets no notice.
 
+<Staging source="liteimport#197">
+
+**Email for customers with no linked chat:** when a customer hasn't been linked to a chat with the shop, notifications go to the email address on their account. The sender is shown as your company name, and the language follows the order above. This covers orders that are paid, shipped, cancelled, refunded or changed in price, tracking updates, and the reminder to pay shipping once a parcel reaches the warehouse. Customers with a linked chat still get notifications there and don't get an email as well.
+
+In these cases the customer gets no notification, and the dashboard doesn't tell you:
+
+- **Email sending isn't turned on yet:** we have to turn it on; contact us to check.
+- **The customer has no email address:** for example, they signed in with a social account that didn't provide one.
+
+</Staging>
+
 ## The company's default currency
 
 Under **Settings → Company → Company Information → Default Currency** in the dashboard, a company can pick **THB - Thai Baht (฿)**, **USD - US Dollar ($)**, **CNY - Chinese Yuan (¥)**, **VND - Vietnamese Dong (₫)**, **IDR - Indonesian Rupiah (Rp)** or **PHP - Philippine Peso (₱)**. The storefront shows prices in the company's default currency, and a customer can switch to any of these on their profile page.
