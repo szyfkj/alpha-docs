@@ -245,7 +245,21 @@ Tools appear under their technical names: `find_products` searches products, `ge
 
 **What customers say isn't stored:** the **Arguments** column holds only the names of the arguments (`query`, for example), not the words, links or numbers the customer asked about, and not the answers the agent got.
 
-Requests refused before any lookup, because the agent isn't connected, its connection has ended or the customer didn't allow that permission, don't appear here. Neither do product searches made before a customer connects an account.
+Requests refused before any lookup, because the agent isn't connected, its connection has ended or the customer didn't allow that permission, don't appear here.
+
+</Staging>
+
+<Staging source="liteimport#199">
+
+### Searches before connecting
+
+The page also records product searches that an agent supporting Poppy makes before the customer connects an account (see [Agents that support Poppy](#agents-that-support-poppy)). The storefront doesn't know who the customer is at that point, so these calls look different:
+
+- **By agent:** the agent is shown by its web address instead of its name, with a **Signed out** badge. Calls the same agent makes after a customer connects are listed separately, under its name.
+- **By customer:** all searches before connecting are combined in one **Signed out** row; you can't tell which customer they were for.
+- **Latest calls:** the agent column shows the web address and the customer column shows **Signed out**.
+
+A search over one of the limits for searching before connecting shows as **Rate limited**. At most 300 calls made before connecting are recorded per company per hour. Calls beyond that don't appear here; whether a call is recorded doesn't change the answer the agent gets. Records of connected customers' calls aren't affected.
 
 </Staging>
 
