@@ -40,6 +40,15 @@ Customers order Taobao products in the storefront (web, Telegram mini-app, Zalo 
 - **Purchase:** after the order is placed, its Taobao products are ordered on Taobao as one Taobao purchase, shipped to your company's China warehouse, the same as 1688 purchases. If placing it on Taobao fails, the customer's order is not affected, and staff can create it again from the dashboard (see [Handling Taobao purchases in the dashboard](#handling-taobao-purchases-in-the-dashboard)).
 - **Payment:** once the customer's payment completes, the platform pays the order's Taobao purchase automatically, without waiting for anyone. A purchase created after the customer has paid (for example by **Retry creating on Taobao** or **Buy again on Taobao**) is paid as soon as it's created. Until it's paid, the purchase shows **Awaiting payment**. Automatic payment is held to a per-purchase and a daily limit: a purchase over the per-purchase limit, or one that would take the day's total over the daily limit, isn't paid automatically. It stays **Awaiting payment** for the platform to handle. A Taobao purchase is paid only for an order the customer has paid and that isn't cancelled or refunded. If the platform turns automatic payment off, it pays each purchase by hand.
 
+<Staging source="liteimport#189">
+
+**When the day's Taobao lookups are used up:** the platform can make a limited number of Taobao lookups and purchase requests a day, and part of them is now kept for orders. Once search and product pages have used their share, search shows the 1688 results only and a Taobao product page may not open, but the part kept for orders still covers the price check when an order is placed, and creating, paying and tracking Taobao purchases.
+
+- **Taobao products already in the cart:** those added in the last 24 hours can still be checked out. Older ones are looked up again when the cart is opened, so they may be listed under **The following items are no longer available** and are removed from the cart once the customer confirms. That doesn't always mean the product is gone; ask the customer to add it again the next day.
+- **When the part kept for orders is used up too:** Taobao products usually can't be ordered that day, and Taobao purchases can't be created, paid or updated until the next day. The count restarts at midnight China time.
+
+</Staging>
+
 **A cart with both 1688 and Taobao products:** at checkout, the Taobao products become an order of their own, the last of the checkout, just as each 1688 seller's products become their own order. The customer sees these orders in **My Orders** but pays once.
 
 - **The total doesn't change:** the customer pays what the checkout page showed. The service fee has a minimum per order, but the first 1688 order and the Taobao order are charged one service fee between them, split by the value of their goods, so the extra order doesn't add a second minimum fee.
