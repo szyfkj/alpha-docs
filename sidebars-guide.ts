@@ -127,6 +127,7 @@ const sidebars: SidebarsConfig = {
     'liteimport/annual-recap',
     'liteimport/ai-agents',
     'liteimport/pay-once',
+    'liteimport/account-pages',
   ],
 
   guideMarketingSidebar: [
