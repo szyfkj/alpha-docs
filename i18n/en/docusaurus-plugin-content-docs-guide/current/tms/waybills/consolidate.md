@@ -85,6 +85,26 @@ fails with a message that the waybill has no packages to book, instead of report
 without booking anything. A booking started by an [automation rule](../settings/automation)
 shows that run as failed; run it again once the package exists.
 
+<Staging source="tms#460">
+
+**Freight before packing:** when the master's route has several legs, freight is charged on
+each leg's sub-waybill. Until the warehouse packs the goods there is no actual weight, so how
+a leg priced per kg or per cubic metre is billed depends on the service's **Allow estimated
+billing** setting (under **Settings → Services**, when you add or edit a service):
+
+- **On:** each leg is first billed for the selected waybills' total weight or volume. For
+  example, with two waybills of 1.3 kg and 4.4 kg, every leg is billed for 5.7 kg, or for 6 kg
+  if the service rounds up.
+- **Off:** each leg is billed for a quantity of 1 until the goods are packed.
+
+Once the warehouse has created the consolidated package, billings that haven't been paid are
+recalculated from that package's actual weight and dimensions. Paid billings don't change.
+
+This applies to newly created masters only; the leg sub-waybills of earlier masters have no
+estimated weight.
+
+</Staging>
+
 ## Afterwards
 
 - A new **master waybill** is created; planning, labelling and tracking all work against
