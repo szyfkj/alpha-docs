@@ -85,6 +85,48 @@ fails with a message that the waybill has no packages to book, instead of report
 without booking anything. A booking started by an [automation rule](../settings/automation)
 shows that run as failed; run it again once the package exists.
 
+<Staging source="tms#460">
+
+**Freight before packing:** when the master's route has several legs, freight is charged on
+each leg's sub-waybill. Until the warehouse packs the goods, how a leg priced per kg or per
+cubic metre is billed depends on whether **Auto-generate Virtual Package** was on when you
+consolidated, and on the service's **Allow estimated billing** setting (under **Settings →
+Services**, when you add or edit a service).
+
+With **Auto-generate Virtual Package** on (the default):
+
+- **Priced per kg:** each leg is billed for the virtual package's weight, which is the selected
+  waybills' total, whether **Allow estimated billing** is on or off.
+- **Priced per cubic metre:** the virtual package has no dimensions, so each leg is billed for
+  the selected waybills' total volume if **Allow estimated billing** is on, and for a quantity
+  of 1 if it is off.
+
+With **Auto-generate Virtual Package** off, the master has no actual weight or volume until the
+goods are packed, so both kinds of pricing depend on **Allow estimated billing**:
+
+- **On:** each leg is first billed for the selected waybills' total weight or volume.
+- **Off:** each leg is billed for a quantity of 1.
+
+When the master's packages change later, billings that haven't been paid are recalculated. Paid
+billings don't change.
+
+- **With Auto-generate Virtual Package off:** once the warehouse has created the consolidated
+  package, they are recalculated from that package's actual weight and dimensions.
+- **With Auto-generate Virtual Package on:** consolidating doesn't ask the warehouse to pack the
+  goods, and billing stays based on the virtual package. If another package is added to the
+  master later, it doesn't replace the virtual package: the weights of all packages are added
+  up, so the selected waybills' weight can be billed twice. If you want the warehouse to pack
+  the goods and to be billed for the packed weight, turn **Auto-generate Virtual Package** off
+  when you consolidate.
+
+For example, with two waybills of 2.5 kg and 4.2 kg, a leg billed for the total weight is
+billed for 6.7 kg, or for 7 kg if the service rounds up.
+
+Billing on the estimated weight or volume applies to newly created masters only; the leg
+sub-waybills of earlier masters have no estimates.
+
+</Staging>
+
 ## Afterwards
 
 - A new **master waybill** is created; planning, labelling and tracking all work against
