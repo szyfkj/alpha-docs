@@ -20,6 +20,10 @@ These need to be in place first:
 - **Your TMS is connected to the warehouse system, with a rule that tells the warehouse about payments:** once the shipping is settled, this rule asks the warehouse to consolidate and pack. For the steps, see [Have the warehouse consolidate once a master is paid](/guide/tms/settings/automation#have-the-warehouse-consolidate-once-a-master-is-paid-alpha-wms). Without the rule, the parcels stay in the warehouse and aren't packed.
 - **The shipping service used after consolidation allows billing on estimated weight:** otherwise the TMS bills only the minimum charge. Please check this one with us.
 
+:::note[The web storefront only takes Thai addresses for now]
+The web storefront's delivery address page can only look up areas by Thai postal code, so customers can't add an address in Vietnam or another country there. Without a usable delivery address they can't pay once, so customers elsewhere may not be able to use this feature on the web; see [Shipping fees in the web storefront](./index.md#shipping-fees-in-the-web-storefront). The Zalo mini-app's checkout offers the same choice, and its address page picks from Vietnam's provinces, cities and districts. So does the Telegram mini-app's, where customers of a company serving Russia, Kazakhstan or Myanmar pick from that country's regions. Before turning the feature on, check with us that your customers can add an address in their country.
+:::
+
 ## Whether a customer can pay once
 
 The weight and volume of the whole checkout are estimated from its products, with every seller's items added together. **Estimated weight** in the cart shows the result and how close it is to the bulk rate.
