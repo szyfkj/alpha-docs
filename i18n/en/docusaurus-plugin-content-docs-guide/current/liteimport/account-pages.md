@@ -43,9 +43,10 @@ checked, and these buttons:
 
 - **Order this**: opens the product in your storefront, where the customer chooses options
   and pays.
-- **Ask on LINE** (or the name of your chat channel): opens your shop's chat, with a message
-  ready that has the product's code and name. Shops that only have a WeChat QR code show the
-  code here instead.
+- **Ask on LINE** (or the name of your chat channel): copies a message with the product's code
+  and name, then opens your shop's chat for the customer to paste and send it. Some channels,
+  such as WhatsApp, fill the message in automatically. Shops that only have a WeChat QR code
+  show the code here instead.
 - **See the post**: opens the post that mentioned the product.
 
 The page also has **How to order**, which explains the four steps from picking a product to
