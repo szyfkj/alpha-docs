@@ -107,8 +107,17 @@ goods are packed, so both kinds of pricing depend on **Allow estimated billing**
 - **On:** each leg is first billed for the selected waybills' total weight or volume.
 - **Off:** each leg is billed for a quantity of 1.
 
-Once the warehouse has created the consolidated package, billings that haven't been paid are
-recalculated from that package's actual weight and dimensions. Paid billings don't change.
+When the master's packages change later, billings that haven't been paid are recalculated. Paid
+billings don't change.
+
+- **With Auto-generate Virtual Package off:** once the warehouse has created the consolidated
+  package, they are recalculated from that package's actual weight and dimensions.
+- **With Auto-generate Virtual Package on:** consolidating doesn't ask the warehouse to pack the
+  goods, and billing stays based on the virtual package. If another package is added to the
+  master later, it doesn't replace the virtual package: the weights of all packages are added
+  up, so the selected waybills' weight can be billed twice. If you want the warehouse to pack
+  the goods and to be billed for the packed weight, turn **Auto-generate Virtual Package** off
+  when you consolidate.
 
 For example, with two waybills of 2.5 kg and 4.2 kg, a leg billed for the total weight is
 billed for 6.7 kg, or for 7 kg if the service rounds up.
