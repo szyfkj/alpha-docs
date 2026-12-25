@@ -78,6 +78,12 @@ Once the customer has paid, the rest is automatic:
 
 Parcels that arrive later are consolidated and shipped separately, and the customer pays no more shipping.
 
+<Staging source="liteimport#208">
+
+7 days is the default, and admins can change it; see [Changing the settings](#changing-the-settings).
+
+</Staging>
+
 :::warning
 Don't consolidate these parcels by hand in the TMS. If you do, they are no longer shipped and settled automatically.
 :::
@@ -140,7 +146,10 @@ If the difference is often negative, consider a higher [safety margin](#changing
 
 When shipping the parcels or settling the bill has failed several times, the status changes to **Needs attention**. A notice at the top of the page counts these; **Show** lists only them. They stay on the list, however old, until the problem is solved.
 
-The reason appears under the status, in English: for example, a parcel was consolidated by hand in the TMS, or the TMS hasn't billed the shipping. Once you have dealt with it, press **Try again** and it is tried again within 5 minutes. Without that, it is still tried again automatically every few hours. If you aren't sure what to do, contact us.
+The reason appears under the status, in English. What to do depends on it:
+
+- **A parcel was consolidated by hand in the TMS** ("combined by hand"): a consolidation can't be undone in the TMS, so neither **Try again** nor the automatic retries can succeed. Contact us to sort out this shipment.
+- **Any other reason**, such as the TMS not having billed the shipping ("has not billed"): deal with the cause, then press **Try again**. It is normally tried again within 5 minutes. Without that, it is still tried again automatically every few hours. If you aren't sure what to do, contact us.
 
 ## Changing the settings
 
@@ -150,7 +159,7 @@ Admins can change these under **Settings → One-time payment**. The tab appears
 |---|---|---|---|
 | **Weight limit (kg)** | 20 | Above 0, up to 1000 | A checkout that may reach this weight pays shipping after weighing |
 | **Size limit (m³)** | 0.12 | Above 0, up to 10 | A checkout that may reach this volume pays shipping after weighing |
-| **Safety margin (%)** | 15 | 0 to 100 | Added to the estimated shipping price, to cover parcels that turn out heavier |
+| **Safety margin (%)** | Shown on the settings page | 0 to 100 | Added to the estimated shipping price, to cover parcels that turn out heavier |
 | **Wait for an estimate (seconds)** | 20 | Whole number, 0 to 120 | How long checkout waits for a product's estimate before it offers only paying after weighing |
 | **Wait for late parcels (days)** | 7 | Whole number, 1 to 60 | The longest wait from the first arrival before the parcels that are there ship |
 
