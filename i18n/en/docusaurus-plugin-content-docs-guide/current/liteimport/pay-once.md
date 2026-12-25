@@ -62,6 +62,12 @@ In these cases the page gives the reason, and the customer can still order and p
 - The delivery address can't be found, or the chosen shipping service doesn't deliver there. The customer can try another address or service.
 - The shipping price can't be calculated at the moment.
 
+<Staging source="liteimport#215">
+
+The checkout page offers only the shipping services available to this customer at their delivery address; see [International shipping options at checkout](./index.md#international-shipping-options-at-checkout).
+
+</Staging>
+
 If the shipping price has changed when the customer places the order, or paying once is no longer possible, the order isn't created. The page asks the customer to check the new total before ordering.
 
 ## Payment

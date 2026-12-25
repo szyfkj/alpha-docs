@@ -176,6 +176,12 @@ The **Check your order** page shows the China warehouse address, the items by se
 
 </Staging>
 
+<Staging source="liteimport#215">
+
+**International shipping services on this page:** they are listed for the customer's type and default delivery address. They can differ from the storefront's own checkout page, which uses the address the customer last picked. If the chosen service is no longer offered to this customer when they confirm, nothing is ordered.
+
+</Staging>
+
 <Staging source="liteimport#201">
 
 ### If prices or stock change
