@@ -88,20 +88,33 @@ shows that run as failed; run it again once the package exists.
 <Staging source="tms#460">
 
 **Freight before packing:** when the master's route has several legs, freight is charged on
-each leg's sub-waybill. Until the warehouse packs the goods there is no actual weight, so how
-a leg priced per kg or per cubic metre is billed depends on the service's **Allow estimated
-billing** setting (under **Settings → Services**, when you add or edit a service):
+each leg's sub-waybill. Until the warehouse packs the goods, how a leg priced per kg or per
+cubic metre is billed depends on whether **Auto-generate Virtual Package** was on when you
+consolidated, and on the service's **Allow estimated billing** setting (under **Settings →
+Services**, when you add or edit a service).
 
-- **On:** each leg is first billed for the selected waybills' total weight or volume. For
-  example, with two waybills of 1.3 kg and 4.4 kg, every leg is billed for 5.7 kg, or for 6 kg
-  if the service rounds up.
-- **Off:** each leg is billed for a quantity of 1 until the goods are packed.
+With **Auto-generate Virtual Package** on (the default):
+
+- **Priced per kg:** each leg is billed for the virtual package's weight, which is the selected
+  waybills' total, whether **Allow estimated billing** is on or off.
+- **Priced per cubic metre:** the virtual package has no dimensions, so each leg is billed for
+  the selected waybills' total volume if **Allow estimated billing** is on, and for a quantity
+  of 1 if it is off.
+
+With **Auto-generate Virtual Package** off, the master has no actual weight or volume until the
+goods are packed, so both kinds of pricing depend on **Allow estimated billing**:
+
+- **On:** each leg is first billed for the selected waybills' total weight or volume.
+- **Off:** each leg is billed for a quantity of 1.
 
 Once the warehouse has created the consolidated package, billings that haven't been paid are
 recalculated from that package's actual weight and dimensions. Paid billings don't change.
 
-This applies to newly created masters only; the leg sub-waybills of earlier masters have no
-estimated weight.
+For example, with two waybills of 2.5 kg and 4.2 kg, a leg billed for the total weight is
+billed for 6.7 kg, or for 7 kg if the service rounds up.
+
+Billing on the estimated weight or volume applies to newly created masters only; the leg
+sub-waybills of earlier masters have no estimates.
 
 </Staging>
 
