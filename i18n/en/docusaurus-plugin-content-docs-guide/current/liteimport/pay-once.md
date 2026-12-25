@@ -50,6 +50,18 @@ Admins can change both limits themselves; see [Changing the settings](#changing-
 
 </Staging>
 
+<Staging source="liteimport#212">
+
+**Goods that need special shipping:** the estimate also looks for batteries, liquids, powders, glue and magnets. If any product has one of these, the checkout can't be paid once, however small the order, and the customer pays shipping after weighing. The checkout page explains: "This order has goods that need special shipping, such as batteries, liquids or magnets. We will tell you the price once your parcels reach our warehouse." An order that gets the bulk rate still shows the bulk rate note.
+
+</Staging>
+
+<Staging source="liteimport#219">
+
+The cart shows the same explanation under **Estimated weight**, and doesn't tell the customer that such an order can be paid once.
+
+</Staging>
+
 ## Choosing at checkout
 
 The checkout page asks **How would you like to pay for shipping?** Where paying once is possible, it is selected by default:
