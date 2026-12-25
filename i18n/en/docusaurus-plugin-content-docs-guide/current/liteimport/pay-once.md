@@ -95,6 +95,18 @@ What the customer paid doesn't change with the weighing:
 - **The real cost is higher:** your company covers the difference, which appears as a discount on the TMS invoice. The same goes for later shipments of a checkout, for whatever the customer's payment no longer covers.
 - **The real cost is lower:** only the real cost is recorded as paid in the TMS. Your company keeps the rest; it isn't refunded to the customer or kept as customer credit.
 
+<Staging source="liteimport#210">
+
+### When a charge is added after settling
+
+If staff add a charge to the shipment in the TMS after its shipping has been settled, your company covers it:
+
+- **The customer doesn't pay it:** the shipment still shows as paid on the **Shipments** page, and the customer can't pay the invoice for the charge. A customer who asks for a payment code in chat is told that the invoice has already been paid.
+- **Staff handle it in the TMS:** the charge isn't settled automatically, so staff need to record its payment in the TMS. See [Payments](/guide/tms/billing/payments).
+- **It counts as a shipping cost:** for 30 days after settling, the bill is read again about once a day, and the new charge is added to **Shipping bill** and **Difference** on the [Shipping costs](#checking-shipping-costs) page. Charges added after those 30 days aren't counted.
+
+</Staging>
+
 ### What the customer sees
 
 - On the **Shipments** page these parcels show as paid, without a shipping amount. The customer can't consolidate them or pay for them again.
