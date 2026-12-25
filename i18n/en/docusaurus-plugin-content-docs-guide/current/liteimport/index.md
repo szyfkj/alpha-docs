@@ -24,7 +24,7 @@ The storefront offers two shopping channels: **1688** and **Taobao**. Products f
 
 For a signed-in customer, **International Shipping** on the checkout page lists the services the TMS offers for their customer type and delivery address (country and postal code), so customers may see different options. This works the same on the web, the Telegram mini-app and the Zalo mini-app.
 
-- **Which address counts:** the delivery address the customer last picked. If they haven't picked one, or it has been deleted, their default address is used.
+- **Which address counts:** the delivery address the customer last picked in this browser or mini-app. If they haven't picked one there, or it has been deleted, their default address is used.
 - **Customers with no delivery address yet:** the services are listed by customer type only, with Thailand as the destination.
 
 If a customer can't see a service, check in the TMS their [account type](/guide/tms/partners/sender-accounts) and delivery address, and whether the service's selection conditions include that customer type and destination.
