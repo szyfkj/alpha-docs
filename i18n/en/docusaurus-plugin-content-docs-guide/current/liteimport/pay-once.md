@@ -36,6 +36,12 @@ The weight and volume of the whole checkout are estimated from its products, wit
 
 When an estimate is uncertain, the most the order could weigh or measure is what counts, so an order estimated a little under 20 kg may still be treated as bulk. 20 kg and 0.12 m³ are the defaults; contact us to change them.
 
+<Staging source="liteimport#208">
+
+Admins can change both limits themselves; see [Changing the settings](#changing-the-settings).
+
+</Staging>
+
 ## Choosing at checkout
 
 The checkout page asks **How would you like to pay for shipping?** Where paying once is possible, it is selected by default:
@@ -44,6 +50,12 @@ The checkout page asks **How would you like to pay for shipping?** Where paying 
 - **Pay shipping later:** as before, shipping is paid after weighing, and the parcels can be combined with other orders. The page shows an approximate shipping price when there is one.
 
 The pay-once price is what the TMS charges for the estimated weight, the delivery address and the chosen shipping service, plus a percentage to cover estimates that turn out too low. The percentage is set per company; contact us to check or change it.
+
+<Staging source="liteimport#208">
+
+Admins can check and change this percentage themselves; see [Changing the settings](#changing-the-settings).
+
+</Staging>
 
 In these cases the page gives the reason, and the customer can still order and pay shipping after weighing:
 
@@ -66,6 +78,12 @@ Once the customer has paid, the rest is automatic:
 
 Parcels that arrive later are consolidated and shipped separately, and the customer pays no more shipping.
 
+<Staging source="liteimport#208">
+
+7 days is the default, and admins can change it; see [Changing the settings](#changing-the-settings).
+
+</Staging>
+
 :::warning
 Don't consolidate these parcels by hand in the TMS. If you do, they are no longer shipped and settled automatically.
 :::
@@ -87,6 +105,12 @@ What the customer paid doesn't change with the weighing:
 
 If the TMS can't be reached, for example, the step is retried automatically at intervals, without consolidating or paying twice. After repeated failures we are alerted; the dashboard doesn't show anything for now. If all the parcels have arrived and still aren't consolidated after a while, contact us.
 
+<Staging source="liteimport#208">
+
+A shipment that keeps failing is marked **Needs attention** on the **Shipping costs** page of the dashboard, where staff can see the reason and try again. See [Shipments that need attention](#shipments-that-need-attention).
+
+</Staging>
+
 ## Cancellations and refunds
 
 When some orders of a checkout are cancelled or refunded, shipping is priced again for the orders that are left, and the customer gets the difference back. The new price is never higher than the old one. If every order is cancelled, all of the shipping is refunded.
@@ -94,3 +118,51 @@ When some orders of a checkout are cancelled or refunded, shipping is priced aga
 - **How it is refunded:** it is approved automatically and sent to the bank account the customer has saved in the storefront. An **International shipping** entry appears under **Refund Requests** on the order's page in the dashboard.
 - **When the payout fails:** staff handle it as they do for a return; see [When the refund can't be paid automatically](./returns.md#when-the-refund-cant-be-paid-automatically).
 - **Orders already consolidated for shipping:** refunding one later doesn't refund any shipping, because it has been spent.
+
+<Staging source="liteimport#208">
+
+## Checking shipping costs
+
+**Shipping & Billing → Shipping costs** compares what customers paid for shipping with their order and what the shipping came to. Only companies with this feature on have the page, and staff need permission to view Billing.
+
+Each checkout paid once has a row with its orders, customer and consolidated waybills, and:
+
+| Column | Meaning |
+|---|---|
+| **Estimated** | The weight the shipping was priced on at checkout |
+| **Weighed** | What the parcels in settled shipments weighed at the warehouse. Shows "-" before anything is settled, or when a parcel has no weight |
+| **Customer paid** | What the customer paid for shipping. After some orders are cancelled and shipping is refunded, the new price |
+| **Shipping bill** | The real TMS shipping charge for settled shipments, converted to your store's currency at the rate used at checkout |
+| **Difference** | Customer paid minus the shipping bill, shown once settled. A negative amount, in red, is what your company covered |
+| **Status** | **In progress**, **Settled** or **Needs attention** |
+
+- **Filters:** filter by status, and by checkout date over the last 7, 30, 90 or 365 days. The default is 30 days.
+- **Totals:** the totals above the list cover the chosen period, one block per currency. They count only settled checkouts, whatever the status filter.
+- **Not listed:** a checkout that was cancelled completely before anything shipped.
+
+If the difference is often negative, consider a higher [safety margin](#changing-the-settings).
+
+### Shipments that need attention
+
+When shipping the parcels or settling the bill has failed several times, the status changes to **Needs attention**. A notice at the top of the page counts these; **Show** lists only them. They stay on the list, however old, until the problem is solved.
+
+The reason appears under the status, in English. What to do depends on it:
+
+- **A parcel was consolidated by hand in the TMS** ("combined by hand"): a consolidation can't be undone in the TMS, so neither **Try again** nor the automatic retries can succeed. Contact us to sort out this shipment.
+- **Any other reason**, such as the TMS not having billed the shipping ("has not billed"): deal with the cause, then press **Try again**. It is normally tried again within 5 minutes. Without that, it is still tried again automatically every few hours. If you aren't sure what to do, contact us.
+
+## Changing the settings
+
+Admins can change these under **Settings → One-time payment**. The tab appears only for companies with this feature on; contact us to turn the feature itself on or off.
+
+| Setting | Default | Allowed values | What it does |
+|---|---|---|---|
+| **Weight limit (kg)** | 20 | Above 0, up to 1000 | A checkout that may reach this weight pays shipping after weighing |
+| **Size limit (m³)** | 0.12 | Above 0, up to 10 | A checkout that may reach this volume pays shipping after weighing |
+| **Safety margin (%)** | Shown on the settings page | 0 to 100 | Added to the estimated shipping price, to cover parcels that turn out heavier |
+| **Wait for an estimate (seconds)** | 20 | Whole number, 0 to 120 | How long checkout waits for a product's estimate before it offers only paying after weighing |
+| **Wait for late parcels (days)** | 7 | Whole number, 1 to 60 | The longest wait from the first arrival before the parcels that are there ship |
+
+Every field is required, and an empty or out-of-range value can't be saved. Changes don't affect shipping that has already been paid, or the deadline of a shipment that already has parcels waiting for the rest.
+
+</Staging>
