@@ -36,6 +36,14 @@ The weight and volume of the whole checkout are estimated from its products, wit
 
 When an estimate is uncertain, the most the order could weigh or measure is what counts, so an order estimated a little under 20 kg may still be treated as bulk. 20 kg and 0.12 m³ are the defaults; contact us to change them.
 
+<Staging source="liteimport#217">
+
+The estimated weight and volume themselves are compared with the limits, no longer the most the order could weigh or measure. As long as every product has an estimate, an uncertain one doesn't stop the customer from paying once. For example, an order estimated a little under 20 kg, and under the volume limit, isn't treated as bulk. If any product can't be estimated, the customer can only pay shipping after weighing.
+
+The percentage added to the shipping price covers estimates that turn out too low; see [Choosing at checkout](#choosing-at-checkout).
+
+</Staging>
+
 <Staging source="liteimport#208">
 
 Admins can change both limits themselves; see [Changing the settings](#changing-the-settings).
