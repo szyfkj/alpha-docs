@@ -176,6 +176,12 @@ Poppy（Personal Agent Protocol 1.0）是让个人 AI 智能体发现并使用�
 
 </Staging>
 
+<Staging source="liteimport#215">
+
+**可选的国际物流方式**：按客户的客户类型和默认收货地址列出，不一定与商城结账页相同，因为结账页用的是客户上次选择的地址。确认时，如果所选的方式已不再提供给这位客户，就不会下单。
+
+</Staging>
+
 <Staging source="liteimport#201">
 
 ### 价格或库存有变化时
