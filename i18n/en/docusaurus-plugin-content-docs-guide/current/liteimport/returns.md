@@ -94,6 +94,34 @@ refund's trade number. Look it up at the payment gateway first, then click **It 
 When an approval or a payout attempt didn't finish, the page says so and offers **Resume
 approval** or **Retry payout**. A resumed approval keeps the return shipping fee already entered.
 
+<Staging source="liteimport#220">
+
+## Staff: 1688 cancelled a paid order
+
+When an order is cancelled on 1688 after the customer has paid, a **Pending** request marked
+**Cancelled on 1688** appears by itself in the **Refund Requests** section of the order's page.
+Nothing is refunded until staff approve it.
+
+- **Approve and refund** pays back what the customer paid for this order by bank transfer, and
+  notifies them. There is no return shipping fee, and the warehouse isn't told to send anything
+  back. The order stays **Cancelled**.
+- **Reject** is only for a customer who has already been refunded another way. After a rejection,
+  no new refund request is made for the order automatically.
+
+A return request from the customer that is still **Pending** turns into this refund request,
+because the goods can no longer be returned. If the refund can't be transferred automatically,
+handle it as for a return: see
+[When the refund can't be paid automatically](#when-the-refund-cant-be-paid-automatically).
+
+The customer's order page doesn't show this request. If shipping was paid together with the goods,
+it is refunded separately and automatically: see
+[Cancellations and refunds](./pay-once.md#cancellations-and-refunds).
+
+Orders that 1688 cancelled before this feature was released don't get a request; staff need to
+check and refund those themselves.
+
+</Staging>
+
 ## Not part of a return
 
 - Giving back points or a coupon the customer used.
