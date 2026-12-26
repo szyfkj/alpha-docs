@@ -136,7 +136,7 @@ cases. Staff approve or reject it as above.
 - **1688 reports the seller's refund before it reports the cancellation.** The order becomes
   **Cancelled** and the request appears as soon as the seller's refund is reported. That refund goes
   to the shop, so the customer gets the cancellation notice at this point, and the refund notice
-  only after staff approve the request and the refund is paid.
+  only once staff approve the request.
 
 If the seller refunded only part of the price, the whole order is still cancelled and the request
 is for the order's full amount. Check before approving; if a full refund isn't due, reject the
