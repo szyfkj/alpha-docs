@@ -122,6 +122,31 @@ check and refund those themselves.
 
 </Staging>
 
+<Staging source="liteimport#221">
+
+### Paid after the cancellation, or refunded by the seller first
+
+The same **Pending** request, also marked **Cancelled on 1688**, now appears by itself in two more
+cases. Staff approve or reject it as above.
+
+- **The customer's payment completes after the order was cancelled**, for example when a QR payment
+  or bank transfer was still open at that moment. The request's reason reads "Paid after the order
+  was cancelled". An order cancelled before the customer started the payment isn't part of the
+  amount paid, so it normally gets no request.
+- **1688 reports the seller's refund before it reports the cancellation.** The order becomes
+  **Cancelled** and the request appears as soon as the seller's refund is reported. That refund goes
+  to the shop, so the customer gets the cancellation notice at this point, and the refund notice
+  only once staff approve the request.
+
+If the seller refunded only part of the price, the whole order is still cancelled and the request
+is for the order's full amount. Check before approving; if a full refund isn't due, reject the
+request and settle it another way.
+
+Orders already in one of these two situations before this change was released don't get a request;
+staff need to check and refund those themselves.
+
+</Staging>
+
 ## Not part of a return
 
 - Giving back points or a coupon the customer used.
