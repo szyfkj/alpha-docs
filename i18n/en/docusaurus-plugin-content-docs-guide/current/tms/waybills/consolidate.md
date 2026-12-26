@@ -64,6 +64,22 @@ Consolidating the same set of waybills again updates the existing draft master r
 creating a second one. If you enter a new number that time, the master and its legs are
 renamed to it.
 
+<Staging source="tms#479">
+
+A draft master is locked once money or a bank slip has been received for it (or for any of its
+leg sub-waybills). The same set of waybills then can't be consolidated again, and the page
+tells you why:
+
+- **A slip is waiting for verification:** you can consolidate again after
+  [sending the slip back](../billing/payments#verifying-a-bank-slip) or canceling the payment.
+- **Money has been received, in part or in full:** you can consolidate again after refunding it.
+
+A payment that has only been opened (a QR code, a card payment page, or a bank transfer with no
+slip yet) doesn't lock the master. The warehouse can still add its packed boxes to a locked
+master.
+
+</Staging>
+
 If that master has been **Canceled**, you can consolidate the same set again and get a new
 master. The canceled master keeps its number, so when you leave the external number empty
 the new master's number ends in `-2` (`-3` after another cancel, and so on).
