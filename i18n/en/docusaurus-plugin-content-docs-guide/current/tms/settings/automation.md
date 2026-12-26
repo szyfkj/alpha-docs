@@ -107,6 +107,15 @@ A missing or malformed parameter, a service or route that isn't your organizatio
 route whose first leg has no start station or last leg no end station returns 400; an
 unknown waybill returns 404.
 
+<Staging source="tms#476">
+
+A waybill that can't be consolidated again, because its existing consolidated master is no
+longer a draft (a canceled one doesn't count) or has paid billings, also returns 400, with the
+reason in `error`. This used to return 500. A waybill skipped with `already_consolidated` isn't
+affected: it's still `skipped`.
+
+</Staging>
+
 The trigger can also be **Delivery Event Created**: when a delivery event (such as picked up or
 delivered) occurs, the waybill the event belongs to is consolidated, with the same parameters and
 results as above.
