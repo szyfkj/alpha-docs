@@ -88,6 +88,15 @@ When the rule fires:
   master.
 - If the waybill doesn't match, nothing happens.
 
+<Staging source="tms#479">
+
+A draft master takes no more waybills once money has been received for it (or for any of its
+leg sub-waybills), or while a bank slip is waiting for verification: the next matching waybill
+starts a new master, which later ones join. A payment that has only been opened, with no money
+received and no slip uploaded, doesn't stop waybills from joining.
+
+</Staging>
+
 When you test with **Fire Now**, `action` in the response is the outcome: `created` (a new
 master), `appended` (added to an existing master) or `skipped` (not consolidated). With
 `skipped`, `reason` says why:
