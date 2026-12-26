@@ -143,7 +143,7 @@ If the customer uses a coupon or points, the discount is then taken off the tota
 
 After selecting packages under **At Warehouse** and tapping **Consolidate & Pay**, customers can choose **Card** and pay the shipping fee on Stripe's secure payment page. The Zalo and Telegram mini-apps don't take card payments for shipping fees.
 
-**Turning it on:** connect your own Stripe account in TMS and tick **Card (Stripe)** in its payment methods; see [Stripe (card payments)](/guide/tms/settings/labels-integrations#stripe-card-payments) for the steps. There's nothing else to set up in the Liteimport dashboard: TMS decides which payment methods the page shows, and in what order. When only one payment method is offered, the page shows no choice and uses that one.
+**Turning it on:** connect your own Stripe account in TMS and tick **Card (Stripe)** in its payment methods; see [Stripe (card payments)](/guide/tms/settings/labels-integrations#stripe-card-payments) for the steps. There's nothing else to set up in the Liteimport dashboard: TMS decides which payment methods the page shows, and in what order.
 
 **How a payment goes:**
 
@@ -158,6 +158,16 @@ After selecting packages under **At Warehouse** and tapping **Consolidate & Pay*
 
 - **Card isn't listed:** **Card (Stripe)** isn't ticked in the payment methods, or the service on the invoice has **Restrict payment methods** turned on and **Card (Stripe)** isn't ticked in that service.
 - **Card is grayed out as temporarily unavailable:** **Card (Stripe)** is ticked, but no Stripe account is connected yet.
+
+</Staging>
+
+<Staging source="liteimport#195">
+
+**When only one payment method is offered,** what the page shows depends on the method:
+
+- **Card:** the page still lists **Card**, so customers know they'll pay by card before they tap **Pay now**.
+- **A method that can't be used right now:** the page lists it grayed out, with the reason.
+- **Any other available method** (a payment QR code, for example): the page shows no choice and uses that one.
 
 </Staging>
 
