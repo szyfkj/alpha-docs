@@ -441,6 +441,16 @@ POST /api/waybills/consolidated-waybills
 
 主运单在仓库打包前是 `draft`，没有包裹；仓库每打好一箱，就加成它的一个包裹（运单详情的 `packages[]`，有重量、尺寸和图片）。仓库打包之前，客户可以用上面的取消接口撤回申请。
 
+<Staging source="tms#466">
+
+**主运单的体积重按箱子尺寸自动计算**：新增箱子（`POST /api/waybills/{waybillNo}/packages`）、拆分箱子或[更新包裹](#更新包裹)的尺寸时，主运单的 `volumetric_weight` 会更新为所有箱子的长 × 宽 × 高（cm）÷ 6000 之和，不用另外传。没有尺寸的箱子不计入。
+
+按公斤计费的价格表因此按实际重量与体积重中较大者计费，和运费试算（`POST /api/shipping-fee`）一致。例如一个 60 × 50 × 40 cm、2.3 kg 的箱子按 20 kg 计费。价格表设置了 `actual_weight_only: true` 时，仍只按实际重量计费。
+
+已有的主运单不会自动重算，箱子有变化时才更新。普通运单不受影响，仍用你传的体积重。
+
+</Staging>
+
 Node SDK 2.37.0：`ConsolidateWaybillsRequest.packing_mode`、`WaybillDetails.packing_mode`。
 
 查看打包申请的进度：原运单的 `consolidated_into` 指向它所在的主运单（`package_count` 为 `0` 表示还没打包），主运单的 `consolidated_waybills` 列出它的原运单，列表传 `consolidation_states=none,requested` 可以排除已经打包的原运单，见[合并关系和包裹的快递公司](#合并关系和包裹的快递公司)。打好的箱子订了快递后，`supplements[].provider` 是快递公司。

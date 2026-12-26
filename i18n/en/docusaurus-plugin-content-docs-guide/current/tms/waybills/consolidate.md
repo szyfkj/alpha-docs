@@ -127,6 +127,27 @@ sub-waybills of earlier masters have no estimates.
 
 </Staging>
 
+<Staging source="tms#466">
+
+**Volumetric weight after packing:** the master's volumetric weight is calculated from the size
+of its boxes: length × width × height (cm) ÷ 6000 for each box, added up over all boxes. When
+priced per kg, the master is billed for the larger of the boxes' total actual weight and total
+volumetric weight, the same as in a shipping fee quote.
+
+For example, a single box of 60 × 50 × 40 cm weighing 2.3 kg has a volumetric weight of 20 kg,
+so it is billed for 20 kg.
+
+- It is recalculated when a box is added, split or re-measured. Existing masters aren't
+  recalculated by themselves; one is updated only when its boxes change.
+- Boxes without dimensions, including the virtual package, don't count towards it.
+- To charge by actual weight only, turn on
+  [Charge actual weight only](../billing/rate-cards#charging-the-actual-weight-only) on the
+  rate card.
+- Ordinary waybills aren't affected: they keep the volumetric weight that was entered or sent
+  through the API.
+
+</Staging>
+
 ## Afterwards
 
 - A new **master waybill** is created; planning, labelling and tracking all work against
