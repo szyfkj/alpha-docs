@@ -767,6 +767,29 @@ POST /api/rate-cards
 
 `service_id` 填第 2 步返回的服务 `id`。价格表可以既不指定承运商（`contractor_id`）也不指定客户类型（`sender_account_type`）：这样的价格表是这个服务在整个组织的通用价格，没有更具体的承运商或客户类型价格表匹配时就用它。在 TMS 界面里建价格表时仍要选其中一项。
 
+<Staging source="tms#463">
+
+**只按实际重量计费**：按公斤计费（`billing_unit` 为 `kg`）的价格表，默认按实际重量与体积重量中较大者计费。建价格表（`POST /api/rate-cards`）或改价格表（`PATCH /api/rate-cards/{id}`）时传 `actual_weight_only: true`，就只按实际重量计费：
+
+```json
+{
+  "name": "泰国陆运 ≤30kg",
+  "service_id": "service-uuid",
+  "billing_unit": "kg",
+  "unit_price": 55,
+  "actual_weight_only": true
+}
+```
+
+- 选填，默认 `false`，已有价格表的价格不变。其他计费单位会忽略它。
+- 运费试算（`POST /api/shipping-fee`）和账单都按它计费，试算返回的 `chargeable_weight` 这时就是实际重量。
+- 读价格表（`GET /api/rate-cards`）时也会返回这个字段。
+- **它不影响选择条件**：条件里的 `chargeable_weight` 仍是实际重量与体积重量中较大者。这类价格表按重量分档时，条件请改用 `weight`（实际重量），否则体积大的货物可能被选到更高的一档。
+
+用 Node SDK 的话，2.45.0 起 `client.rateCards` 的建、改、读都支持 `actual_weight_only`。
+
+</Staging>
+
 <Staging source="tms#457">
 
 **一条路线对所有客户的统一价格**：价格表指定了 `route_id`、没有指定承运商和客户类型时，就是这个服务在这条路线上对所有客户的价格。例如曼谷和其他地区各走一条派送路线，就可以给每条路线建一张价格表，分别定价。以前这样的价格表不会生效，运费按没有指定路线的价格表计算。

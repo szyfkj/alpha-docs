@@ -20,6 +20,29 @@ Click **New Rate Card** and set a name, the service it belongs to, and the prici
 Rate cards attach to **services** — which card a service uses is configured on the
 service; see the services page in the settings chapter.
 
+<Staging source="tms#463">
+
+### Charging the actual weight only
+
+When **Billing Unit** is **Weight (kg)**, a rate card charges the larger of the actual weight
+and the volumetric weight by default. To charge by actual weight alone, turn on **Charge
+actual weight only** in the form. The volumetric weight then no longer affects what this card
+charges.
+
+- It is off by default, so prices on existing rate cards don't change.
+- Shipping fee quotes and billing both follow the setting.
+- When it's on, the list shows **Actual weight only** under the card's price.
+- Other billing units don't have this switch.
+
+:::note[Services split into weight bands]
+The switch changes the weight that is charged, not which service is selected. If a service's
+selection conditions use the chargeable weight, the band is still picked by the larger of the
+two weights. To pick the band by actual weight as well, change the conditions to use the
+actual weight.
+:::
+
+</Staging>
+
 ## Changing prices carefully
 
 Change a rate card and billing generated **afterwards** uses the new price.
