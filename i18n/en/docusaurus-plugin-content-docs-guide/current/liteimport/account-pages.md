@@ -68,8 +68,8 @@ moment, with shipping charged separately, so the two prices can differ.
 <Staging source="liteimport#253">
 
 **`/welcome` without an account**: your storefront domain followed by `/welcome`, with no account
-after it, is your shop's chat page. It shows only the chat button, plus the QR code for WeChat
-shops that have set one. If no chat channel is set, it goes to the storefront home page.
+after it, is your shop's chat page. It is only for contacting the shop: it shows the chat button, or
+the QR code for WeChat shops that have set one (both, if a chat link is set too). If no chat channel is set, it goes to the storefront home page.
 
 This address no longer shows a coupon, video or price comparisons, and **Landing Page**, the
 dashboard menu entry for editing them, has been removed. If an ad points to `/welcome`, use an
