@@ -52,8 +52,6 @@ FlashPay QR 码本应能用泰国银行应用、微信、支付宝和部分越�
 
 只有带 QR 码、关联了发票的 FlashPay 付款才有这个按钮，钱包充值和跳转银行应用付款的链接没有。操作需要**付款权限**。
 
-<Staging source="tms#458">
-
 ## 银行卡付款（Stripe）
 
 接入 Stripe 之后（见[第三方集成](../settings/labels-integrations#第三方集成)），客户可以用银行卡付发票。付款页由 Stripe 提供，TMS 不接触卡号。
@@ -78,8 +76,6 @@ FlashPay QR 码本应能用泰国银行应用、微信、支付宝和部分越�
 :::note
 Stripe 实收的金额或币种和付款记录对不上时，TMS 不会自动入账，付款保持待处理。这时请到 Stripe 后台核对。
 :::
-
-</Staging>
 
 ## 收款银行账户
 

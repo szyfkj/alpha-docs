@@ -149,13 +149,7 @@ POST /api/waybills/{waybillNo}/additional-services
 不传 `overwrite` 时，重复推送会**直接覆盖**已有运单。如果你需要防止重复建单，请显式传 `overwrite=reject`。
 :::
 
-<Staging source="tms#450">
-
-**和上次生效的推送完全相同的重复推送不会再改动运单。** 按默认的 `overwrite` 再次推送时，如果运单内容和上一次实际覆盖了运单的推送完全一样，接口直接返回已有运单，格式和覆盖时相同，但运单不做任何修改，也不会重新触发分配、自动化规则和计费。比较时不看鉴权字段 `api_key`、`nonceStr` 和 `sign`。`nonceStr` 和 `sign` 每次推送都不一样（见[组织鉴权](./authentication.md)），所以隔几个小时再推一次同样的运单，也算相同的推送。运单内容里任何一个字段有变化（比如 `remark`），就照常覆盖。建单之后的第一次重复推送总会照常覆盖。不允许覆盖的运单（比如状态已经不能覆盖），相同的推送也照样返回原来的错误。
-
-</Staging>
-
-<Staging source="tms#451">
+**和上次生效的推送完全相同的重复推送不会改动运单。** 按默认的 `overwrite` 再次推送时，如果运单内容和上一次实际覆盖了运单的推送完全一样，接口直接返回已有运单，格式和覆盖时相同，但运单不做任何修改，也不会重新触发分配、自动化规则和计费。比较时不看鉴权字段 `api_key`、`nonceStr` 和 `sign`。`nonceStr` 和 `sign` 每次推送都不一样（见[组织鉴权](./authentication.md)），所以隔几个小时再推一次同样的运单，也算相同的推送。运单内容里任何一个字段有变化（比如 `remark`），就照常覆盖。建单之后的第一次重复推送总会照常覆盖。不允许覆盖的运单（比如状态已经不能覆盖），相同的推送也照样返回原来的错误。
 
 **跳过相同的推送是尽力而为，不保证每次都跳过。** 下面几种情况，即使推送和上一次生效的推送完全相同，也可能照常覆盖运单，并且和普通覆盖一样重新触发分配、自动化规则和计费：
 
@@ -164,8 +158,6 @@ POST /api/waybills/{waybillNo}/additional-services
 - 两次推送由 TMS 的不同服务器处理。
 
 覆盖本来就是默认行为，所以这些情况下的结果和每次都覆盖时一样。如果你不希望重复推送改动已有运单（包括在 TMS 里修改过的运单），请显式传 `overwrite=return_existing`。
-
-</Staging>
 
 同一个 `outTradeNo` **同时**推送两次（比如并发重试）时，先到的请求建单，后到的请求无论 `overwrite` 取什么值，都可能返回 `409`（错误码 `1003`，"Waybill already exists"）。稍后重试一次即可：重试时会找到已建的运单，按 `overwrite` 的规则处理。
 
@@ -284,9 +276,9 @@ Node SDK 2.38.0：`WaybillDetails.consolidated_into`、`WaybillDetails.consolida
 PATCH /api/waybills/{waybillNo}
 ```
 
-只接受以下 11 个字段，传其他字段会被忽略：
+只接受以下 12 个字段，传其他字段会被忽略：
 
-`reference_no`、`notes`、`tags`、`priority`、`requires_signature`、`sender_account_id`、`product_category_id`、`recipient_id`、`weight`、`volume`、`volumetric_weight`
+`reference_no`、`notes`、`tags`、`priority`、`requires_signature`、`sender_account_id`、`product_category_id`、`route_id`、`recipient_id`、`weight`、`volume`、`volumetric_weight`
 
 传空对象会返回 `400 "No valid fields to update"`。
 
@@ -311,11 +303,13 @@ PATCH /api/waybills/{waybillNo}
 
 改 `sender_account_id`（寄件客户）也会重新选择服务并重新计费：新客户按选出的服务计一笔费用，原客户尚未开票的待结费用被取消；传 `null` 时只取消原客户的这笔费用。已开票的费用、按报价计价的费用都不会变。
 
-<Staging source="tms#453">
+`route_id`（uuid）：你自己组织的一条线路，用于建单时没有线路的运单，或者把运单换到另一条线路。`route_id` 不能清空。
 
-**可以用 `PATCH` 改运单的线路，改线路或货物类别会重新选择服务并重新计费。** 除了上面的 11 个字段，还接受 `route_id`（uuid）：你自己组织的一条线路，用于建单时没有线路的运单，或者把运单换到另一条线路。`route_id` 不能清空。
+改了 `route_id` 或 `product_category_id`，系统和改重量时一样，重新选择服务，并重新计算这张运单尚未开票的待结费用。价格表可以按线路区分，所以即使换线路后服务没变，费用也会按新线路重新计算。
 
-改了 `route_id` 或 `product_category_id`，系统和改重量时一样，重新选择服务，并重新计算这张运单尚未开票的待结费用。以前改货物类别不会换服务。价格表可以按线路区分，所以即使换线路后服务没变，费用也会按新线路重新计算。
+:::caution
+改 `route_id` 时，不要在同一个请求里带上数值没有变化的 `weight`、`volume` 或 `volumetric_weight`。带了的话，如果换线路后服务没变，费用可能仍是原线路的价格。只传真正要改的字段。
+:::
 
 以下情况拒绝修改线路，返回 `{ "error": "…", "code": "…" }`，这次请求里的其他字段也都不会修改：
 
@@ -329,8 +323,6 @@ PATCH /api/waybills/{waybillNo}
 分段线路只能在建单时通过 `route_id` 指定。只有一个路段或没有路段的线路可以用 `PATCH` 指定。
 
 Node SDK 2.43.0：`UpdateWaybillRequest.route_id`、`UpdateWaybillRequest.product_category_id`。
-
-</Staging>
 
 重新计费在后台进行，响应返回后很快完成。
 

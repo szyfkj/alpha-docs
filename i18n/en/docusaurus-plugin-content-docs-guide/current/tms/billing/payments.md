@@ -63,8 +63,6 @@ is recorded as paid and you're told so.
 Only FlashPay payments with a QR code and invoices behind them have the button; wallet
 top-ups and banking-app payment links don't. It needs the **Payments** permission.
 
-<Staging source="tms#458">
-
 ## Card payments (Stripe)
 
 Once Stripe is connected (see
@@ -99,8 +97,6 @@ pick them out with the payment method filter.
 If the amount or currency Stripe collected doesn't match the payment record, TMS doesn't
 settle it and the payment stays pending. Check it in your Stripe dashboard.
 :::
-
-</Staging>
 
 ## Receiving bank accounts
 
