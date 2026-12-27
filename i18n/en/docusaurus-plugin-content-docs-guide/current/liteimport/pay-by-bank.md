@@ -30,7 +30,7 @@ If you already use FlashPay:
 
 **Pick the bank from the list; don't type it in.** An account whose bank was typed in gets no VietQR code, so customers see only the account details and enter them by hand. To fix an account saved that way, edit it and pick its bank from the list.
 
-For companies that don't meet these conditions, the payment page and paying in chat work as before.
+Companies that don't meet these conditions don't ask for the bank, and customers pay the same way as before. Payment codes sent in chat change slightly; see [Settling in Vietnamese dong (VND)](./index.md#settling-in-vietnamese-dong-vnd).
 
 ## Paying in the Zalo mini-app
 
