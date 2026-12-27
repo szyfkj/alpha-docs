@@ -3,7 +3,6 @@ id: pay-by-bank
 title: Paying by bank (Vietnam)
 description: "A Vietnamese storefront asks which bank the customer pays from, then gives a payment code that bank's app can scan: how to turn it on, what customers see in the Zalo mini-app and in chat, and what staff handle."
 sidebar_position: 11
-staging: liteimport#243
 ---
 
 # Paying by bank (Vietnam)
@@ -30,7 +29,7 @@ If you already use FlashPay:
 
 **Pick the bank from the list; don't type it in.** An account whose bank was typed in gets no VietQR code, so customers see only the account details and enter them by hand. To fix an account saved that way, edit it and pick its bank from the list.
 
-Companies that don't meet these conditions don't ask for the bank, and customers pay the same way as before. Payment codes sent in chat change slightly; see [Settling in Vietnamese dong (VND)](./index.md#settling-in-vietnamese-dong-vnd).
+Companies that don't meet these conditions don't ask for the bank. For the payment codes that VND orders get in chat, see [Settling in Vietnamese dong (VND)](./index.md#settling-in-vietnamese-dong-vnd).
 
 ## Paying in the Zalo mini-app
 
@@ -60,8 +59,8 @@ When a customer sends an order's payment code in chat, the bot replies with a co
 
 - **Confirming bank transfers:** import the bank statement in **Reconciliation** and match the payments. Customers are told 1 business day, so import statements every business day.
 - **No payment code could be created:** the chat is reopened with a private note asking staff to send the customer the payment details. Check the receiving accounts and their monthly caps under **Settings → Bank Accounts**.
-- **An order was paid twice:** after a customer switches to a new code, the earlier FlashPay code can still be paid for a day, so both may be paid. A private note in the customer's chat then lists the payments. Check them and give the extra payment back; it isn't refunded automatically.
+- **An order was paid twice:** after a customer switches to a new code, the earlier FlashPay code can still be paid for a day, so both may be paid. A private note in the customer's chat then lists the payments. Check them and give the extra payment back; it isn't refunded automatically. Companies without this feature get the same note when an order is paid twice.
 
 ## What it doesn't cover
 
-This is only for paying storefront orders. Paying shipping invoices hasn't changed, and neither has the payment page of the web storefront.
+This is only for paying storefront orders. Customers aren't asked for their bank when they pay a shipping invoice, or on the payment page of the web storefront.
