@@ -59,6 +59,28 @@ The checkout page offers only the shipping services available to this customer a
 
 If the shipping price has changed when the customer places the order, or paying once is no longer possible, the order isn't created. The page asks the customer to check the new total before ordering.
 
+<Staging source="liteimport#242">
+
+### Smaller orders are always paid once
+
+Smaller orders no longer have two options. The **Shipping fee** section of the checkout page shows only **Pay once**, and the customer can't choose to pay shipping after weighing. This is the same in the web storefront, the Zalo mini app and the Telegram mini app.
+
+- **A delivery address is required:** without one, the customer can't place the order. **Add** next to **Deliver to** lets them pick or create an address, and **Change** switches to another one later.
+- **The price has to be ready:** the order button stays disabled until the shipping price has been worked out.
+- **What the fee covers:** the price summary shows **Shipping fee** as one figure. Opening it shows three parts that add up to that figure: seller → China warehouse, China warehouse → the warehouse in the customer's country, and that warehouse → the customer's door. Some routes can't be split this way. The summary then has two lines, one for shipping from the seller to the China warehouse and one for **Shipping to your door**.
+
+Shipping is still paid after weighing only in these cases. The page gives the reason, and the customer can order as usual:
+
+- the order gets the bulk rate;
+- it has goods that need special shipping;
+- there is no shipping price: for example, a product can't be estimated, the estimates aren't ready within the waiting time, the delivery address can't be found, the chosen shipping service doesn't deliver there, or the price can't be calculated at the moment.
+
+:::warning
+A customer who can't add a delivery address in their own country can't place a smaller order, and can no longer switch to paying shipping later. For example, the web storefront only takes Thai addresses for now; see [Turning it on](#turning-it-on).
+:::
+
+</Staging>
+
 ## Payment
 
 Shipping paid once belongs to the whole checkout and can't be split. A checkout with items from several sellers creates several orders. Paying from any one of them pays for the whole checkout, shown on the order page as **To pay for the whole checkout**. Once it is paid, the order page shows "Shipping to your door is paid".
