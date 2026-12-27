@@ -63,7 +63,7 @@ A customer who can't add a delivery address in their own country can't place a s
 
 The checkout page offers only the shipping services available to this customer at their delivery address; see [International shipping options at checkout](./index.md#international-shipping-options-at-checkout).
 
-For companies with this feature on, the checkout page doesn't show the China warehouse's recipient and address, for bulk orders either. Customers don't need them, and sellers still receive them with the order.
+For companies with this feature on, the checkout page doesn't show the China warehouse's recipient and address, even for a bulk order. Customers don't need them, and sellers still receive them with the order.
 
 If the shipping price has changed when the customer places the order, or paying once is no longer possible, the order isn't created. The page asks the customer to check the new total before ordering.
 
