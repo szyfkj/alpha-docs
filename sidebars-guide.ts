@@ -128,6 +128,7 @@ const sidebars: SidebarsConfig = {
     'liteimport/ai-agents',
     'liteimport/pay-once',
     'liteimport/account-pages',
+    'liteimport/pay-by-bank',
   ],
 
   guideMarketingSidebar: [
