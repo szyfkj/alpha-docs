@@ -73,15 +73,23 @@ Shipping paid once belongs to the whole checkout and can't be split. A checkout 
 
 ### When staff record the payment
 
-When a customer pays through your staff, for example by a transfer arranged on Zalo, collect the amount for the whole checkout, not just this order's **Total**. Below **Total**, the **Order Summary** on the order's page in the dashboard lists:
+When a customer pays through your staff, for example by a transfer arranged on Zalo, collect the amount shown as **Due for the whole checkout**. It is the last line under **Customer pays**, in the **Order Summary** on the order's page in the dashboard, and it includes shipping to the customer's door and the other orders of the same checkout. The lines above it are:
 
-- **Other orders of this checkout:** what the other orders come to, shown only when there are any;
-- **Shipping to the customer's door**;
-- **Due for the whole checkout:** the full amount to collect from the customer.
+- **Goods**, **Delivery in China (seller → warehouse)** and the order's other own amounts; see [Order amounts in the dashboard](./index.md#order-amounts-in-the-dashboard);
+- **This order** and **Other orders of this checkout:** what this order comes to, and what the others come to, shown only when there are other orders;
+- **Shipping to the customer's door:** when it can be split, two lines below it show the parts: China warehouse → the warehouse in the customer's country, and that warehouse → the customer's door.
 
 **Record Payment** opens with **Amount** already set to the amount due for the whole checkout. If you change it, the page warns you how much is due, but you can still save. Check the amount first: whatever amount is recorded, every order of the checkout is marked as paid.
 
-Once it is paid, the **Order Summary** shows "Shipping to the customer's door is paid". Orders that pay shipping after weighing don't have these lines, and **Amount** isn't filled in for them.
+The amount due is rounded to the nearest unit of the currency. Vietnamese dong has no decimals, for example, so ₫84,202.4 is collected as ₫84,202.
+
+Once the checkout is paid or cancelled, **Customer pays** still lists these amounts, and the last line becomes **Total for the whole checkout** (or **Total** when there is only one order). A paid order also shows "Shipping to the customer's door is paid", and a cancelled one shows the amounts as they were when the order was placed.
+
+Orders that pay shipping after weighing don't have the lines for shipping to the door and the whole checkout, and **Amount** isn't filled in for them.
+
+### Amounts in the order list
+
+**Amount** in the dashboard's **Orders** list is what the customer pays, including shipping paid once. When a checkout has several orders, each row shows that order's own amount, without shipping to the door, and **Whole checkout** below it gives the total for the whole checkout.
 
 ## After the parcels arrive
 

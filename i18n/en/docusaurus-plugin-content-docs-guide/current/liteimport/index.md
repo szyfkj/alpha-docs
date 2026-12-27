@@ -187,6 +187,15 @@ The receiving account is picked from the bank accounts the company added under *
 - **The bank transfer could not be started:** try again a little later.
 - If the transfer started but no receiving account is shown, the modal says "No receiving account came back for this transfer". Check the bank accounts in Settings, and give the customer the account yourself.
 
+## Order amounts in the dashboard
+
+Open an order under **Orders** in the dashboard. Its **Order Summary** lists the amounts in two parts:
+
+- **Customer pays:** what the customer has to pay, in your store's currency: **Goods** (markup included), **Delivery in China (seller → warehouse)**, any service fee and discount, and the total. For an order that pays shipping once, it also includes shipping to the customer's door; see [When staff record the payment](./pay-once.md#when-staff-record-the-payment).
+- **Our cost on 1688** (**Our cost on Taobao** for a Taobao order): what buying from the seller costs: **Goods** (without the markup), **Delivery in China (seller → warehouse)** and the total, each in CNY and converted at the order's exchange rate. The exchange rate and the markup are shown below. This is where you edit the delivery in China.
+
+When you collect money from a customer, go by **Customer pays**, not by the cost.
+
 ## Purchase numbers in the dashboard
 
 ### 1688 order numbers
