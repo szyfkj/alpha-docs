@@ -31,9 +31,18 @@ For a signed-in customer, **International Shipping** on the checkout page lists 
 - **Companies without a list:** customers see every service the TMS offers.
 - **The TMS offers this customer none of the listed services:** as long as the TMS account still has them, customers see them anyway, without filtering by customer type or delivery address. If none of the listed services exist in the TMS account any more, the list has no effect and customers see every service the TMS offers.
 
-The name customers see can differ from the one in the dashboard list. For example, customers can see a Vietnamese name while the dashboard and the China warehouse address keep the Chinese one, which the warehouse sorts by.
+A listed service can have a separate name for the warehouse to sort by. For example, customers see a Vietnamese name while the dashboard list and the recipient on 1688 parcels use a Chinese one. Without a warehouse name, the dashboard list shows the name customers see, and the recipient on 1688 parcels has no service name.
 
 If a customer can't see a service, first check that it is on the **International Shipping Services** list (if your company has one). Then check in the TMS their [account type](/guide/tms/partners/sender-accounts) and delivery address, and whether the service's selection conditions include that customer type and destination.
+
+## The recipient in the China warehouse address
+
+Parcels sent to the China warehouse are addressed to the warehouse's contact, followed by the customer's code. For example, with the contact "王小明" and the customer code `ABCDE`, the recipient is "王小明ABCDE". The code tells the warehouse whose parcel it is.
+
+- **Parcels customers send themselves:** customers see this recipient under **China Warehouse Address** on the **Shipping-Only Service** page, and **Copy Address** includes it.
+- **1688 orders:** the delivery address given to the 1688 seller uses the same recipient. If the chosen international shipping service has a name for the warehouse, that name comes first. If your company has no service list of its own, the service's name in the TMS is used.
+
+The contact comes from the [unit](/guide/tms/settings/organization#units) in the TMS that stands for the China warehouse. If that unit has no contact, the recipient is the customer's code alone, and orders still go through.
 
 ## Price check when an order is placed
 
