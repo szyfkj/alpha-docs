@@ -196,6 +196,15 @@ Liteimport 面向从中国进货、发往东南亚的客户：可以在商城里
 
 </Staging>
 
+<Staging source="liteimport#257">
+
+选好客户后，弹窗只列出还可以收款的发票（**Open invoices**）。有开票权限的员工还会看到 **Not yet invoiced**，列出还没开进任何发票的费用。两个列表每页最多 20 条，用 **上一页** 和 **下一页** 翻页，较早的未付发票也能在弹窗里找到。
+
+- **跨页勾选费用**：在 **Not yet invoiced** 中翻页后，之前勾选的费用仍然保留。**Create invoice and continue** 按钮上的数字是已勾选的总条数，包括其他页上的。
+- **列表加载失败**：弹窗显示“无法加载列表。”，这不表示客户没有未付发票或费用。
+
+</Staging>
+
 ## 用银行转账收取发票款
 
 <Staging source="liteimport#179">

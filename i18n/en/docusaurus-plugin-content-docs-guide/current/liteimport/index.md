@@ -203,6 +203,15 @@ If you enter more than the invoice still owes (**Outstanding**), the dialog warn
 
 </Staging>
 
+<Staging source="liteimport#257">
+
+Once you have chosen the customer, the dialog lists only the invoices that can still take a payment (**Open invoices**). Staff who may create invoices also see **Not yet invoiced**, with the charges that are on no invoice yet. Each list shows up to 20 entries per page; use **Prev** and **Next** to move through it, so older unpaid invoices can be found in the dialog too.
+
+- **Ticking charges on several pages:** charges you ticked under **Not yet invoiced** stay ticked when you change page. The number on the **Create invoice and continue** button is how many are ticked in total, including those on other pages.
+- **When a list fails to load:** the dialog says "The list could not be loaded." That doesn't mean the customer has no unpaid invoices or charges.
+
+</Staging>
+
 ## Taking an invoice payment by bank transfer
 
 <Staging source="liteimport#179">
