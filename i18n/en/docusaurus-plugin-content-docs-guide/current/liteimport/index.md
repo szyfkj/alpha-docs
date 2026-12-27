@@ -89,6 +89,15 @@ Taobao provides product information in Chinese, English and Russian. In Thai or 
 
 The storefront, the dashboard, the delivery app and the sender mini-app can all be switched to Indonesian, listed as **Bahasa Indonesia** in the language options. A customer can set it on their profile page in the storefront, and a company can pick it under **Settings → Company → Company Information → Default Language** in the dashboard. A customer whose language is Indonesian also gets the chatbot's replies and order notifications in Indonesian, and product titles and details are translated into Indonesian. The storefront's guide articles have no Indonesian version yet and are shown in English.
 
+## When a Zalo sign-in doesn't go through
+
+When a customer signs in with Zalo in the Zalo mini-app and it doesn't go through, they come back to the login page, which says why:
+
+- "Zalo is not responding. Please try again." Zalo didn't answer in time. Nothing is wrong with the customer's Zalo account; they can sign in again after a moment.
+- "Sign-in did not go through. Please try again." The sign-in failed for another reason, for example because Zalo refused it. Ask the customer to sign in again.
+
+The message is in the customer's language. Once they have signed in, they return to the page they were trying to open.
+
 ## Order notifications
 
 **Language:** order notifications to a customer (tracking updates, a cancelled order and so on) use the first of these that applies:
