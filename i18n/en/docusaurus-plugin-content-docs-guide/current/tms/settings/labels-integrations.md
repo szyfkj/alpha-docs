@@ -60,8 +60,6 @@ exist but not configure them. See the plan gate in
 What you enter are the credentials that provider gave you. Once saved, services can
 order through that channel.
 
-<Staging source="tms#458">
-
 ### Stripe (card payments)
 
 Connect your own Stripe account and customers can pay invoices by card. The money goes
@@ -93,8 +91,6 @@ pays at Stripe, TMS updates the payment and the invoice only when Stripe notifie
 
 For how customers pay and how the payment's status changes, see
 [Payments and verification](../billing/payments).
-
-</Staging>
 
 :::note
 Connecting **your own** system to TMS is the other direction — use the keys under

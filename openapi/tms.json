@@ -564,7 +564,7 @@
         "properties": {
           "lat": {
             "type": "number",
-            "description": "For lat+lng and url input, the caller's own point echoed back."
+            "description": "For lat+lng input, and a url with coordinates, the caller's own point echoed back."
           },
           "lng": {
             "type": "number"
@@ -613,7 +613,7 @@
               "postal_centroid",
               "province_centroid"
             ],
-            "description": "Which step matched. `postal_centroid` / `province_centroid` are area centers, not the address itself; lat+lng and url input always give `google_geocoding`."
+            "description": "Which step matched. `postal_centroid` / `province_centroid` are area centers, not the address itself; lat+lng input, and a url with coordinates, always give `google_geocoding`; a url that only names the place gives `google_places`."
           }
         },
         "required": [
@@ -640,7 +640,7 @@
           },
           "url": {
             "type": "string",
-            "description": "Google Maps link (full or maps.app.goo.gl / goo.gl short link). Other hosts are rejected with 400. The coordinates are read from the link (short-link redirects are followed only while they stay on Google Maps hosts) and reverse-geocoded. Used when lat+lng is absent; must be non-blank."
+            "description": "Google Maps link (full or maps.app.goo.gl / goo.gl short link). Other hosts are rejected with 400. The coordinates are read from the link (short-link redirects are followed only while they stay on Google Maps hosts) and reverse-geocoded; a link that only names the place, as one shared from the Google Maps phone app does, is looked up by that name. Used when lat+lng is absent; must be non-blank."
           },
           "lat": {
             "type": "number",
@@ -5195,6 +5195,11 @@
                     "nullable": true,
                     "format": "uuid"
                   },
+                  "route_id": {
+                    "type": "string",
+                    "format": "uuid",
+                    "description": "One of your routes (at most one leg). Re-selects the service and re-prices the waybill. Refused with 409 once the waybill has legs (route legs or a last-mile delivery) or is a leg itself; cannot be cleared."
+                  },
                   "recipient_id": {
                     "type": "string",
                     "nullable": true,
@@ -5235,7 +5240,7 @@
             }
           },
           "400": {
-            "description": "Validation failed, or no updatable field given.",
+            "description": "Validation failed, no updatable field given, or `route_id` is not one of your routes (`code: route_not_found`).",
             "content": {
               "application/json": {
                 "schema": {
@@ -5256,6 +5261,16 @@
           },
           "404": {
             "description": "Waybill not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "`route_id` refused: the waybill already has legs (`waybill_has_legs`), is a leg itself (`waybill_is_leg`), or the route has several legs (`route_has_legs`). The body carries `code`.",
             "content": {
               "application/json": {
                 "schema": {

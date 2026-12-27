@@ -101,8 +101,6 @@ fails with a message that the waybill has no packages to book, instead of report
 without booking anything. A booking started by an [automation rule](../settings/automation)
 shows that run as failed; run it again once the package exists.
 
-<Staging source="tms#460">
-
 **Freight before packing:** when the master's route has several legs, freight is charged on
 each leg's sub-waybill. Until the warehouse packs the goods, how a leg priced per kg or per
 cubic metre is billed depends on whether **Auto-generate Virtual Package** was on when you
@@ -140,8 +138,6 @@ billed for 6.7 kg, or for 7 kg if the service rounds up.
 
 Billing on the estimated weight or volume applies to newly created masters only; the leg
 sub-waybills of earlier masters have no estimates.
-
-</Staging>
 
 <Staging source="tms#466">
 
