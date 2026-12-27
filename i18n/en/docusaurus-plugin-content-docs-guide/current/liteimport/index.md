@@ -44,7 +44,7 @@ If a product's price has gone up noticeably, or the product or the chosen option
 
 The customer can then check out again.
 
-**Shipping within China:** if 1688 charges more shipping when the order is placed than the checkout page showed, the order is charged the actual shipping, so the amount to pay is higher than on the checkout page. On the web, the payment page shows the actual amount to pay. In the Telegram and Zalo mini-apps, the payment page still shows the amount from the checkout page, which can be lower than the amount due. The payment details the customer receives after sending the payment code in the chat show the actual amount; ask customers to pay that one.
+**Shipping within China:** if 1688 charges more shipping when the order is placed than the checkout page showed, the order is charged the actual shipping, so the amount to pay is higher than on the checkout page. The payment page shows the actual amount to pay on the web, the Telegram mini-app and the Zalo mini-app, but doesn't say why it is higher than at checkout. If a customer asks, explain that the difference is the extra shipping 1688 charged. The shipping on the checkout page is what 1688 quotes for the way we place orders, so free delivery from a 1688 promotion (a daily deal, for example) that our orders don't get isn't shown as free at checkout either.
 
 </Staging>
 
