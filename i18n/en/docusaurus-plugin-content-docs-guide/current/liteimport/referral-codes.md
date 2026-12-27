@@ -49,6 +49,17 @@ e.g. `BAM` or `V6L`. They appear in the referral code list.
 - If not enough unused codes of that length are left, none are created and the form
   asks you to use a longer length or fewer codes.
 
+<Staging source="liteimport#255">
+
+### Searching for the coupon to link
+
+**Linked Coupon** can be searched wherever you set it: when you add, generate or edit
+codes, one or several at a time. Open it and type part of the coupon's code or name. It
+lists active coupons only, up to 20 at a time, each with its discount, e.g.
+`SAVE10 — New customers (10%)`. If you don't see the coupon you want, type more.
+
+</Staging>
+
 ## Changing several codes at once
 
 Each row of the referral code list has a checkbox, and the one in the header selects
@@ -75,3 +86,10 @@ Click **Clear selection** to deselect.
 The referral code list and the **Commissions** list below it show each amount in its
 own currency, e.g. `THB 200`. For day-by-day totals, see
 [Affiliate analytics](./affiliate-analytics.md).
+
+<Staging source="liteimport#255">
+
+The **Commissions** list shows 20 commissions per page, newest first. When there are
+more, use **Previous** and **Next** below the list to see older ones.
+
+</Staging>
