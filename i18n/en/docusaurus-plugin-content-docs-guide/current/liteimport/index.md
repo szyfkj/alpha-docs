@@ -25,7 +25,15 @@ For a signed-in customer, **International Shipping** on the checkout page lists 
 - **Which address counts:** the delivery address the customer last picked in this browser or mini-app. If they haven't picked one there, or it has been deleted, their default address is used.
 - **Customers with no delivery address yet:** the services are listed by customer type only, with Thailand as the destination.
 
-If a customer can't see a service, check in the TMS their [account type](/guide/tms/partners/sender-accounts) and delivery address, and whether the service's selection conditions include that customer type and destination.
+**Only your company's own services:** several companies can share one TMS account, for example one selling to Thailand and one to Vietnam. So that customers don't see another company's services, each company can have its own list. You can see the list in the dashboard under **Settings → Integrations → Alpha Cargo → International Shipping Services**, but you can't edit it there. To add or remove a service, change the default or change the name customers see, contact us.
+
+- **Companies with a list:** of the services the TMS offers, customers see only those on the list. The list's default comes first and is preselected. If the TMS doesn't offer the default to this customer, the next available service is preselected.
+- **Companies without a list:** customers see every service the TMS offers.
+- **The TMS offers this customer none of the listed services:** as long as the TMS account still has them, customers see them anyway, without filtering by customer type or delivery address. If none of the listed services exist in the TMS account any more, the list has no effect and customers see every service the TMS offers.
+
+The name customers see can differ from the one in the dashboard list. For example, customers can see a Vietnamese name while the dashboard and the China warehouse address keep the Chinese one, which the warehouse sorts by.
+
+If a customer can't see a service, first check that it is on the **International Shipping Services** list (if your company has one). Then check in the TMS their [account type](/guide/tms/partners/sender-accounts) and delivery address, and whether the service's selection conditions include that customer type and destination.
 
 ## Price check when an order is placed
 
