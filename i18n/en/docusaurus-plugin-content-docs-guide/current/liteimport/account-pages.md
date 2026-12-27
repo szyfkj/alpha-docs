@@ -27,6 +27,13 @@ You need:
 Staff need the **Landing Page** permission in their role: **View** to see account pages, and
 **Write** to change them.
 
+<Staging source="liteimport#253">
+
+This permission is now called **Account pages** in the role settings. Existing roles keep the
+access they have, so there is nothing to set up again.
+
+</Staging>
+
 ## What customers see
 
 A page's address is your storefront domain followed by `/welcome/<account>`, for example
@@ -57,6 +64,18 @@ Prices on an account page come from your marketing system or from staff edits. A
 customer clicks **Order this**, the storefront's product page works out the price again at that
 moment, with shipping charged separately, so the two prices can differ.
 :::
+
+<Staging source="liteimport#253">
+
+**`/welcome` without an account**: your storefront domain followed by `/welcome`, with no account
+after it, is your shop's chat page. It is only for contacting the shop: it shows the chat button, or
+the QR code for WeChat shops that have set one (both, if a chat link is set too). If no chat channel is set, it goes to the storefront home page.
+
+This address no longer shows a coupon, video or price comparisons, and **Landing Page**, the
+dashboard menu entry for editing them, has been removed. If an ad points to `/welcome`, use an
+account's page address instead.
+
+</Staging>
 
 ## Managing accounts
 
