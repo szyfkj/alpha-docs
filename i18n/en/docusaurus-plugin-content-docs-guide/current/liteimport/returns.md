@@ -94,8 +94,6 @@ refund's trade number. Look it up at the payment gateway first, then click **It 
 When an approval or a payout attempt didn't finish, the page says so and offers **Resume
 approval** or **Retry payout**. A resumed approval keeps the return shipping fee already entered.
 
-<Staging source="liteimport#220">
-
 ## Staff: 1688 cancelled a paid order
 
 When an order is cancelled on 1688 after the customer has paid, a **Pending** request marked
@@ -120,13 +118,9 @@ it is refunded separately and automatically: see
 Orders that 1688 cancelled before this feature was released don't get a request; staff need to
 check and refund those themselves.
 
-</Staging>
-
-<Staging source="liteimport#221">
-
 ### Paid after the cancellation, or refunded by the seller first
 
-The same **Pending** request, also marked **Cancelled on 1688**, now appears by itself in two more
+The same **Pending** request, marked **Cancelled on 1688** as well, also appears by itself in two more
 cases. Staff approve or reject it as above.
 
 - **The customer's payment completes after the order was cancelled**, for example when a QR payment
@@ -144,8 +138,6 @@ request and settle it another way.
 
 Orders already in one of these two situations before this change was released don't get a request;
 staff need to check and refund those themselves.
-
-</Staging>
 
 ## Not part of a return
 

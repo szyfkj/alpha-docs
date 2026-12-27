@@ -3,7 +3,6 @@ id: ai-agents
 title: Connect an AI agent
 description: "How Liteimport storefront customers connect an AI agent to their account, what the agent can do, and how to disconnect it."
 sidebar_position: 8
-staging: liteimport#191
 ---
 
 # Connect an AI agent
@@ -45,8 +44,6 @@ Before allowing an agent, customers should know:
 
 ## What an agent can look up
 
-<Staging source="liteimport#193">
-
 Agents reach the storefront through MCP, a common protocol for connecting AI agents to outside services. If the agent asks for a server address, enter `https://<storefront domain>/api/agent/mcp`, replacing `<storefront domain>` with the domain customers use to open the storefront. We haven't yet tested a connection from a specific AI product such as ChatGPT or Claude, so try it yourself before recommending one to customers.
 
 An agent can only find the customer's own orders and shipments. Asking for someone else's order or waybill number gets the same answer as a number that doesn't exist.
@@ -83,10 +80,6 @@ Counts start again at the top of each hour. Each agent connection has its own li
 
 Over a limit, the agent is told how long to wait before trying again.
 
-</Staging>
-
-<Staging source="liteimport#194">
-
 ## Agents that support Poppy
 
 Poppy (Personal Agent Protocol 1.0) is an open protocol that lets personal AI agents discover and use a business's services. Once connecting AI agents is turned on for your company, the storefront supports it automatically, with nothing else to set up. We haven't yet tested it with a real Poppy agent, so try it yourself before recommending one to customers.
@@ -100,10 +93,6 @@ Searches before connecting are counted separately and don't use up connected cus
 | Lookup | Per user of an agent, per hour | Per company, per hour |
 |---|---|---|
 | Searching products (before connecting) | 10 | 200 |
-
-</Staging>
-
-<Staging source="liteimport#198">
 
 ## Prices and the cart
 
@@ -149,10 +138,6 @@ These are counted in the same way as the [limits on the number of lookups](#limi
 
 Customers viewing or changing the cart themselves on the storefront don't count towards these limits.
 
-</Staging>
-
-<Staging source="liteimport#200">
-
 ## Checking out from the AI agent cart
 
 An agent can't place an order or spend the customer's money. It can only make a checkout link; the order is placed when the customer opens the link, signs in, checks the order and confirms it. We haven't yet tested this with real 1688 orders and payments, so go through it once yourself before recommending it to customers.
@@ -174,15 +159,7 @@ The **Check your order** page shows the China warehouse address, the items by se
 - **Changing the order:** changes to the cart don't change a checkout that has already been made. The customer changes the cart, then checks out again.
 - **Coupons** can't be used on this page.
 
-</Staging>
-
-<Staging source="liteimport#215">
-
 **International shipping services on this page:** they are listed for the customer's type and default delivery address. They can differ from the storefront's own checkout page, which uses the address the customer last picked. If the chosen service is no longer offered to this customer when they confirm, nothing is ordered.
-
-</Staging>
-
-<Staging source="liteimport#201">
 
 ### If prices or stock change
 
@@ -199,10 +176,6 @@ Other times when a customer can't check out right away:
 - **The order is being confirmed in another tab or on another device:** the **Confirm and pay** button can't be clicked for the moment. The page updates by itself every few seconds, with no need to reload: it shows **Go to payment** once the order is placed, or turns the button back on if it wasn't.
 - **The cart changes just as the customer clicks Check out:** no checkout is made. The cart page says so and shows the current cart, and the customer checks it and clicks **Check out** again.
 
-</Staging>
-
-<Staging source="liteimport#200">
-
 ### After confirming
 
 The ordered quantities leave the AI agent cart, and everything else stays. Confirming again doesn't place a second order. A customer who hasn't paid yet can open the link again and click **Go to payment**. Once confirmed, the link keeps working for this after the 24 hours, unless the orders have been cancelled.
@@ -216,10 +189,6 @@ These are counted in the same way as the [limits on the number of lookups](#limi
 | Making a checkout link | 5 | 100 |
 
 Customers clicking **Check out** themselves don't count towards these limits.
-
-</Staging>
-
-<Staging source="liteimport#197">
 
 ## Contacting support
 
@@ -276,8 +245,6 @@ These are counted in the same way as the [limits on the number of lookups](#limi
 
 Messages customers write themselves on the case's page don't count towards this limit.
 
-</Staging>
-
 ## Viewing and disconnecting agents
 
 On the storefront website, **Me → Connected AI agents** lists each agent with its name, the date it was connected and the date it was last used.
@@ -285,8 +252,6 @@ On the storefront website, **Me → Connected AI agents** lists each agent with 
 After the customer clicks **Disconnect** and confirms, the agent loses access to the account at once. To use it again, the customer connects again from the agent.
 
 If an agent doesn't use the connection for 30 days, its access expires and the customer needs to connect again.
-
-<Staging source="liteimport#196">
 
 ## Seeing agents' calls in the dashboard
 
@@ -311,10 +276,6 @@ Tools appear under their technical names: `find_products` searches products, `ge
 
 Requests refused before any lookup, because the agent isn't connected, its connection has ended or the customer didn't allow that permission, don't appear here.
 
-</Staging>
-
-<Staging source="liteimport#199">
-
 ### Searches before connecting
 
 The page also records product searches that an agent supporting Poppy makes before the customer connects an account (see [Agents that support Poppy](#agents-that-support-poppy)). The storefront doesn't know who the customer is at that point, so these calls look different:
@@ -324,10 +285,6 @@ The page also records product searches that an agent supporting Poppy makes befo
 - **Latest calls:** the agent column shows the web address and the customer column shows **Signed out**.
 
 A search over one of the limits for searching before connecting shows as **Rate limited**. At most 300 calls made before connecting are recorded per company per hour. Calls beyond that don't appear here; whether a call is recorded doesn't change the answer the agent gets. Records of connected customers' calls aren't affected.
-
-</Staging>
-
-<Staging source="liteimport#198">
 
 ### Calls for prices and the cart
 
@@ -343,10 +300,6 @@ A call over one of the [limits on prices and cart changes](#limits-on-prices-and
 
 When an agent changes several items at once and one of them isn't accepted, none of the changes are made. A price request where one quantity is below the minimum order or more than the stock doesn't count as an error.
 
-</Staging>
-
-<Staging source="liteimport#200">
-
 ### Calls for checkout links
 
 The page also records when an agent makes a checkout link, under the tool name `checkout`. An **OK** call means only that a link was made, not that the customer ordered or paid. What customers do themselves on the cart and checkout pages isn't recorded. A call over one of the [limits on checkout links](#limits-on-checkout-links) shows as **Rate limited**. The codes for errors:
@@ -361,10 +314,6 @@ The page also records when an agent makes a checkout link, under the tool name `
 
 If only some of the items can't be bought, the link is still made without them, and the call counts as **OK**.
 
-</Staging>
-
-<Staging source="liteimport#197">
-
 ### Calls to contact support
 
 The page also records when an agent contacts support, under the tool name `contact_support`. It doesn't show the case number or the problem; see the case itself in Chatwoot. A call over one of the [limits on contacting support](#limits-on-contacting-support) shows as **Rate limited**. The codes for errors:
@@ -374,8 +323,6 @@ The page also records when an agent contacts support, under the tool name `conta
 | `not_found` | The order wasn't found or isn't this customer's. |
 | `invalid_arguments` | The problem is missing or too long, the order number isn't valid, there are more than 5 photo links, or a photo link isn't `https`. |
 | `unavailable` | **AI agent inbox ID** isn't set, or Chatwoot couldn't be reached at that moment. |
-
-</Staging>
 
 ## When an agent can't connect
 

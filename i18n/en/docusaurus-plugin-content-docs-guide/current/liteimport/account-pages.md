@@ -3,7 +3,6 @@ id: account-pages
 title: Account pages
 description: "Give each social media account its own shop page listing the products in its posts: what customers see, and how staff manage pages, products and prices in the Liteimport dashboard."
 sidebar_position: 10
-staging: liteimport#211
 ---
 
 # Account pages
