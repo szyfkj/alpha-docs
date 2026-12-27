@@ -194,10 +194,12 @@ When a customer has already paid outside the system, by their own bank transfer 
 
 If the customer has many invoices, an older one may be missing from the dialog. Open that invoice under **Invoices** and record the payment from there.
 
+If you enter more than the invoice still owes (**Outstanding**), the dialog warns you; check the amount before you save.
+
 <Staging source="liteimport#252">
 
 - **Choosing the customer:** the dialog lists no customers when it opens. Type a customer code or name to see the matches, up to 20. When there are more, a note below the list says "Only the first matches are shown. Type more to narrow them down."
-- **Amount:** **Amount** is filled in with what the invoice still owes (**Outstanding**), even when part of it has already been paid. Until that figure has loaded, **Outstanding** shows "–" and **Amount** stays empty. If you enter more than is outstanding, the dialog warns you; check the amount before you save.
+- **Amount:** **Amount** is filled in with what the invoice still owes (**Outstanding**), even when part of it has already been paid. Until that figure has loaded, **Outstanding** shows "–" and **Amount** stays empty.
 
 </Staging>
 
