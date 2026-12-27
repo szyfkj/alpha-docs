@@ -23,6 +23,16 @@ Three drop-downs sit at the top right:
   only its codes are listed.
 - **Period**: Last 7 days, Last 30 days (the default), Last 90 days, Last 12 months.
 
+<Staging source="liteimport#255">
+
+**All affiliates** and **All referral codes** can be searched: open one and type part of
+the affiliate's name or email, or part of the code. Each lists up to 20 results at a
+time; if you don't see the one you want, type more. To remove the filter, click the
+cross next to your selection, or pick **All affiliates** / **All referral codes** in the
+list.
+
+</Staging>
+
 ## Figures
 
 Each figure is compared with the previous period of the same length.
