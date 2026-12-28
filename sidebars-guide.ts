@@ -129,6 +129,7 @@ const sidebars: SidebarsConfig = {
     'liteimport/pay-once',
     'liteimport/account-pages',
     'liteimport/pay-by-bank',
+    'liteimport/help-articles',
   ],
 
   guideMarketingSidebar: [
