@@ -77,6 +77,51 @@ all codes. Once codes are selected, a bar above the list shows how many and offe
 
 Click **Clear selection** to deselect.
 
+<Staging source="liteimport#283">
+
+## Affiliate links
+
+Affiliates can share a link of their own. A customer who opens it and then signs up or
+orders is credited to that affiliate, without entering a code.
+
+There are two kinds of link:
+
+- **Shop link**: opens the shop's home page and looks like
+  `https://<shop domain>/r/PARTNER10`. The affiliate signs in to the shop and opens
+  **Affiliate** under **Me**. Each usable code has its link below it, with a
+  copy button. Codes that are inactive, expired or used up show no link.
+- **Product link**: opens one product. The affiliate signs in, opens the product, taps
+  the share button and then **Copy my link**. If they have several usable codes, the
+  newest one is used. In the web shop, **Share to Facebook** shares the affiliate's own
+  link too.
+
+The Telegram mini app has no affiliate links: its share button copies the ordinary
+product link.
+
+### When a customer is credited to the affiliate
+
+- **New customers** are credited when they sign up in the same browser within 30 days of
+  opening the link.
+- **Existing customers with no affiliate yet** are credited when they place an order in
+  the same browser within 30 days of opening the link. That order already earns a
+  commission. Orders placed in chat don't count.
+- If a customer opens links from several affiliates, the last working link counts.
+- A customer has one affiliate, for good. Opening someone else's link later changes
+  nothing.
+- Affiliates can't refer themselves.
+- If the code doesn't exist, or is inactive, expired or used up, the link still opens the
+  shop or the product, but nobody is credited. The code must also still be usable when
+  the customer signs up or orders.
+
+### Codes without a linked coupon
+
+A customer who claims a code that has no linked coupon sees **Code accepted** and is
+credited to the affiliate.
+
+A customer credited through a link can still claim the coupon linked to that same code.
+
+</Staging>
+
 ## Viewing commissions
 
 The referral code list and the **Commissions** list below it show each amount in its
