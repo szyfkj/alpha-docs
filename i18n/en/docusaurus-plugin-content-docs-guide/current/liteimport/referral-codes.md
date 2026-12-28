@@ -86,15 +86,18 @@ own currency, e.g. `THB 200`. For day-by-day totals, see
 The **Commissions** list shows 20 commissions per page, newest first. When there are
 more, use **Previous** and **Next** below the list to see older ones.
 
-<Staging source="liteimport#275">
+<Staging source="liteimport#277">
 
-The totals on the **Affiliates** page are also shown per currency. Amounts in different
-currencies are never added together, e.g. `THB 2,454 + ₫25,000`:
+The amounts on the **Affiliates** page count only commissions in the company's default
+currency:
 
 - **Total Commissions Paid**: the commissions paid to all affiliates.
 - **Earnings** of each affiliate: all the commissions they have earned, whatever their
   status, including those not paid yet.
 
-With no commissions, the total shows `0`.
+Commissions in another currency, such as those earned before the company changed its
+default, are left out of both amounts. They still appear in their own currency in the
+**Commissions** list on the affiliate's page. If you change the default currency, both
+amounts switch to commissions in the new one.
 
 </Staging>

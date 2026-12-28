@@ -42,6 +42,16 @@ Each figure is compared with the previous period of the same length.
 | Ordering customers | Referred customers with a paid order in the period, each counted once |
 | Pending, Approved and Paid commissions | Commissions created in the period, by their current status |
 
+<Staging source="liteimport#277">
+
+GMV and commissions count only amounts in the company's default currency, in the charts
+and the CSV export too. Amounts in another currency, such as orders and commissions from
+before the company changed its default, are left out. New referrals, converted referrals,
+paid orders and ordering customers still count everything, whatever the currency, so an
+order in another currency counts as a paid order but adds nothing to GMV.
+
+</Staging>
+
 ## Charts
 
 - **Referrals and conversions**: new and converted referrals per day.
