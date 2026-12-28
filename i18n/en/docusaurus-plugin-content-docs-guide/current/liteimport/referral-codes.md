@@ -122,6 +122,39 @@ A customer credited through a link can still claim the coupon linked to that sam
 
 </Staging>
 
+<Staging source="liteimport#284">
+
+## Accounts affiliates post on
+
+Affiliates can add the social media accounts they post on in the shop, so that your
+marketing system can plan suitable posts for each one. This is available in the web shop
+and the Zalo mini app, not in the Telegram mini app. Affiliates see it only if your
+company has both the affiliates and the [account pages](./account-pages.md) features
+turned on.
+
+The affiliate signs in to the shop, opens **Affiliate** under **Me**, then taps
+**Your accounts**:
+
+- **Add an account**: paste the full link to their own profile page and tap **Add**.
+  TikTok, Facebook, Instagram, Threads, X, YouTube and other platforms are supported; the
+  platform and account name are read from the link.
+- **Remove an account**: tap **Remove** next to it and confirm. No more posts are planned
+  for that account.
+
+Limits when adding an account:
+
+- Only a link to an account's own page works. Links to a post or a group, and short share
+  links, are refused with an explanation.
+- Within a shop, an account belongs to one affiliate at a time. If someone else has already
+  added it, the page asks the affiliate to contact the shop; it can be added once the other
+  affiliate has removed it.
+- Each affiliate can have up to 30 accounts. At the limit, they need to remove one first.
+
+Nothing checks that an account really belongs to the affiliate who added it, so verify it
+yourself where it matters.
+
+</Staging>
+
 ## Viewing commissions
 
 The referral code list and the **Commissions** list below it show each amount in its
