@@ -201,25 +201,11 @@ Dong transfers have no decimals, but an order's exact amount can. So a VND payme
 
 When a customer has already paid outside the system, by their own bank transfer for example, staff can write the payment down in the dashboard. On the **Payments** page, click **Record payment**, choose the customer and the invoice, then fill in the payment. Or open an invoice under **Invoices** and click **Record payment** there.
 
-If the customer has many invoices, an older one may be missing from the dialog. Open that invoice under **Invoices** and record the payment from there.
-
-If you enter more than the invoice still owes (**Outstanding**), the dialog warns you; check the amount before you save.
-
-<Staging source="liteimport#252">
-
 - **Choosing the customer:** the dialog lists no customers when it opens. Type a customer code or name to see the matches, up to 20. When there are more, a note below the list says "Only the first matches are shown. Type more to narrow them down."
-- **Amount:** **Amount** is filled in with what the invoice still owes (**Outstanding**), even when part of it has already been paid. Until that figure has loaded, **Outstanding** shows "–" and **Amount** stays empty.
-
-</Staging>
-
-<Staging source="liteimport#257">
-
-Once you have chosen the customer, the dialog lists only the invoices that can still take a payment (**Open invoices**). Staff who may create invoices also see **Not yet invoiced**, with the charges that are on no invoice yet. Each list shows up to 20 entries per page; use **Prev** and **Next** to move through it, so older unpaid invoices can be found in the dialog too.
-
+- **Choosing the invoice:** once you have chosen the customer, the dialog lists only the invoices that can still take a payment (**Open invoices**). Staff who may create invoices also see **Not yet invoiced**, with the charges that are on no invoice yet. Each list shows up to 20 entries per page; use **Prev** and **Next** to move through it, so older unpaid invoices can be found too.
 - **Ticking charges on several pages:** charges you ticked under **Not yet invoiced** stay ticked when you change page. The number on the **Create invoice and continue** button is how many are ticked in total, including those on other pages.
 - **When a list fails to load:** the dialog says "The list could not be loaded." That doesn't mean the customer has no unpaid invoices or charges.
-
-</Staging>
+- **Amount:** **Amount** is filled in with what the invoice still owes (**Outstanding**), even when part of it has already been paid. Until that figure has loaded, **Outstanding** shows "–" and **Amount** stays empty. If you enter more than **Outstanding**, the dialog warns you; check the amount before you save.
 
 ## Taking an invoice payment by bank transfer
 
