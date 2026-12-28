@@ -20,7 +20,7 @@ your changes.
 - **It replaces the whole article**: your customers see only your version. If the platform
   updates the article later, your version does not change.
 - **It has one language**: you write the content in your company's default language, and
-  customers who use another language see it in that language too. You can't edit until a
+  customers who use another language see that same text, untranslated. You can't edit until a
   default language is set: choose one in **Settings → Company → Company Information → Default
   Language**.
 - **Deactivating it hides the article**: customers don't see the article at all. The platform's
