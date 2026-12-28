@@ -52,6 +52,26 @@ The section then shows how the request is going:
 While the refund hasn't arrived, the section links to **Check your bank account details**, so
 the customer can check or add their bank account.
 
+<Staging source="liteimport#279">
+
+### Buttons in the order list
+
+Customers can also start from the storefront's order list, in the web shop, the Telegram mini-app
+and the Zalo mini-app alike:
+
+- **Cancel & Return** is on paid orders that are **Seller Shipping** or **At Warehouse**. It opens
+  the order page with the window for the return reason already open. If a return request is already
+  in progress or completed, the order page only shows how it is going.
+- **Buy Again** is on orders that are **At Warehouse**. It opens the product's page; for an order
+  with several products it opens the order page, where the customer taps the product to buy again.
+
+In the Telegram and Zalo mini-apps, **Check your bank account details**, and the **Enter Bank
+Account** button shown when a customer without a bank account cancels an order, both open **Refund
+Settings**, where the customer enters the bank account for refunds. Without one, a refund can't be
+transferred automatically.
+
+</Staging>
+
 ## Staff: reviewing a request
 
 The customer's request appears on the order's page in the dashboard, in the **Refund Requests**
