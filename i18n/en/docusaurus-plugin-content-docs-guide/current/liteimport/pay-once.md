@@ -28,6 +28,12 @@ The web storefront's delivery address page can only look up areas by Thai postal
 
 The weight and volume of the whole checkout are estimated from its products, with every seller's items added together. **Estimated weight** in the cart shows the result and how close it is to the bulk rate.
 
+<Staging source="liteimport#267">
+
+Checkouts from the AI agent cart follow the same rule; see [Smaller orders pay shipping with the goods](./ai-agents.md#smaller-orders-pay-shipping-with-the-goods).
+
+</Staging>
+
 | Order size | What the customer sees |
 |---|---|
 | Smaller | A choice between **Pay once** and **Pay shipping later** |

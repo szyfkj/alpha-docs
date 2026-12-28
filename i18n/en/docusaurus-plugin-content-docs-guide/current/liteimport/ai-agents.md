@@ -59,6 +59,12 @@ The customer can describe a product in words or send a 1688 product link. Only 1
 
 The customer can ask about one order by its number, or see recent orders (10 by default, 20 at most). The agent sees the order status, payment status and total, and each item's variant and quantity. The Chinese courier numbers the sellers shipped with are given only when the customer asks by order number.
 
+<Staging source="liteimport#267">
+
+**Orders that paid shipping once:** when a checkout [paid international shipping with the goods](#smaller-orders-pay-shipping-with-the-goods), its orders have no totals of their own. The agent gets one amount for the whole checkout, covering all its orders and the shipping, and the shipping as a separate figure. For a cancelled order, the amount is the one from when the order was placed, not money still due. If these amounts can't be read at that moment, the agent gets no amounts for any of the orders, and the customer can see them on the order page.
+
+</Staging>
+
 ### Tracking shipments
 
 - **Without a number:** lists boxes awaiting payment, then boxes in transit, then packages that haven't been consolidated yet, up to 20 of each. Delivered shipments aren't included.
@@ -163,6 +169,23 @@ An agent can't place an order or spend the customer's money. It can only make a 
 - **On the storefront website:** the customer clicks **Check out** under **Me → AI agent cart**, which covers everything in the cart that can be bought.
 
 A link works for 24 hours, and only for the customer it was made for. Each customer has one open checkout at a time: a new one replaces the earlier one, whose link then offers **Open the newest checkout** instead.
+
+<Staging source="liteimport#267">
+
+### Smaller orders pay shipping with the goods
+
+If your company has [paying shipping once](./pay-once.md) turned on, a smaller order from the AI agent cart pays international shipping together with the goods, as on the storefront's own checkout page. The customer can't choose to pay it later. [Whether a customer can pay once](./pay-once.md#whether-a-customer-can-pay-once) explains which orders count as smaller.
+
+- **What the agent gets:** how the shipping is paid, and an amount due now that already includes it. If the price isn't ready within the waiting time, the agent gets an amount without shipping.
+- **What the page shows:** a **Shipping to your door** line, **Total, all included**, and the recipient's name and city. While it shows **Calculating the shipping price...**, the customer can't confirm yet.
+- **Which address is used:** the saved address the agent chose, or else the customer's default one. It can't be changed on this page.
+- **If the shipping price changes before the customer confirms:** a lower price is charged as it is. If it is higher, even slightly, or shipping can no longer be paid with the order, nothing is ordered. The page shows the new total, and the customer confirms again.
+
+Other orders still pay shipping after weighing: those that get the bulk rate, have goods that need special shipping, or have no shipping price. So does a customer with no saved delivery address: unlike on the storefront's own checkout page, they can still order here, and the page offers **Add** to add an address.
+
+The price an agent gives for a single product still doesn't include international shipping. How shipping is paid is decided at checkout, for the whole order.
+
+</Staging>
 
 ### Checking and confirming
 
