@@ -211,12 +211,13 @@ When a customer has already paid outside the system, by their own bank transfer 
 
 <Staging source="liteimport#282">
 
-Company admins can upload a payment QR picture for a receiving bank account, such as the bank's static QR code or a PromptPay QR code. Customers who pay by bank transfer see it alongside the account details. In the dashboard, go to **Settings → Bank Accounts** and click **Add account**, or edit an existing account. Under **Payment QR image**, click **Upload** and choose the picture. Check the preview below the field, then click **Save**.
+Company admins can upload a payment QR picture for a receiving bank account, such as the bank's static QR code or a PromptPay QR code. Customers who pay a storefront order by bank transfer see it on the web storefront's payment page, or with the transfer details they get in chat (exceptions below). In the dashboard, go to **Settings → Bank Accounts** and click **Add account**, or edit an existing account. Under **Payment QR image**, click **Upload** and choose the picture. Check the preview below the field, then click **Save**.
 
 - **Picture requirements:** PNG or JPG, up to 2 MB.
 - **Saving waits for the upload:** the **Save** button is unavailable until the upload has finished.
 - **You can paste a link instead:** put the picture's web address in the field. If the linked picture is larger than 2 MB, it isn't sent in chat, and the customer gets only the transfer details.
-- **VND orders:** when a VietQR code is sent in chat, this picture isn't used. See [Settling in Vietnamese dong (VND)](#settling-in-vietnamese-dong-vnd).
+- **VND orders:** the web storefront's payment page shows this picture. When a VietQR code is sent in chat, this picture isn't used; an account whose bank was typed in has no VietQR code, so the chat still sends this picture. See [Settling in Vietnamese dong (VND)](#settling-in-vietnamese-dong-vnd).
+- **Paying by bank (Vietnam):** when the storefront asks which bank the customer pays from, this picture isn't used in the Zalo mini-app or in chat, even for an account whose bank was typed in. See [Paying by bank (Vietnam)](./pay-by-bank.md).
 
 </Staging>
 
