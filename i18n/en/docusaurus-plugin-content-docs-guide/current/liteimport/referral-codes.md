@@ -155,6 +155,67 @@ yourself where it matters.
 
 </Staging>
 
+<Staging source="liteimport#285">
+
+## Posts prepared for affiliates
+
+Your marketing system can prepare posts for affiliates. In the shop, the affiliate copies
+the text, saves the pictures or video, publishes the post themselves and reports back. The
+conditions are the same as for **Your accounts**: your company needs both the affiliates
+and the [account pages](./account-pages.md) features, and it works in the web shop and the
+Zalo mini app, not in the Telegram mini app. Posts come only from the marketing system, so
+the list stays empty until it sends some.
+
+The affiliate signs in to the shop and opens **Affiliate** under **Me**. The **Posts** tab
+comes first, and **Your accounts** is on it too. The list has three parts:
+
+- **To post now**: posts whose time has come, marked **Not posted yet** or **You reported a
+  problem**.
+- **Coming up**: posts for later. They show only the date, the place and the title, and
+  can't be opened yet.
+- **Posted**: posts the affiliate has given a link for. Tap the title to open the published
+  post.
+
+### Publishing a post
+
+At the top of an opened post, **Post in** names the account or group it is for, sometimes
+with a note. Below it are the steps, without those that don't apply:
+
+1. **Text**: the affiliate can put it in their own words, then tap **Copy the text**. The
+   changes aren't saved: the original text is back after leaving the page.
+2. **Picture** or **Video**: tap **Save the picture** or **Save the video**.
+3. **Your link**: the affiliate's own link, and where to put it: at the end of the post, on
+   their profile, or in a private message when someone asks. For a profile link, their code
+   is shown too, to write in the text if they can't add a link yet. Affiliates without a
+   usable referral code don't see this step.
+4. **Turn on the ad label**: a reminder to turn on the platform's ad or paid partnership
+   label, with instructions for TikTok, Instagram, X and YouTube.
+5. **Tell us it is posted**: paste the link of the published post and tap **I have posted
+   it**. If it isn't the link of a post on that platform, the page asks for the right one.
+
+Only the form of the link is checked. Nothing opens it to compare the content, so look at
+the post yourself where it matters. A link can't be changed once it is sent.
+
+### When a post can't be published
+
+The affiliate taps **Can't post it?** and picks a reason: **It was not approved, or was
+taken down**, **I can't get into the account or group**, **The content is wrong** or **I
+have no time for it**. If they publish it later after all, they can still open the post and
+send the link.
+
+The marketing system reads the links and reasons. The Liteimport dashboard doesn't show
+them.
+
+### When posts disappear
+
+- A post past its last day leaves the list. An affiliate who already has it open can still
+  send the link.
+- Posts the marketing system takes back, and posts for an account the affiliate has
+  removed, are no longer shown. Opening one says **This post is no longer needed**.
+- Published posts stay under **Posted**.
+
+</Staging>
+
 ## Viewing commissions
 
 The referral code list and the **Commissions** list below it show each amount in its
