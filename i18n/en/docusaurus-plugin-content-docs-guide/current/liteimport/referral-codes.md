@@ -216,6 +216,30 @@ them.
 
 </Staging>
 
+<Staging source="liteimport#286">
+
+## Visits to affiliate links
+
+Visits to affiliates' links are counted, for shop links and product links alike:
+
+- A browser that opens the same affiliate's links several times in a day counts once.
+- Social apps and search engines that open a link to show its preview aren't counted.
+- Visits aren't counted when the code doesn't exist, or is inactive, expired or used up.
+
+In a prepared post, a link meant for the end of the post or a private message ends in
+`?p=…`, e.g. `https://<shop domain>/r/PARTNER10?p=1a2b3c4d`, so that its visits count for
+that post. Ask affiliates to copy the whole link. Without that ending the link still works
+and the visit still counts for the affiliate, but not for the post. A link for the
+affiliate's profile serves all their posts, so it doesn't have the ending.
+
+The marketing system can read each affiliate's link visits, the paid orders of the
+customers they referred and the commission, as well as the link visits of each prepared
+post. None of this includes customer details. Orders count for the affiliate, not for a
+particular post. The Liteimport dashboard doesn't show visits; for orders and commission,
+see [Affiliate analytics](./affiliate-analytics.md).
+
+</Staging>
+
 ## Viewing commissions
 
 The referral code list and the **Commissions** list below it show each amount in its
