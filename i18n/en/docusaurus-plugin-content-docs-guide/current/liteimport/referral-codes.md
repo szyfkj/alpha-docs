@@ -104,7 +104,7 @@ product link.
   opening the link.
 - **Existing customers with no affiliate yet** are credited when they place an order in
   the same browser within 30 days of opening the link. That order already earns a
-  commission. Orders placed in chat don't count.
+  commission.
 - If a customer opens links from several affiliates, the last working link counts.
 - A customer has one affiliate, for good. Opening someone else's link later changes
   nothing.
