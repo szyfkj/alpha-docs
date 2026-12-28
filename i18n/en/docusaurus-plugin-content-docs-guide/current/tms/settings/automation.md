@@ -88,14 +88,10 @@ When the rule fires:
   master.
 - If the waybill doesn't match, nothing happens.
 
-<Staging source="tms#479">
-
 A draft master takes no more waybills once money has been received for it (or for any of its
 leg sub-waybills), or while a bank slip is waiting for verification: the next matching waybill
 starts a new master, which later ones join. A payment that has only been opened, with no money
 received and no slip uploaded, doesn't stop waybills from joining.
-
-</Staging>
 
 When you test with **Fire Now**, `action` in the response is the outcome: `created` (a new
 master), `appended` (added to an existing master) or `skipped` (not consolidated). With
@@ -116,14 +112,10 @@ A missing or malformed parameter, a service or route that isn't your organizatio
 route whose first leg has no start station or last leg no end station returns 400; an
 unknown waybill returns 404.
 
-<Staging source="tms#476">
-
 A waybill that can't be consolidated again, because its existing consolidated master is no
 longer a draft (a canceled one doesn't count) or has paid billings, also returns 400, with the
-reason in `error`. This used to return 500. A waybill skipped with `already_consolidated` isn't
-affected: it's still `skipped`.
-
-</Staging>
+reason in `error`. A waybill skipped with `already_consolidated` isn't affected: it's still
+`skipped`.
 
 The trigger can also be **Delivery Event Created**: when a delivery event (such as picked up or
 delivered) occurs, the waybill the event belongs to is consolidated, with the same parameters and
