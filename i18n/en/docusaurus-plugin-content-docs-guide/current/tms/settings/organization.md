@@ -41,8 +41,6 @@ A unit that waybills, users or routes still refer to can't be deleted: you'll se
 "Waybills, users or routes still refer to this unit, so it can't be deleted." Move them
 to another unit first.
 
-<Staging source="tms#485">
-
 When you add or edit a unit, you can fill in **Contact Name (optional)**: the person who
 receives parcels at this unit, up to 100 characters. To remove the contact, clear the
 field and save.
@@ -50,8 +48,6 @@ field and save.
 If you use Liteimport, fill it in for the unit that stands for your China warehouse. The
 recipient on 1688 parcels sent there has this name before the customer's code, for
 example "王小明ABCDE".
-
-</Staging>
 
 ## Subscription
 

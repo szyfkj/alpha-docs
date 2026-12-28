@@ -64,8 +64,6 @@ Consolidating the same set of waybills again updates the existing draft master r
 creating a second one. If you enter a new number that time, the master and its legs are
 renamed to it.
 
-<Staging source="tms#479">
-
 A draft master is locked once money or a bank slip has been received for it (or for any of its
 leg sub-waybills). The same set of waybills then can't be consolidated again, and the page
 tells you why:
@@ -77,8 +75,6 @@ tells you why:
 A payment that has only been opened (a QR code, a card payment page, or a bank transfer with no
 slip yet) doesn't lock the master. The warehouse can still add its packed boxes to a locked
 master.
-
-</Staging>
 
 If that master has been **Canceled**, you can consolidate the same set again and get a new
 master. The canceled master keeps its number, so when you leave the external number empty
@@ -139,8 +135,6 @@ billed for 6.7 kg, or for 7 kg if the service rounds up.
 Billing on the estimated weight or volume applies to newly created masters only; the leg
 sub-waybills of earlier masters have no estimates.
 
-<Staging source="tms#466">
-
 **Volumetric weight after packing:** the master's volumetric weight is calculated from the size
 of its boxes: length × width × height (cm) ÷ 6000 for each box, added up over all boxes. When
 priced per kg, the master is billed for the larger of the boxes' total actual weight and total
@@ -158,8 +152,6 @@ so it is billed for 20 kg.
 - Ordinary waybills aren't affected: they keep the volumetric weight that was entered or sent
   through the API.
 
-</Staging>
-
 ## Afterwards
 
 - A new **master waybill** is created; planning, labelling and tracking all work against
@@ -174,6 +166,11 @@ keeps the route its waybills share: its detail pane shows the **Route**, it's sp
 that route's legs, and [Add Tracking Event](./events) offers that route's events, which for
 a cross-border route are the cross-border ones (container loading, customs and so on; see
 [Cross-border waybills](./events#cross-border-waybills)).
+
+If the waybills don't share a route either, a new master gets one of your routes by the rules
+the Alpha Cargo platform has set up for your organization; if no rule matches, the master has
+no route. This also applies when you consolidate through the API. If the chosen route has
+several legs, leg sub-waybills are created and freight is charged on each leg.
 
 <Staging source="tms#266">
 
