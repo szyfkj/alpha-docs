@@ -85,3 +85,16 @@ own currency, e.g. `THB 200`. For day-by-day totals, see
 
 The **Commissions** list shows 20 commissions per page, newest first. When there are
 more, use **Previous** and **Next** below the list to see older ones.
+
+<Staging source="liteimport#275">
+
+The totals on the **Affiliates** page are also shown per currency. Amounts in different
+currencies are never added together, e.g. `THB 2,454 + ₫25,000`:
+
+- **Total Commissions Paid**: the commissions paid to all affiliates.
+- **Earnings** of each affiliate: all the commissions they have earned, whatever their
+  status, including those not paid yet.
+
+With no commissions, the total shows `0`.
+
+</Staging>
