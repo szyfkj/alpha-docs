@@ -3,7 +3,6 @@ id: account-pages
 title: 账号页面
 description: "给每个社交媒体账号一个自己的店铺页面，列出帖子里的商品：客户看到什么，员工如何在 Liteimport 后台管理页面、商品和价格。"
 sidebar_position: 10
-staging: liteimport#211
 ---
 
 # 账号页面
