@@ -20,8 +20,6 @@ The storefront offers two shopping channels: **1688** and **Taobao**. Products f
 
 ## International shipping options at checkout
 
-<Staging source="liteimport#215">
-
 For a signed-in customer, **International Shipping** on the checkout page lists the services the TMS offers for their customer type and delivery address (country and postal code), so customers may see different options. This works the same on the web, the Telegram mini-app and the Zalo mini-app.
 
 - **Which address counts:** the delivery address the customer last picked in this browser or mini-app. If they haven't picked one there, or it has been deleted, their default address is used.
@@ -29,11 +27,7 @@ For a signed-in customer, **International Shipping** on the checkout page lists 
 
 If a customer can't see a service, check in the TMS their [account type](/guide/tms/partners/sender-accounts) and delivery address, and whether the service's selection conditions include that customer type and destination.
 
-</Staging>
-
 ## Price check when an order is placed
-
-<Staging source="liteimport#187">
 
 When a customer places an order from the checkout page, each product is checked again against its current price. This applies to both 1688 and Taobao products, on the web, the Telegram mini-app and the Zalo mini-app.
 
@@ -46,11 +40,7 @@ The customer can then check out again.
 
 **Shipping within China:** if 1688 charges more shipping when the order is placed than the checkout page showed, the order is charged the actual shipping, so the amount to pay is higher than on the checkout page. The payment page shows the actual amount to pay on the web, the Telegram mini-app and the Zalo mini-app, but doesn't say why it is higher than at checkout. If a customer asks, explain that the difference is the extra shipping 1688 charged. The shipping on the checkout page is what 1688 quotes for the way we place orders, so free delivery from a 1688 promotion (a daily deal, for example) that our orders don't get isn't shown as free at checkout either.
 
-</Staging>
-
 ## Retrying after an order fails
-
-<Staging source="liteimport#190">
 
 When a checkout contains products from several 1688 sellers, a separate 1688 order is placed with each seller. If one of them fails, the customer sees "Failed to create order. Please try again." This works the same on the web, the Telegram mini-app and the Zalo mini-app:
 
@@ -61,8 +51,6 @@ When a checkout contains products from several 1688 sellers, a separate 1688 ord
 **Checkouts that are never finished:** the 1688 orders already placed are cancelled on 1688 automatically about 30 to 40 minutes after the customer's last attempt. A customer who retries after that long may see "Failed to create order. Please try again." once more; the next try places new orders.
 
 **If 1688 refuses the cancellation** (for example, because the order is already paid), it isn't tried again, and the dashboard doesn't currently show a notice. You need to handle such an order on 1688 yourself, but not too early: while a checkout is unfinished, its 1688 orders are normally missing from the dashboard, the customer's retry may still use them, and each retry restarts the wait. Wait until at least 2 hours after the order was placed on 1688. If it still isn't cancelled there and you still can't find it in the dashboard, handle it then.
-
-</Staging>
 
 ## How it relates to TMS
 
@@ -111,16 +99,12 @@ A new customer (signing in with a social account such as Zalo, or registering by
 
 **Cancelled by the supplier:** when a 1688 supplier closes an order, the order is still cancelled, but the customer gets a cancellation notice only if they had paid for it. A customer who hadn't paid gets no notice.
 
-<Staging source="liteimport#197">
-
 **Email for customers with no linked chat:** when a customer hasn't been linked to a chat with the shop, notifications go to the email address on their account. The sender is shown as your company name, and the language follows the order above. This covers orders that are paid, shipped, cancelled, refunded or changed in price, tracking updates, and the reminder to pay shipping once a parcel reaches the warehouse. Customers with a linked chat still get notifications there and don't get an email as well.
 
 In these cases the customer gets no notification, and the dashboard doesn't tell you:
 
 - **Email sending isn't turned on yet:** we have to turn it on; contact us to check.
 - **The customer has no email address:** for example, they signed in with a social account that didn't provide one.
-
-</Staging>
 
 ## The company's default currency
 
@@ -131,11 +115,9 @@ Under **Settings → Company → Company Information → Default Currency** in t
 
 ## Shipping fees in the web storefront
 
-<Staging source="liteimport#188">
-
 In the web storefront, customers see their shipping fees under **Shipments**, and pay by selecting packages under **At Warehouse** and tapping **Consolidate & Pay**. Both pages follow the company's settings.
 
-**Currency:** shipping fees show in the company's default currency, no longer always in Thai baht. A company with no default currency set still sees baht. This only decides which currency the amounts are shown in; nothing is converted, so the default currency should match the currency TMS bills shipping in.
+**Currency:** shipping fees show in the company's default currency, or in Thai baht for a company with no default currency set. This only decides which currency the amounts are shown in; nothing is converted, so the default currency should match the currency TMS bills shipping in.
 
 **Fee breakdown:** this depends on **Settings → Integrations → Alpha Cargo → Consolidation Model** in the dashboard:
 
@@ -143,10 +125,6 @@ In the web storefront, customers see their shipping fees under **Shipments**, an
 - **Origin warehouse (e.g. Vietnam):** packages aren't billed before consolidation, so **Packages** lists only their waybill numbers, with no amounts. **Shipping Fee** lists the master waybill's fee leg by leg, **International Shipping** first and then **Local Shipping**, and the total is the sum of the legs. For now, the web storefront's delivery address page can only look up areas by Thai postal code, so customers can't add an address in Vietnam or another country there, and may not be able to consolidate and pay on the web.
 
 If the customer uses a coupon or points, the discount is then taken off the total.
-
-</Staging>
-
-<Staging source="liteimport#192">
 
 ### Paying shipping fees by card
 
@@ -168,17 +146,11 @@ After selecting packages under **At Warehouse** and tapping **Consolidate & Pay*
 - **Card isn't listed:** **Card (Stripe)** isn't ticked in the payment methods, or the service on the invoice has **Restrict payment methods** turned on and **Card (Stripe)** isn't ticked in that service.
 - **Card is grayed out as temporarily unavailable:** **Card (Stripe)** is ticked, but no Stripe account is connected yet.
 
-</Staging>
-
-<Staging source="liteimport#195">
-
 **When only one payment method is offered,** what the page shows depends on the method:
 
-- **Card:** the page still lists **Card**, so customers know they'll pay by card before they tap **Pay now**.
+- **Card:** the page lists **Card**, so customers know they'll pay by card before they tap **Pay now**.
 - **A method that can't be used right now:** the page lists it grayed out, with the reason.
 - **Any other available method** (a payment QR code, for example): the page shows no choice and uses that one.
-
-</Staging>
 
 ## Settling in Vietnamese dong (VND)
 
@@ -223,8 +195,6 @@ Company admins can upload a payment QR picture for a receiving bank account, suc
 
 ## Taking an invoice payment by bank transfer
 
-<Staging source="liteimport#179">
-
 When you take an invoice payment by bank transfer in the dashboard, the modal shows where the customer sends the money. Open an invoice under **Invoices** and click **Take Payment**, or click **Create Invoice** under **Shipments**, and choose bank transfer: the **Where the customer sends the money** box lists the amount, bank, account name, account number and transfer reference (and the branch, if the account has one). The account number and the reference each have a **Copy** button, so you can pass them on to the customer. Ask the customer to put the transfer reference in the transfer note, so the payment is matched to this invoice. Then record the transfer and upload the payment slip as before.
 
 The receiving account is picked from the bank accounts the company added under **Settings → Bank Accounts**.
@@ -232,8 +202,6 @@ The receiving account is picked from the bank accounts the company added under *
 - **No receiving bank account can take this transfer:** when no account can take it (there is none, or the accounts have reached their monthly cap), the bank transfer isn't started and the modal says "No receiving bank account can take this transfer. Add one or raise its monthly cap in Settings, or choose another payment method." Add an account or raise its monthly cap under **Settings → Bank Accounts** and try again, or use another payment method. **Record payment** shows the same message in the same case.
 - **The bank transfer could not be started:** try again a little later.
 - If the transfer started but no receiving account is shown, the modal says "No receiving account came back for this transfer". Check the bank accounts in Settings, and give the customer the account yourself.
-
-</Staging>
 
 ## Purchase numbers in the dashboard
 
@@ -287,5 +255,15 @@ For now, a product the channel has taken down also shows **We could not load thi
   channel, and handling Taobao purchases in the dashboard.
 - [Return and refund](./returns.md): send a bought order back to the seller and refund the
   customer before its parcels leave the China warehouse.
+- [Frequent shipper return coupons](./return-coupons.md): customers get a coupon when they pay a shipping
+  invoice, and it comes off their next one.
+- [Annual review](./annual-recap.md): one notice lets each customer see their own year of
+  shipping.
+- [Connect an AI agent](./ai-agents.md): customers let an AI agent search products, look up
+  orders and prepare a checkout. Has to be turned on.
+- [Paying shipping once, at checkout](./pay-once.md): smaller orders can be paid together with
+  their international shipping. Has to be turned on.
+- [Account pages](./account-pages.md): a page for each social media account, listing the
+  products from its posts. Has to be turned on.
 - For other Liteimport operating instructions, please get in touch — this guide is
   still being written.

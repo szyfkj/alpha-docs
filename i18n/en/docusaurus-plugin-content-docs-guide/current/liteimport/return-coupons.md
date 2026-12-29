@@ -2,7 +2,6 @@
 id: return-coupons
 title: Frequent shipper return coupons
 sidebar_position: 6
-staging: liteimport#163
 ---
 
 # Frequent shipper return coupons

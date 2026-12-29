@@ -2,7 +2,6 @@
 id: annual-recap
 title: Annual review
 sidebar_position: 7
-staging: liteimport#165
 ---
 
 # Annual review

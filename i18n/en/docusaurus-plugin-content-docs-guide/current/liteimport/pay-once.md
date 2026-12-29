@@ -3,7 +3,6 @@ id: pay-once
 title: Paying shipping once, at checkout
 description: "How Liteimport storefront customers pay international shipping together with the goods at checkout, when they can, and how shipping out, billing and refunds work afterwards."
 sidebar_position: 9
-staging: liteimport#207
 ---
 
 # Paying shipping once, at checkout
@@ -12,7 +11,7 @@ Normally customers pay only for the goods when they order, and pay international
 
 ## Turning it on
 
-The feature is turned on per company and is off by default. Contact us to turn it on. While it is off, the cart, checkout and order pages stay as they were.
+The feature is turned on per company and is off by default. Contact us to turn it on. While it is off, the cart, checkout and order pages don't offer this choice, and customers pay shipping after weighing.
 
 These need to be in place first:
 
@@ -37,62 +36,32 @@ Checkouts from the AI agent cart follow the same rule; see [Smaller orders pay s
 | Order size | What the customer sees |
 |---|---|
 | Smaller | A choice between **Pay once** and **Pay shipping later** |
-| May reach 20 kg or 0.12 m³ | **Bulk rate**: shipping is paid on the real weight after arrival, and can't be paid once |
+| Estimated at 20 kg or 0.12 m³, or more | **Bulk rate**: shipping is paid on the real weight after arrival, and can't be paid once |
 | Can't be estimated | **You pay for shipping after weighing** |
 
-When an estimate is uncertain, the most the order could weigh or measure is what counts, so an order estimated a little under 20 kg may still be treated as bulk. 20 kg and 0.12 m³ are the defaults; contact us to change them.
+The estimated weight and volume are compared directly with the limits. As long as every product has an estimate, an uncertain one doesn't stop the customer from paying once. For example, an order estimated a little under 20 kg, and under the volume limit, isn't treated as bulk. If any product can't be estimated, the customer can only pay shipping after weighing. The percentage added to the shipping price covers estimates that turn out too low; see [Choosing at checkout](#choosing-at-checkout).
 
-<Staging source="liteimport#217">
-
-The estimated weight and volume themselves are compared with the limits, no longer the most the order could weigh or measure. As long as every product has an estimate, an uncertain one doesn't stop the customer from paying once. For example, an order estimated a little under 20 kg, and under the volume limit, isn't treated as bulk. If any product can't be estimated, the customer can only pay shipping after weighing.
-
-The percentage added to the shipping price covers estimates that turn out too low; see [Choosing at checkout](#choosing-at-checkout).
-
-</Staging>
-
-<Staging source="liteimport#208">
-
-Admins can change both limits themselves; see [Changing the settings](#changing-the-settings).
-
-</Staging>
-
-<Staging source="liteimport#212">
+20 kg and 0.12 m³ are the defaults, and admins can change both limits; see [Changing the settings](#changing-the-settings).
 
 **Goods that need special shipping:** the estimate also looks for batteries, liquids, powders, glue and magnets. If any product has one of these, the checkout can't be paid once, however small the order, and the customer pays shipping after weighing. The checkout page explains: "This order has goods that need special shipping, such as batteries, liquids or magnets. We will tell you the price once your parcels reach our warehouse." An order that gets the bulk rate still shows the bulk rate note.
 
-</Staging>
-
-<Staging source="liteimport#219">
-
 The cart shows the same explanation under **Estimated weight**, and doesn't tell the customer that such an order can be paid once.
-
-</Staging>
 
 ## Choosing at checkout
 
 The checkout page asks **How would you like to pay for shipping?** Where paying once is possible, it is selected by default:
 
 - **Pay once:** the total includes shipping to the customer's door. The customer needs a delivery address first, and can pick another one with **Change** next to **Deliver to**.
-- **Pay shipping later:** as before, shipping is paid after weighing, and the parcels can be combined with other orders. The page shows an approximate shipping price when there is one.
+- **Pay shipping later:** shipping is paid after weighing, and the parcels can be combined with other orders. The page shows an approximate shipping price when there is one.
 
-The pay-once price is what the TMS charges for the estimated weight, the delivery address and the chosen shipping service, plus a percentage to cover estimates that turn out too low. The percentage is set per company; contact us to check or change it.
-
-<Staging source="liteimport#208">
-
-Admins can check and change this percentage themselves; see [Changing the settings](#changing-the-settings).
-
-</Staging>
+The pay-once price is what the TMS charges for the estimated weight, the delivery address and the chosen shipping service, plus a percentage to cover estimates that turn out too low. The percentage is set per company, and admins can check and change it; see [Changing the settings](#changing-the-settings).
 
 In these cases the page gives the reason, and the customer can still order and pay shipping after weighing:
 
 - The delivery address can't be found, or the chosen shipping service doesn't deliver there. The customer can try another address or service.
 - The shipping price can't be calculated at the moment.
 
-<Staging source="liteimport#215">
-
 The checkout page offers only the shipping services available to this customer at their delivery address; see [International shipping options at checkout](./index.md#international-shipping-options-at-checkout).
-
-</Staging>
 
 If the shipping price has changed when the customer places the order, or paying once is no longer possible, the order isn't created. The page asks the customer to check the new total before ordering.
 
@@ -126,17 +95,11 @@ Shipping paid once belongs to the whole checkout and can't be split. A checkout 
 
 Once the customer has paid, the rest is automatic:
 
-1. **Waiting for every parcel:** the parcels ship together once all of them have reached the China warehouse. If some are missing, the wait is at most 7 days from the first arrival, and then the parcels that are there ship.
+1. **Waiting for every parcel:** the parcels ship together once all of them have reached the China warehouse. If some are missing, the wait is at most 7 days from the first arrival, and then the parcels that are there ship. 7 days is the default, and admins can change it; see [Changing the settings](#changing-the-settings).
 2. **Consolidating:** the parcels are consolidated in the TMS, using the delivery address and shipping service chosen at checkout.
 3. **Settling the shipping:** the TMS shipping charges are invoiced and recorded as paid automatically. The rule above then asks the warehouse to pack.
 
 Parcels that arrive later are consolidated and shipped separately, and the customer pays no more shipping.
-
-<Staging source="liteimport#208">
-
-7 days is the default, and admins can change it; see [Changing the settings](#changing-the-settings).
-
-</Staging>
 
 :::warning
 Don't consolidate these parcels by hand in the TMS. If you do, they are no longer shipped and settled automatically.
@@ -149,8 +112,6 @@ What the customer paid doesn't change with the weighing:
 - **The real cost is higher:** your company covers the difference, which appears as a discount on the TMS invoice. The same goes for later shipments of a checkout, for whatever the customer's payment no longer covers.
 - **The real cost is lower:** only the real cost is recorded as paid in the TMS. Your company keeps the rest; it isn't refunded to the customer or kept as customer credit.
 
-<Staging source="liteimport#210">
-
 ### When a charge is added after settling
 
 If staff add a charge to the shipment in the TMS after its shipping has been settled, your company covers it:
@@ -158,8 +119,6 @@ If staff add a charge to the shipment in the TMS after its shipping has been set
 - **The customer doesn't pay it:** the shipment still shows as paid on the **Shipments** page, and the customer can't pay the invoice for the charge. A customer who asks for a payment code in chat is told that the invoice has already been paid.
 - **Staff handle it in the TMS:** the charge isn't settled automatically, so staff need to record its payment in the TMS. See [Payments](/guide/tms/billing/payments).
 - **It counts as a shipping cost:** for 30 days after settling, the bill is read again about once a day, and the new charge is added to **Shipping bill** and **Difference** on the [Shipping costs](#checking-shipping-costs) page. Charges added after those 30 days aren't counted.
-
-</Staging>
 
 ### What the customer sees
 
@@ -169,13 +128,7 @@ If staff add a charge to the shipment in the TMS after its shipping has been set
 
 ### When a step fails
 
-If the TMS can't be reached, for example, the step is retried automatically at intervals, without consolidating or paying twice. After repeated failures we are alerted; the dashboard doesn't show anything for now. If all the parcels have arrived and still aren't consolidated after a while, contact us.
-
-<Staging source="liteimport#208">
-
-A shipment that keeps failing is marked **Needs attention** on the **Shipping costs** page of the dashboard, where staff can see the reason and try again. See [Shipments that need attention](#shipments-that-need-attention).
-
-</Staging>
+If the TMS can't be reached, for example, the step is retried automatically at intervals, without consolidating or paying twice. A shipment that keeps failing is marked **Needs attention** on the **Shipping costs** page of the dashboard, where staff can see the reason and try again. See [Shipments that need attention](#shipments-that-need-attention). If all the parcels have arrived and still aren't consolidated after a while, and that page doesn't mark the shipment, contact us.
 
 ## Cancellations and refunds
 
@@ -184,8 +137,6 @@ When some orders of a checkout are cancelled or refunded, shipping is priced aga
 - **How it is refunded:** it is approved automatically and sent to the bank account the customer has saved in the storefront. An **International shipping** entry appears under **Refund Requests** on the order's page in the dashboard.
 - **When the payout fails:** staff handle it as they do for a return; see [When the refund can't be paid automatically](./returns.md#when-the-refund-cant-be-paid-automatically).
 - **Orders already consolidated for shipping:** refunding one later doesn't refund any shipping, because it has been spent.
-
-<Staging source="liteimport#208">
 
 ## Checking shipping costs
 
@@ -223,12 +174,11 @@ Admins can change these under **Settings → One-time payment**. The tab appears
 
 | Setting | Default | Allowed values | What it does |
 |---|---|---|---|
-| **Weight limit (kg)** | 20 | Above 0, up to 1000 | A checkout that may reach this weight pays shipping after weighing |
-| **Size limit (m³)** | 0.12 | Above 0, up to 10 | A checkout that may reach this volume pays shipping after weighing |
+| **Weight limit (kg)** | 20 | Above 0, up to 1000 | A checkout estimated at this weight or more pays shipping after weighing |
+| **Size limit (m³)** | 0.12 | Above 0, up to 10 | A checkout estimated at this volume or more pays shipping after weighing |
 | **Safety margin (%)** | Shown on the settings page | 0 to 100 | Added to the estimated shipping price, to cover parcels that turn out heavier |
 | **Wait for an estimate (seconds)** | 20 | Whole number, 0 to 120 | How long checkout waits for a product's estimate before it offers only paying after weighing |
 | **Wait for late parcels (days)** | 7 | Whole number, 1 to 60 | The longest wait from the first arrival before the parcels that are there ship |
 
 Every field is required, and an empty or out-of-range value can't be saved. Changes don't affect shipping that has already been paid, or the deadline of a shipment that already has parcels waiting for the rest.
 
-</Staging>
