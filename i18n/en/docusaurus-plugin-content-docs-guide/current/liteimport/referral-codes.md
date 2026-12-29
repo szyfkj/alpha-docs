@@ -216,6 +216,24 @@ them.
 
 </Staging>
 
+<Staging source="liteimport#288">
+
+### Reminding affiliates to publish
+
+When affiliates have posts to publish and haven't answered, the marketing system can remind
+them. A reminded affiliate sees one line above the list on the **Posts** tab: **Posts are
+waiting for you to publish.** No message is sent, so they see it only when they open that
+page.
+
+- The line goes away once the affiliate answers any post, with a link or with a reason why
+  they can't post it.
+- Without an answer, it goes away 3 days after the last reminder. If the marketing system
+  reminds them again, the 3 days start over.
+- It shows only while a post under **To post now** is still marked **Not posted yet**. Posts
+  under **Coming up** and posts marked **You reported a problem** don't count.
+
+</Staging>
+
 <Staging source="liteimport#286">
 
 ## Visits to affiliate links
